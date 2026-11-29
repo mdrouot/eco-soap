@@ -26,7 +26,7 @@
                             <li><a href="product.html">Product sheets &amp; quiz</a></li>
                         </ul>
                     </li>
-                    <li><a href="impact.html">Our Impact</a></li>
+                    <li><a href="impact.html">Our impact</a></li>
                     <li><a href="partners.html">Partners</a></li>
                     <li class="dropdown">
                         <a href="about.html">About &#9662;</a>
@@ -168,13 +168,13 @@
                     </div>
                     <div class="card">
                         <h3>No plastic packaging</h3>
-                        <p>Our soaps are wrapped in recycled paper and sent in reused cardboard boxes.
+                        <p>Our soaps are wrapped in recycled paper and sent in reused or recycled cardboard boxes.
                             <a href="impact.html#packaging">Calculate the plastic you could avoid</a>.</p>
                     </div>
                     <div class="card">
                         <h3>Small makers, short supply chains</h3>
                         <p>Our six makers all work in France, and 96% of their ingredients (by weight) come from less than 500 km away.
-                            The others travel by road or by sea, never by plane.</p>
+                            The remaining 4% travel by road or by sea, never by plane.</p>
                     </div>
                 </div>
             </section>
@@ -190,7 +190,7 @@
                     Materials move from left to right; information (orders, collection records, feedback) moves in both directions.
                     On our platform, the <strong>manufacturers</strong> are six small, independent soap makers, and EcoBrand is the
                     <strong>distributor</strong>: we gather their soaps in our hub in Gerland and deliver them to you.
-                    Here are three of our soaps, from the most local to the most distant.</p>
+                    Here are three of our soaps, from the shortest supply chain to the one whose ingredients travel furthest.</p>
 
                 <!-- Profile 1: Coffee Soap -->
                 <h3>Coffee Soap: a circular supply chain in Lyon</h3>
@@ -299,19 +299,19 @@
                         <td class="number"><strong>4.8 g</strong></td>
                     </tr>
                 </table>
-                <p class="table-note">The farm sets its price with us one year in advance and keeps 75% of the price of every soap sold,
+                <p class="table-note">The farm sets its price with us one year in advance and keeps 75% of the price (before VAT) of every soap sold,
                     so the family can plan its harvest.</p>
 
                 <!-- Profile 3: Matcha Soap (rowspan: the matcha travels in two steps) -->
                 <h3>Matcha Soap: made in Marseille, with tea that travels by sea</h3>
                 <div class="chain">
-                    <div class="chain-step"><strong>Suppliers</strong>Tea producer in Uji (Kyoto, Japan), JAS organic, and an olive mill in Provence</div>
-                    <span class="chain-arrow">&rarr;</span>
-                    <div class="chain-step"><strong>Transport</strong>Container ship from Japan to the port of Marseille</div>
+                    <div class="chain-step"><strong>Suppliers</strong>Tea producer in Uji (Kyoto, Japan), JAS organic, shipped by sea to Marseille; an olive mill in Provence</div>
                     <span class="chain-arrow">&rarr;</span>
                     <div class="chain-step"><strong>Manufacturer</strong>Savonnerie Calanque, a small soap maker in Marseille</div>
                     <span class="chain-arrow">&rarr;</span>
                     <div class="chain-step"><strong>Distributor</strong>Truck to our hub in Lyon, then cargo bike, post or relay point</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Retailers</strong>This website and zero-waste shops</div>
                     <span class="chain-arrow">&rarr;</span>
                     <div class="chain-step"><strong>Customer</strong>You</div>
                 </div>
@@ -428,13 +428,13 @@
                     then compare the three transport modes.</p>
 
                 <form id="carbonForm" onsubmit="return calculateCarbon()">
-                    <label for="journey">Example journey from our hub in Lyon (optional)</label>
+                    <label for="journey">Example journey (optional)</label>
                     <select id="journey" onchange="fillJourney()">
                         <option value="">Choose an example...</option>
-                        <option value="paris">Lyon to Paris (465 km, road)</option>
-                        <option value="berlin">Lyon to Berlin (1,150 km, road)</option>
-                        <option value="montreal">Lyon to Montreal (5,800 km, air)</option>
-                        <option value="tokyo">Lyon to Tokyo (9,800 km, air)</option>
+                        <option value="paris">A delivery from our hub: Lyon to Paris (465 km, road)</option>
+                        <option value="lille">A delivery from our hub: Lyon to Lille (690 km, road)</option>
+                        <option value="matchaSea">Our matcha: Japan to Marseille (16,000 km, sea)</option>
+                        <option value="matchaAir">For comparison only: Japan to France by plane (9,800 km, air)</option>
                     </select>
 
                     <div class="form-row">
@@ -537,7 +537,7 @@
                     <h4>Explore</h4>
                     <ul>
                         <li><a href="products.html#calculator">Carbon calculator</a></li>
-                        <li><a href="partners.html">Become a partner</a></li>
+                        <li><a href="partners.html#join">Become a partner</a></li>
                         <li><a href="ethics.html">AI &amp; Ethics</a></li>
                         <li><a href="privacy.html">Privacy &amp; data</a></li>
                         <li><a href="faq.html#feedback">Contact form</a></li>

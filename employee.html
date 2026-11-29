@@ -5,7 +5,7 @@
         <!-- meta charset: the text uses UTF-8 (accents, euro sign). meta viewport: the page fits phone screens. -->
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title> EcoBrand - Employee Area </title>
+        <title> EcoBrand - Employee area </title>
         <link rel="stylesheet" type="text/css" href="style.css">
         <script src="myscripts.js" defer></script>
     </head>
@@ -26,7 +26,7 @@
                             <li><a href="product.html">Product sheets &amp; quiz</a></li>
                         </ul>
                     </li>
-                    <li><a href="impact.html">Our Impact</a></li>
+                    <li><a href="impact.html">Our impact</a></li>
                     <li><a href="partners.html">Partners</a></li>
                     <li class="dropdown">
                         <a href="about.html">About &#9662;</a>
@@ -205,7 +205,7 @@
             <section class="panel">
                 <h2>Behind the dashboard: our data model</h2>
                 <p>In a real version of EcoBrand, this data would be stored in a relational database: several tables linked by keys.
-                    The day-to-day records (orders, collections) are used to produce the reports above, which help us take decisions such as "restock now".</p>
+                    The day-to-day records (orders, collections) are used to produce the reports above, which help us make decisions such as "restock now".</p>
                 <table>
                     <tr>
                         <th>Table</th>
@@ -228,8 +228,14 @@
                     <tr>
                         <td>Orders</td>
                         <td>Order_ID</td>
-                        <td>Date, quantity, delivery mode, total</td>
-                        <td>Customer_ID, Product_ID</td>
+                        <td>Date, delivery mode, total</td>
+                        <td>Customer_ID</td>
+                    </tr>
+                    <tr>
+                        <td>Order_Lines (one line per soap in an order)</td>
+                        <td>Line_ID</td>
+                        <td>Quantity, price of one soap</td>
+                        <td>Order_ID, Product_ID</td>
                     </tr>
                     <tr>
                         <td>Partners</td>
@@ -270,7 +276,7 @@
                     <h4>Explore</h4>
                     <ul>
                         <li><a href="products.html#calculator">Carbon calculator</a></li>
-                        <li><a href="partners.html">Become a partner</a></li>
+                        <li><a href="partners.html#join">Become a partner</a></li>
                         <li><a href="ethics.html">AI &amp; Ethics</a></li>
                         <li><a href="privacy.html">Privacy &amp; data</a></li>
                         <li><a href="faq.html#feedback">Contact form</a></li>

@@ -46,7 +46,7 @@ docs/                          ces notes (PAS dans le zip à rendre)
 | Tableaux : `border-collapse`, `colspan`, `rowspan` | supply chain, métriques, impact, partenaires | Positioning & Tables, leçons 11 à 13 |
 | `rgba(...)` (couleur un peu transparente) | fond vert de la devise sur le hero | CSS Guide 4.5 |
 
-**Le hero de l'accueil** est une seule photo (un artisan qui emballe à la main, dans du papier, des savons à l'huile d'olive qui sèchent dans son atelier : ce que font nos fabricants) dans une balise `<img>`, avec un texte alternatif. La boîte `.hero` est en `position: relative` et la devise `.hero-title` en `position: absolute` (`left` et `bottom`) : elle reste dans le coin bas gauche de la photo.
+**Le hero de l'accueil** est une seule photo (des mains gantées qui découpent un bloc au couteau sur un plan de travail en bois : le travail artisanal ; c'est en réalité du chocolat, et le crédit sur `privacy.html` le dit honnêtement) dans une balise `<img>`, avec un texte alternatif. La boîte `.hero` est en `position: relative` et la devise `.hero-title` en `position: absolute` (`left` et `bottom`) : elle reste dans le coin bas gauche de la photo.
 
 **La vidéo de l'accueil** est un fichier à nous (`videos/soap-video.mp4`), lu avec la balise HTML5 `<video>` (hors guide, source w3schools) :
 - `controls` affiche les boutons lecture / pause ; `poster="images/video-poster.jpg"` est l'image affichée avant la lecture ;
@@ -57,7 +57,8 @@ docs/                          ces notes (PAS dans le zip à rendre)
 
 **Hors cours, chaque fois commenté dans le CSS :**
 - `flex-wrap: wrap` (les cartes passent à la ligne) ;
-- `object-fit: cover` (recadrer une photo sans la déformer : la photo du hero et celles des cartes) ;
+- `object-fit: cover` (recadrer une photo sans la déformer : la photo du hero et celles des cartes) et `object-position` (choisir la partie de la photo du hero qu'on garde) ;
+- sur téléphone, les tableaux larges défilent de côté dans leur propre cadre (`display: block` + `overflow-x: auto`), au lieu d'élargir toute la page ;
 - `order` (dans un conteneur flex, l'élément au plus petit `order` passe en premier : la fiche conseillée par le quiz remonte) ;
 - `:focus-within` (le menu s'ouvre aussi au clavier) ;
 - `:nth-child(even)` (une ligne sur deux colorée) ;
@@ -230,7 +231,7 @@ Le barème demande un `if`, des variables et des opérateurs. Les voici.
 - **`loginUser()`** : démo, aucun vrai compte n'est vérifié. Un employé reçoit le lien vers le tableau de bord.
 - **`calculateStock()`** : prix × quantité.
 - **`checkRestock()`** : décision « structurée » à partir des données opérationnelles (pyramide TPS → MIS, S5) :
-  - en dessous de 40, il faut commander `150 - stock` savons au fabricant (`toOrder`) ;
+  - en dessous de 40, il faut commander `150 - stock` savons au fabricant (`toOrder`) ; pour le Coffee Soap seulement (`if (product === "Coffee Soaps")`), le message ajoute les kg de marc à apporter ;
   - en dessous de 80, prévoir la prochaine commande ;
   - sinon, rien à faire.
 
@@ -282,6 +283,7 @@ Chaque élément est commenté dans le code, avec une source quand c'est utile.
 11. **« Pourquoi votre CO₂ de transport moyen augmente entre 2025 et 2026 (3.4 g → 4.2 g) ? »** Parce que la méthode compte maintenant aussi le trajet du savon fini, de chaque fabricant jusqu'à notre hub de Lyon. En 2025, on fabriquait à Lyon, donc ce trajet n'existait pas. On l'écrit sous le tableau d'`impact.html` : une méthode plus complète, pas un moins bon résultat. Cacher ce chiffre serait du greenwashing.
 12. **« Qu'est-ce qui pèse le plus dans le transport ? »** Le savon fini (120 g), pas les ingrédients exotiques : le matcha fait 16 000 km en bateau mais n'émet que 0.26 g, car il n'y en a que 2 g et le bateau est très efficace. Le trajet Grasse → Lyon (470 km en camion) émet 6.77 g. C'est pour ça qu'on cherche des fabricants proches de Lyon.
 13. **« Pourquoi une balise `<video>` et pas une vidéo YouTube comme dans le guide ? »** Parce que YouTube bloque maintenant ses vidéos intégrées quand la page est ouverte comme un fichier (« Erreur 153 »). Notre fichier de 0,6 Mo marche partout, même hors ligne, ne dépose aucun cookie YouTube (privacy) et ne se télécharge que si on appuie sur lecture (`preload="none"`).
+14. **« Avez-vous utilisé l'IA ? »** Oui, et le site le dit (crédits de `privacy.html`, charte de `ethics.html`) : on a travaillé avec un assistant IA (Claude), on a relu chaque suggestion, vérifié chaque chiffre, et chacun de nous peut expliquer chaque ligne. C'est cohérent avec notre charte : pas de texte d'IA publié sans vérification humaine.
 
 ---
 

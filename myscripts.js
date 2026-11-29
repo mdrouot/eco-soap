@@ -239,17 +239,18 @@ function clearCart() {
 function fillJourney() {
     const journey = document.getElementById("journey").value;
 
-    // Approximate distances from our hub in Lyon
+    // Approximate distances: two deliveries from our hub in Lyon, the real journey
+    // of our matcha (by sea), and the same journey by plane only to compare
     if (journey === "paris") {
         document.getElementById("distance").value = 465;
         document.getElementById("transport").value = "road";
-    } else if (journey === "berlin") {
-        document.getElementById("distance").value = 1150;
+    } else if (journey === "lille") {
+        document.getElementById("distance").value = 690;
         document.getElementById("transport").value = "road";
-    } else if (journey === "montreal") {
-        document.getElementById("distance").value = 5800;
-        document.getElementById("transport").value = "air";
-    } else if (journey === "tokyo") {
+    } else if (journey === "matchaSea") {
+        document.getElementById("distance").value = 16000;
+        document.getElementById("transport").value = "sea";
+    } else if (journey === "matchaAir") {
         document.getElementById("distance").value = 9800;
         document.getElementById("transport").value = "air";
     }
@@ -313,7 +314,7 @@ function calculateCarbon() {
     // If the visitor did not choose the sea, compare with the sea
     if (transport !== "sea") {
         message = message + "<br>By sea, the same journey would emit " + seaKg.toFixed(3) +
-            " kg of CO2: " + (totalKg / seaKg).toFixed(0) + " times less.";
+            " kg of CO2 (" + (seaKg * 1000).toFixed(1) + " g): " + (totalKg / seaKg).toFixed(0) + " times less.";
     }
     resultBox.innerHTML = message;
 
@@ -568,7 +569,7 @@ function toggleAnswer(answerId) {
 // It looks for key words in the question and chooses a prepared answer.
 // Nothing is sent or saved: the question stays in the browser.
 function askEcoBot() {
-    // 1. Read the question and write it in small letters (.toLowerCase()),
+    // 1. Read the question and write it in lower case (.toLowerCase()),
     //    so that "Vegan" and "vegan" are treated the same way.
     // Source: https://www.w3schools.com/jsref/jsref_tolowercase.asp
     const question = document.getElementById("botQuestion").value.trim().toLowerCase();
@@ -577,10 +578,10 @@ function askEcoBot() {
     // 2. Look for key words with if / else if / else
     if (question === "") {
         answer = "Please type a question first, for example \"Are your soaps vegan?\"";
-    } else if (question.includes("deliver") || question.includes("shipping") || question.includes("parcel") || question.includes("receive")) {
-        answer = "We send orders within 2 working days. In Lyon, a cargo bike delivers them; elsewhere, they travel by post or to a relay point. Delivery is free from €40. <a href=\"#q-delivery\">Read the full answer</a>";
+    } else if (question.includes("deliver") || question.includes(" ship") || question.includes("shipping") || question.includes("parcel") || question.includes("receive")) {
+        answer = "We send orders within 2 working days, in France only. In Lyon, you can choose a cargo bike; elsewhere, orders travel by post or to a relay point. Delivery is free from €40. <a href=\"#q-delivery\">Read the full answer</a>";
     } else if (question.includes("vegan") || question.includes("animal")) {
-        answer = "Yes: all six soaps are vegan. We use plant oils only, no animal fat and no beeswax, and we never test on animals. <a href=\"#q-vegan\">Read the full answer</a>";
+        answer = "Yes: all six soaps are vegan. Our makers use plant oils only, no animal fat and no beeswax, and they never test on animals. <a href=\"#q-vegan\">Read the full answer</a>";
     } else if (question.includes("smell") || question.includes("coffee") || question.includes("grounds")) {
         answer = "Our coffee grounds are collected from partner cafés in Lyon, dried and used to gently exfoliate. The Coffee Soap has a light coffee scent; the other soaps do not smell of coffee. <a href=\"#q-grounds\">Read the full answer</a>";
     } else if (question.includes("carbon") || question.includes("co2") || question.includes("footprint") || question.includes("calculat")) {
@@ -588,9 +589,11 @@ function askEcoBot() {
     } else if (question.includes("plastic") || question.includes("packag") || question.includes("wrap")) {
         answer = "There is no plastic in our packaging: each soap is wrapped in recycled paper and sent in a reused or recycled cardboard box. <a href=\"#q-packaging\">Read the full answer</a>";
     } else if (question.includes("return") || question.includes("refund") || question.includes("broken") || question.includes("damaged")) {
-        answer = "If a soap arrives damaged or you change your mind, you have 14 days to tell us and we refund you. <a href=\"#q-return\">Read the full answer</a>";
+        answer = "You can return an unused soap within 14 days. If a soap arrives damaged, send us a photo and we will refund or replace it. <a href=\"#q-return\">Read the full answer</a>";
     } else if (question.includes("maker") || question.includes("makes") || question.includes("made") || question.includes("produc") || question.includes("artisan") || question.includes("workshop")) {
-        answer = "Six small, independent soap makers make our soaps, in Lyon, the Drôme, Provence and Marseille. EcoBrand does not make soap: we check their data, sell their soaps and deliver them to you. <a href=\"#q-makers\">Read the full answer</a>";
+        answer = "Six small, independent soap makers make our soaps: the Coffee Soap in Lyon, the Aloe Vera and Olive Oil Soaps in the Drôme (Die and Nyons), the Lavender Soap in Valensole, the Matcha Soap in Marseille and the Rose Soap in Grasse. EcoBrand does not make soap: we check their data, sell their soaps and deliver them to you. <a href=\"#q-makers\">Read the full answer</a>";
+    } else if (question.includes("ingredient") || question.includes("organic") || question.includes("certif")) {
+        answer = "Every product sheet lists all the ingredients (INCI list) and says which ones are certified organic. The sunflower oil, the lavender and the matcha are; the aloe vera juice and the olive oils are not yet. <a href=\"#q-organic\">Read the full answer</a>";
     } else if (question.includes("partner") || question.includes("café") || question.includes("cafe") || question.includes("supplier") || question.includes("farm")) {
         answer = "Soap makers, cafés, farms, shops and couriers can join our platform. <a href=\"partners.html\">See how to become a partner</a>";
     } else if (question.includes("skin") || question.includes("allerg") || question.includes("sensitive")) {
@@ -598,8 +601,8 @@ function askEcoBot() {
     } else if (question.includes("data") || question.includes("privacy") || question.includes("password") || question.includes("cookie")) {
         answer = "We collect as little data as possible, we use no tracking cookies, and you can ask us to delete your data at any time. <a href=\"privacy.html\">Read our privacy page</a>";
     } else if (question.includes("pay") || question.includes("price") || question.includes("discount") || question.includes("code")) {
-        answer = "Our soaps cost between €7.50 and €9.90, French VAT included. Use the code ECOB10 for 10% off your first order. <a href=\"regpay.html\">Go to payment</a>";
-    } else if (question.includes("robot") || question.includes("artificial") || question.includes("who are you") || question.includes("are you")) {
+        answer = "Our soaps cost between €7.50 and €9.90, French VAT included. Use the code ECOB10 for 10% off your order. <a href=\"regpay.html\">Go to payment</a>";
+    } else if (question.includes("robot") || question.includes("artificial") || question.includes("who are you") || question.includes("are you a ")) {
         answer = "I am EcoBot, a simple program with rules written by the EcoBrand team. I am not a human and not a generative AI: I can only answer the questions I was prepared for. <a href=\"ethics.html\">Why we made this choice</a>";
     } else if (question.includes("human") || question.includes("contact") || question.includes("person") || question.includes("email")) {
         answer = "Of course! Write to us with the form at the bottom of this page, or email hello@ecobrand.fr. A member of our team answers within 2 working days. <a href=\"#feedback\">Go to the form</a>";
@@ -685,16 +688,17 @@ function joinPartner() {
             const soapsPerMonth = groundsKg * 1000 * 4 / 10;
             const kgPerYear = groundsKg * 52;
             showSuccess("partnerResult", "Thank you, " + businessName + "! Your " + groundsKg +
-                " kg of coffee grounds per week could become about " + soapsPerMonth.toFixed(0) +
-                " Coffee Soaps a month, and keep " + kgPerYear.toFixed(0) +
-                " kg of grounds out of the bin every year. Ibrahim will contact you within 3 working days to organise the first collection.");
+                " kg of coffee grounds per week would keep " + kgPerYear.toFixed(0) +
+                " kg out of the bin every year. That is enough for about " + soapsPerMonth.toFixed(0) +
+                " Coffee Soaps a month: far more than our Lyon maker needs, so most of your grounds will feed an urban mushroom farm in Lyon." +
+                " Ibrahim will contact you within 3 working days to organise the first collection.");
         }
     } else if (partnerType === "maker") {
-        showSuccess("partnerResult", "Thank you, " + businessName + "! Macéo will contact you to visit your workshop and check your recipes and certifications. If your soaps join the platform, you will keep 75% of the price of each soap sold.");
+        showSuccess("partnerResult", "Thank you, " + businessName + "! Macéo will contact you to visit your workshop and check your recipes and certifications. If your soaps join the platform, you will keep 75% of the price (before VAT) of each soap sold.");
     } else if (partnerType === "farm") {
         showSuccess("partnerResult", "Thank you, " + businessName + "! Leo will contact you to collect the data we publish about every supplier: origin, distance to Lyon, transport mode and certifications.");
     } else if (partnerType === "shop") {
-        showSuccess("partnerResult", "Thank you, " + businessName + "! We will send you our wholesale price list and our refill-friendly display options.");
+        showSuccess("partnerResult", "Thank you, " + businessName + "! We will send you our wholesale prices: plastic-free stock and returnable boxes.");
     } else {
         showSuccess("partnerResult", "Thank you, " + businessName + "! We will contact you about our cargo-bike delivery rounds in Lyon.");
     }
@@ -786,9 +790,12 @@ function checkRestock() {
         showError("restockResult", "Please choose a soap and enter the current stock.");
     } else if (stock < minimumStock) {
         const toOrder = targetStock - stock;
-        showError("restockResult", "Restock needed: only " + stock + " " + product + " left. Order " +
-            toOrder + " soaps from the maker (if it is the Coffee Soap, bring about " + (toOrder * 10 / 1000).toFixed(1) +
-            " kg of coffee grounds to our Lyon maker).");
+        let message = "Restock needed: only " + stock + " " + product + " left. Order " + toOrder + " soaps from the maker.";
+        // The Coffee Soap also needs coffee grounds from our partner cafés (10 g per soap)
+        if (product === "Coffee Soaps") {
+            message = message + " Also bring about " + (toOrder * 10 / 1000).toFixed(1) + " kg of coffee grounds to our Lyon maker.";
+        }
+        showError("restockResult", message);
     } else if (stock < minimumStock * 2) {
         showSuccess("restockResult", "Stock is fine for now (" + stock + " soaps), but plan the next order to the maker soon.");
     } else {
