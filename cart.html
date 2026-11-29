@@ -53,11 +53,13 @@
 
         <div class="page-banner">
             <h1>Your shopping cart</h1>
-            <p>Your cart is saved in your browser, so it is still here when you change page.</p>
+            <p>Your cart is saved in your browser, so it is still here when you change page.
+                Change a quantity and the totals update straight away.</p>
         </div>
 
         <main>
-            <!-- CART TABLE: JavaScript fills in the quantities and the totals (myscripts.js, section 3: showCart) -->
+            <!-- CART TABLE: JavaScript fills in the quantities and the totals (myscripts.js, section 3: showCart),
+                 then updates them as soon as a quantity changes (oninput calls changeQuantity) -->
             <section class="panel">
                 <table id="cartTable">
                     <tr>
@@ -69,37 +71,37 @@
                     <tr>
                         <td><a href="product.html#coffee">Coffee Soap</a></td>
                         <td class="number">€7.90</td>
-                        <td><input type="number" id="coffeeInput" min="0" step="1" aria-label="Quantity of Coffee Soap"></td>
+                        <td><input type="number" id="coffeeInput" min="0" step="1" aria-label="Quantity of Coffee Soap" oninput="changeQuantity('coffee')"></td>
                         <td class="number" id="coffeeLine">€0.00</td>
                     </tr>
                     <tr>
                         <td><a href="product.html#aloe">Aloe Vera Soap</a></td>
                         <td class="number">€8.50</td>
-                        <td><input type="number" id="aloeInput" min="0" step="1" aria-label="Quantity of Aloe Vera Soap"></td>
+                        <td><input type="number" id="aloeInput" min="0" step="1" aria-label="Quantity of Aloe Vera Soap" oninput="changeQuantity('aloe')"></td>
                         <td class="number" id="aloeLine">€0.00</td>
                     </tr>
                     <tr>
                         <td><a href="product.html#rose">Rose Soap</a></td>
                         <td class="number">€9.90</td>
-                        <td><input type="number" id="roseInput" min="0" step="1" aria-label="Quantity of Rose Soap"></td>
+                        <td><input type="number" id="roseInput" min="0" step="1" aria-label="Quantity of Rose Soap" oninput="changeQuantity('rose')"></td>
                         <td class="number" id="roseLine">€0.00</td>
                     </tr>
                     <tr>
                         <td><a href="product.html#lavender">Lavender Soap</a></td>
                         <td class="number">€8.90</td>
-                        <td><input type="number" id="lavenderInput" min="0" step="1" aria-label="Quantity of Lavender Soap"></td>
+                        <td><input type="number" id="lavenderInput" min="0" step="1" aria-label="Quantity of Lavender Soap" oninput="changeQuantity('lavender')"></td>
                         <td class="number" id="lavenderLine">€0.00</td>
                     </tr>
                     <tr>
                         <td><a href="product.html#olive">Olive Oil Soap</a></td>
                         <td class="number">€7.50</td>
-                        <td><input type="number" id="oliveInput" min="0" step="1" aria-label="Quantity of Olive Oil Soap"></td>
+                        <td><input type="number" id="oliveInput" min="0" step="1" aria-label="Quantity of Olive Oil Soap" oninput="changeQuantity('olive')"></td>
                         <td class="number" id="oliveLine">€0.00</td>
                     </tr>
                     <tr>
                         <td><a href="product.html#matcha">Matcha Soap</a></td>
                         <td class="number">€9.50</td>
-                        <td><input type="number" id="matchaInput" min="0" step="1" aria-label="Quantity of Matcha Soap"></td>
+                        <td><input type="number" id="matchaInput" min="0" step="1" aria-label="Quantity of Matcha Soap" oninput="changeQuantity('matcha')"></td>
                         <td class="number" id="matchaLine">€0.00</td>
                     </tr>
                     <tr>
@@ -114,7 +116,6 @@
 
                 <p class="result" id="cartStatus" aria-live="polite"></p>
 
-                <button type="button" onclick="updateCart()">Update my cart</button>
                 <button type="button" class="button-light" onclick="clearCart()">Empty my cart</button>
                 <a class="button" href="regpay.html#payment">Proceed to payment</a>
             </section>
@@ -145,7 +146,7 @@
             <div class="footer-columns">
                 <div>
                     <h4>EcoBrand</h4>
-                    <p>Natural soaps handmade in Lyon with coffee grounds from local cafés.<br>
+                    <p>Natural soaps from small French makers, and a second life for Lyon's coffee grounds.<br>
                         <strong>EcoBrand for the Planet!</strong> #EcoB</p>
                 </div>
                 <div>

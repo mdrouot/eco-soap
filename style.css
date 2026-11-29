@@ -208,31 +208,33 @@ main {
     font-size: 19px;
 }
 
-/* Home page hero with a background photo (CSS Guide 4.5).
-   A dark green layer (linear-gradient) is placed on top of the photo
-   so the white text stays readable. */
+/* Home page hero: one wide photo with the motto placed on top of it.
+   The box is "relative" so that the title can be "absolute" inside it
+   (Positioning & Tables guide, lessons 06 and 07). */
 .hero {
-    background-color: #244d35;     /* always keep a colour under an image (CSS Guide 4.5) */
-    background-image: linear-gradient(rgba(36, 77, 53, 0.78), rgba(36, 77, 53, 0.78)), url("images/hero.jpg");
-    background-size: cover;
-    background-position: center;
-    color: white;
-    text-align: center;
-    padding: 90px 20px;
+    position: relative;
+    background-color: #244d35;     /* colour shown while the photo loads, and in eco mode */
 }
 
-.hero h1 {
+.hero-photo {
+    display: block;
+    width: 100%;
+    height: 460px;
+    object-fit: cover;             /* beyond the guide: the photo fills the box without being stretched */
+}
+
+.hero-title {
+    position: absolute;
+    left: 30px;
+    bottom: 30px;
+    margin: 0;
+    padding: 10px 22px;
+    background-color: rgba(36, 77, 53, 0.85);   /* dark green, slightly transparent, so the white text stays readable */
     color: white;
-    font-size: 50px;
-    margin: 0 0 12px;
+    font-size: 36px;
+    border-radius: 10px;
     animation-name: fadeUp;        /* see section 15 (animations) */
     animation-duration: 1s;
-}
-
-.hero p {
-    max-width: 680px;
-    margin: 0 auto 26px;
-    font-size: 21px;
 }
 
 .eyebrow {
@@ -242,10 +244,6 @@ main {
     letter-spacing: 1px;           /* beyond the guide: space between letters */
     text-transform: uppercase;     /* beyond the guide: writes the text in capitals */
     margin-bottom: 6px;
-}
-
-.hero .eyebrow {
-    color: #bfe3c9;
 }
 
 
@@ -339,6 +337,11 @@ button.button-light:hover {
 
 .card h3 {
     margin-top: 0;
+}
+
+/* A row of six cards: wider cards, so only three fit on one line */
+.three-per-row .card {
+    flex-basis: 260px;
 }
 
 /* Two columns side by side (they stack on phones, see section 16) */
@@ -488,6 +491,33 @@ address {
     font-weight: bold;
     text-align: center;
     min-height: 26px;
+}
+
+/* Product sheets (product.html) in a flex column. The quiz moves the recommended
+   sheet to the top by giving it a smaller "order" (myscripts.js, section 5).
+   Source: https://www.w3schools.com/cssref/css3_pr_order.asp */
+#sheets {
+    display: flex;
+    flex-direction: column;
+}
+
+/* The sheet recommended by the quiz gets a thick green frame and its tag */
+.recommended {
+    border: 3px solid #23824a;
+}
+
+.recommended-tag {
+    display: none;                 /* hidden until the quiz recommends this soap */
+}
+
+.recommended .recommended-tag {
+    display: inline-block;
+    background-color: #23824a;
+    color: white;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 12px;
+    margin: 0 0 8px;
 }
 
 
@@ -877,7 +907,7 @@ form input[type=submit] {
 }
 
 /* One width per bar (the percentage is the real value of the bar) */
-#barLocal { width: 82%; }
+#barLocal { width: 96%; }
 #barPlastic { width: 100%; }
 #barBike { width: 64%; }
 #barGrounds { width: 45%; }
@@ -891,7 +921,7 @@ form input[type=submit] {
 }
 
 .figure {
-    flex: 1 1 200px;
+    flex: 1 1 150px;
     background-color: white;
     border: 1px solid #d3dfd1;
     border-radius: 14px;
@@ -998,11 +1028,19 @@ footer a:hover {
     display: none;
 }
 
-.eco-mode .hero {
-    background-image: none;
+/* In eco mode the hero photo is not shown: the motto stays, on the dark green background */
+.eco-mode .hero-photo {
+    display: none;
 }
 
-.eco-mode .hero h1,
+.eco-mode .hero-title {
+    position: static;              /* back in the normal flow of the page */
+    display: block;
+    text-align: center;
+    border-radius: 0;
+}
+
+.eco-mode .hero-title,
 .eco-mode .bar-fill {
     animation-name: none;
 }
@@ -1056,8 +1094,15 @@ footer a:hover {
         flex-direction: column;     /* the columns stack on top of each other */
     }
 
-    .hero h1 {
-        font-size: 36px;
+    .hero-photo {
+        height: 260px;
+    }
+
+    .hero-title {
+        left: 12px;
+        bottom: 12px;
+        font-size: 24px;
+        padding: 8px 14px;
     }
 
     .page-banner h1 {

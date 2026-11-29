@@ -39,15 +39,18 @@ docs/                          ces notes (PAS dans le zip à rendre)
 | Nav en flexbox (`display: flex; gap`) | `#topbar`, `#navigation` | Positioning & Tables, leçon 04 |
 | Box model (`margin`, `padding`, `border`) | cartes, formulaires | Positioning & Tables, leçons 05 à 07 |
 | `float: left` + `overflow: hidden` + `clear: both` | profils des fondateurs (about) | CSS Guide 4.10 et 4.11 |
-| `position: relative` (parent) + `absolute` (enfant) | badges « Upcycled / New », menus déroulants, tag « Video » | Positioning & Tables, leçon 09 |
+| `position: relative` (parent) + `absolute` (enfant) | badges « Upcycled / New », menus déroulants, tag « Video », devise posée sur la photo du hero | Positioning & Tables, leçon 09 |
 | `position: fixed` | bouton « Ask EcoBot » | Positioning & Tables, leçon 08 |
 | `transition-duration` + `transform: scale()` | survol des boutons et des cartes | Positioning & Tables, leçon 10 |
 | Tableaux : `border-collapse`, `colspan`, `rowspan` | supply chain, métriques, impact, partenaires | Positioning & Tables, leçons 11 à 13 |
-| `background-image` + `linear-gradient` | photo du hero (accueil) | CSS Guide 4.5 |
+| `rgba(...)` (couleur un peu transparente) | fond vert de la devise sur le hero | CSS Guide 4.5 |
+
+**Le hero de l'accueil** est une seule photo (un marché de petits producteurs : l'image de notre plateforme) dans une balise `<img>`, avec un texte alternatif. La boîte `.hero` est en `position: relative` et la devise `.hero-title` en `position: absolute` (`left` et `bottom`) : elle reste dans le coin bas gauche de la photo.
 
 **Hors cours, chaque fois commenté dans le CSS :**
 - `flex-wrap: wrap` (les cartes passent à la ligne) ;
-- `object-fit: cover` (recadrer une photo sans la déformer) ;
+- `object-fit: cover` (recadrer une photo sans la déformer : la photo du hero et celles des cartes) ;
+- `order` (dans un conteneur flex, l'élément au plus petit `order` passe en premier : la fiche conseillée par le quiz remonte) ;
 - `:focus-within` (le menu s'ouvre aussi au clavier) ;
 - `:nth-child(even)` (une ligne sur deux colorée) ;
 - `@keyframes` (le titre du hero apparaît, les barres d'impact grandissent) ;
@@ -60,7 +63,8 @@ docs/                          ces notes (PAS dans le zip à rendre)
 
 **Le mode éco** est une classe `eco-mode` ajoutée sur `<body>` par le JS. Quand elle est là :
 - les règles `.eco-mode .photo { display: none; }` cachent les photos décoratives ;
-- l'image du hero et les animations sont désactivées.
+- la photo du hero est cachée (`.eco-mode .hero-photo`) et la devise repasse dans le flux normal (`position: static`) sur le fond vert ;
+- les animations sont désactivées.
 
 ---
 
@@ -106,7 +110,11 @@ docs/                          ces notes (PAS dans le zip à rendre)
   - Les id sont construits par concaténation : `product + "Input"` donne `"coffeeInput"`.
 - **`showCart()`** appelle `showLine` 6 fois, puis affiche le sous-total.
 - **`saveQuantity(product)`** refuse les quantités non entières, grâce à l'opérateur **`%`** (reste de la division) : `2.5 % 1` vaut `0.5`, donc ce n'est pas un nombre entier. Elle renvoie `true` ou `false`.
-- **`updateCart()`** enregistre les 6 cases. Si une valeur est fausse (`&&` : il faut que *toutes* soient vraies), elle affiche une erreur.
+- **`changeQuantity(product)`** met le panier à jour **dès qu'on change une quantité**, sans bouton.
+  - Chaque case porte l'attribut `oninput="changeQuantity('coffee')"` (hors cours, source w3schools) : `oninput` lance la fonction à chaque modification de la case (frappe au clavier ou petites flèches). C'est le même principe que `onchange` pour le trajet du calculateur, mais immédiat.
+  - Étape 1 : si la case est vide (le client est en train d'effacer pour retaper), on attend (`return;`).
+  - Étape 2 : `saveQuantity` enregistre la valeur ; si elle est refusée (2.5 ou -1), on affiche une erreur et on s'arrête.
+  - Étape 3 : `showCart()` redessine le tableau (totaux des lignes, sous-total) et `updateCartCount()` met à jour le compteur de la nav.
 - **`emptyCart()`** remet les 6 quantités à 0, et **`clearCart()`** fait la même chose puis redessine le tableau.
 
 ### Section 4 : le calculateur carbone (products.html)
@@ -144,6 +152,11 @@ C'est l'exemple du JS Guide §3, adapté au savon et à la méthode du cas (§6.
 ### Section 5 : le quiz « Which soap? » (product.html)
 - **`findMySoap()`** lit 3 menus déroulants, vérifie qu'ils sont remplis, puis applique des règles `if / else if`, de la plus importante à la moins importante.
 - C'est un **expert system** (cours S8 p.13) : des règles écrites à la main. Ce n'est **pas** du machine learning : il n'apprend rien.
+- **La fiche conseillée remonte en haut des fiches** :
+  - les 6 fiches sont dans `<div id="sheets">`, un conteneur flex en colonne (`style.css`, section 6) ;
+  - `resetSheet(product)` remet une fiche à sa place (`style.order = "0"`) et enlève le cadre vert (`classList.remove("recommended")`). On l'appelle pour les 6 fiches, au cas où on refait le quiz ;
+  - puis la fiche choisie reçoit `style.order = "-1"` : le plus petit `order` passe en premier, juste sous le quiz ;
+  - `classList.add("recommended")` ajoute le cadre vert et fait apparaître l'étiquette « Recommended for you by the quiz » (cachée par défaut avec `display: none`).
 
 ### Section 6 : inscription et paiement (regpay.html)
 
@@ -186,7 +199,7 @@ Le barème demande un `if`, des variables et des opérateurs. Les voici.
 
 **`askEcoBot()`** :
 - met la question en minuscules (`.toLowerCase()`) ;
-- cherche des mots-clés avec `.includes()` dans une suite de `if / else if` ;
+- cherche des mots-clés avec `.includes()` dans une suite de `if / else if` (par exemple « maker », « made » → qui fabrique nos savons ; « deliver » → la livraison) ;
 - affiche la réponse préparée par l'équipe ;
 - si aucun mot-clé n'est trouvé, renvoie vers un humain (le formulaire).
 
@@ -200,15 +213,17 @@ Le barème demande un `if`, des variables et des opérateurs. Les voici.
 
 ### Sections 8 à 12 : les autres pages
 - **`subscribeNewsletter()`** (accueil) vérifie l'e-mail puis confirme l'inscription.
-- **`joinPartner()`** (partenaires) a un `if` imbriqué selon le type de partenaire. Pour un café :
+- **`joinPartner()`** (partenaires) a un `if` imbriqué selon le type de partenaire (fabricant de savon, café, ferme, boutique, coursier). Pour un café :
   - `soapsPerMonth = kg * 1000 * 4 / 10` (10 g de marc par savon, 4 semaines par mois) ;
   - `kgPerYear = kg * 52`.
+
+  Pour un fabricant de savon, le message annonce la visite de Macéo et les 75 % du prix gardés par le fabricant.
 - **`calculatePackaging()`** (impact) : `plasticSaved = bottles * 25`. Les hypothèses sont affichées sur la page.
 - **`loginUser()`** : démo, aucun vrai compte n'est vérifié. Un employé reçoit le lien vers le tableau de bord.
 - **`calculateStock()`** : prix × quantité.
 - **`checkRestock()`** : décision « structurée » à partir des données opérationnelles (pyramide TPS → MIS, S5) :
-  - en dessous de 40, il faut produire `150 - stock` savons ;
-  - en dessous de 80, prévoir une production ;
+  - en dessous de 40, il faut commander `150 - stock` savons au fabricant (`toOrder`) ;
+  - en dessous de 80, prévoir la prochaine commande ;
   - sinon, rien à faire.
 
 ---
@@ -220,9 +235,9 @@ Chaque élément est commenté dans le code, avec une source quand c'est utile.
 | Élément | Pourquoi |
 |---|---|
 | Menus déroulants (position + `:hover` / `:focus-within`) | les 13 pages restent dans la nav |
-| Panier persistant (localStorage) | un vrai parcours achat → panier → paiement |
+| Panier persistant (localStorage), mis à jour dès qu'on change une quantité (`oninput`) | un vrai parcours achat → panier → paiement |
 | EcoBot (expert system) | aide immédiate, présentée honnêtement |
-| Quiz « Which soap? » | recommandation par règles |
+| Quiz « Which soap? » (la fiche conseillée remonte grâce à `order`) | recommandation par règles |
 | Mode éco | éco-conception du site lui-même |
 | Animations (`@keyframes`) et responsive (`@media`) | design soigné, site utilisable sur téléphone (plus de 65 % du trafic selon le cas) |
 | Labels « transparency » sur chaque produit | transparence structurelle (cas) |
@@ -231,11 +246,11 @@ Chaque élément est commenté dans le code, avec une source quand c'est utile.
 
 ## 5. Questions probables du jury, et nos réponses
 
-1. **« Comment votre site est-il une plateforme ? »** Il met en relation des acteurs indépendants :
-   - cafés, producteurs et coursiers (côté offre) ;
-   - clients, boutiques, ferme à champignons et associations (côté demande).
+1. **« Comment votre site est-il une plateforme ? »** EcoBrand ne fabrique pas de savon. Il met en relation des acteurs indépendants :
+   - 6 petits fabricants de savon en France, des cafés, des agriculteurs et des coursiers (côté offre) ;
+   - clients, boutiques, hôtels, ferme à champignons et associations (côté demande).
 
-   EcoBrand est l'intermédiaire technologique au milieu (tableau de `partners.html`, cours S3). Plus il y a de cafés, plus il y a de savons et de clients : c'est un effet de réseau croisé.
+   EcoBrand est l'intermédiaire technologique au milieu (tableau de `partners.html`, cours S3) : il vérifie et publie les données des fabricants, encaisse les paiements, regroupe les savons dans son hub de Gerland et livre. Il garde 25 % du prix (le fabricant garde 75 %). Plus il y a de fabricants, plus il y a de choix, donc de clients, donc de ventes pour chaque fabricant : c'est un effet de réseau croisé. On est passé d'un modèle **pipeline** (en 2025, on fabriquait nous-mêmes) à une **plateforme** (2026).
 2. **« Comment fonctionne votre calculateur ? »** Poids en tonnes × distance × facteur du mode de transport, avec des facteurs sourcés.
    - Il ne compte **que** le transport, et on l'écrit clairement.
    - Démo : 0.4 kg sur 9200 km donne 0.773 kg en avion et 0.029 kg en bateau.
@@ -256,6 +271,8 @@ Chaque élément est commenté dans le code, avec une source quand c'est utile.
 10. **« Quelle sécurité pour le mot de passe ? »** Ici c'est une démo.
     - Sur un vrai site, il faudrait HTTPS, un mot de passe chiffré (hashé) et un prestataire de paiement certifié.
     - Limite connue : `innerHTML` avec le texte tapé par l'utilisateur ne poserait un risque (XSS) que sur un vrai site avec serveur. Ici, le message ne s'affiche qu'à la personne qui l'a tapé.
+11. **« Pourquoi votre CO₂ de transport moyen augmente entre 2025 et 2026 (3.4 g → 4.2 g) ? »** Parce que la méthode compte maintenant aussi le trajet du savon fini, de chaque fabricant jusqu'à notre hub de Lyon. En 2025, on fabriquait à Lyon, donc ce trajet n'existait pas. On l'écrit sous le tableau d'`impact.html` : une méthode plus complète, pas un moins bon résultat. Cacher ce chiffre serait du greenwashing.
+12. **« Qu'est-ce qui pèse le plus dans le transport ? »** Le savon fini (120 g), pas les ingrédients exotiques : le matcha fait 16 000 km en bateau mais n'émet que 0.26 g, car il n'y en a que 2 g et le bateau est très efficace. Le trajet Grasse → Lyon (470 km en camion) émet 6.77 g. C'est pour ça qu'on cherche des fabricants proches de Lyon.
 
 ---
 

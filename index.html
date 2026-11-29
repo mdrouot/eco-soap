@@ -51,14 +51,12 @@
             <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
         </header>
 
-        <!-- Hero: the first thing visitors see. The photo is a CSS background (style.css, section 3). -->
+        <!-- Hero: one photo that sums up EcoBrand. Like a market, our platform brings many small makers
+             and their customers together in one place. The motto is placed on top of the photo
+             with position: absolute (style.css, section 3). -->
         <div class="hero">
-            <p class="eyebrow">Handmade in Gerland, Lyon &middot; #EcoB</p>
-            <h1>EcoBrand for the Planet!</h1>
-            <p>Natural soaps that give the used coffee grounds of Lyon's cafés a second life,
-                with every claim backed by data you can check yourself.</p>
-            <a class="button" href="products.html">Shop our soaps</a>
-            <a class="button button-light" href="partners.html">Become a partner</a>
+            <img class="hero-photo" src="images/hero.jpg" alt="Shoppers walking between the stalls of small producers at a sunny outdoor market in the south of France">
+            <h1 class="hero-title">EcoBrand for the Planet!</h1>
         </div>
 
         <main>
@@ -74,12 +72,13 @@
                             Every morning, we watched the café behind us throw away kilos of used coffee grounds.
                             Every evening, we read about brands promising to save the planet without showing any proof.
                             We decided to do something about both.</p>
-                        <p>Today, EcoBrand makes six natural and vegan soaps in a small workshop in Gerland.
-                            Our signature <span class="highlight">Coffee Soap</span> uses grounds that we collect
+                        <p>Today, EcoBrand does not make soap itself. It brings together six small, independent soap makers
+                            from Lyon, the Drôme, Provence and Marseille, and sells their natural and vegan soaps in one place.
+                            Our signature <span class="highlight">Coffee Soap</span> is made in Lyon with grounds that we collect
                             by cargo bike from partner cafés, and every soap is wrapped in recycled paper instead of plastic.</p>
                         <p>But EcoBrand is more than a soap shop: it is a <span class="highlight">platform</span>.
-                            It connects cafés that want to reduce their waste, farmers who grow our natural ingredients,
-                            shops that sell our soaps and customers who want to buy responsibly.
+                            It connects small makers who want to reach more customers, cafés that want to reduce their waste,
+                            farmers who grow natural ingredients, shops that sell the soaps and customers who want to buy responsibly.
                             Green colours and leaf icons are not proof, so we publish our supply chain data,
                             our methods and our limits. That way, you can check every claim yourself.</p>
                         <a class="button" href="about.html">Read our full story</a>
@@ -107,7 +106,7 @@
                     </div>
                     <div class="card">
                         <h3>Connect</h3>
-                        <p>Bring cafés, farmers, shops, couriers and customers together on one platform, so each of them gains something.</p>
+                        <p>Bring small soap makers, cafés, farmers, shops, couriers and customers together on one platform, so each of them gains something.</p>
                     </div>
                 </div>
             </section>
@@ -115,22 +114,22 @@
             <!-- HOW THE PLATFORM WORKS: the actors of our ecosystem -->
             <section class="panel">
                 <p class="eyebrow">How the platform works</p>
-                <h2>From café waste to your bathroom, in four steps</h2>
+                <h2>From small makers to your bathroom, in four steps</h2>
                 <div class="card-row">
                     <div class="card">
                         <span class="step-number">1</span>
-                        <h3>Cafés</h3>
-                        <p>Partner cafés keep their used coffee grounds. We collect them by cargo bike and pay them in cash or in soaps.</p>
+                        <h3>Farmers and cafés</h3>
+                        <p>Farmers grow the oils and plants. Partner cafés in Lyon keep their used coffee grounds, and we collect them by cargo bike.</p>
                     </div>
                     <div class="card">
                         <span class="step-number">2</span>
-                        <h3>Farmers and producers</h3>
-                        <p>They supply our oils and plants, and share the data we publish: origin, distance, transport and certifications.</p>
+                        <h3>Small soap makers</h3>
+                        <p>Six independent makers across France make the soaps by hand and share their data: origin, distance, transport and certifications.</p>
                     </div>
                     <div class="card">
                         <span class="step-number">3</span>
-                        <h3>Our workshop</h3>
-                        <p>We make the soaps by hand in Gerland, then sell them online and through zero-waste shops in Lyon.</p>
+                        <h3>EcoBrand</h3>
+                        <p>We check and publish each maker's data, gather the soaps in our hub in Gerland and sell them online and in zero-waste shops.</p>
                     </div>
                     <div class="card">
                         <span class="step-number">4</span>
@@ -149,7 +148,7 @@
                         <span class="badge">Upcycled</span>
                         <img class="photo" src="images/soap-coffee.jpg" alt="Brown handmade soap bars next to a bowl of coffee grounds">
                         <h3>Coffee Soap</h3>
-                        <p>Our signature soap, with coffee grounds from Lyon's cafés.</p>
+                        <p>Our signature soap, made in Lyon with grounds from the city's cafés.</p>
                         <p class="price">€7.90</p>
                         <a class="button" href="product.html#coffee">View product</a>
                     </div>
@@ -157,7 +156,7 @@
                         <span class="badge">Local</span>
                         <img class="photo" src="images/soap-lavender.jpg" alt="Handmade soap bars surrounded by dried lavender">
                         <h3>Lavender Soap</h3>
-                        <p>Organic lavender from the Valensole plateau, in Provence.</p>
+                        <p>Made by a lavender farm on the Valensole plateau, in Provence.</p>
                         <p class="price">€8.90</p>
                         <a class="button" href="product.html#lavender">View product</a>
                     </div>
@@ -165,7 +164,7 @@
                         <span class="badge badge-new">New</span>
                         <img class="photo" src="images/soap-matcha.jpg" alt="Dark green tea soap bar next to a wooden brush">
                         <h3>Matcha Soap</h3>
-                        <p>Green tea from Japan, shipped by sea: 26 times less CO<sub>2</sub> than by plane.</p>
+                        <p>Made in Marseille with green tea from Japan that travels by sea, never by plane.</p>
                         <p class="price">€9.50</p>
                         <a class="button" href="product.html#matcha">View product</a>
                     </div>
@@ -208,7 +207,7 @@
                     <div>
                         <h2>Contact us</h2>
                         <address>
-                            <strong>EcoBrand workshop and shop</strong><br>
+                            <strong>EcoBrand hub and showroom</strong><br>
                             12 Rue de Gerland, 69007 Lyon, France<br>
                             Email: <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a><br>
                             Phone: +33 4 65 71 23 45<br>
@@ -217,7 +216,7 @@
                     </div>
                     <div>
                         <h3>Opening hours</h3>
-                        <p>Workshop shop: Wednesday to Saturday, 10:00 to 18:00.<br>
+                        <p>Showroom: Wednesday to Saturday, 10:00 to 18:00.<br>
                             Online orders: every day, sent within 2 working days.<br>
                             Follow us with <span class="highlight">#EcoB</span>.</p>
                         <a class="button button-light" href="about.html#visit">Find us on the map</a>
@@ -234,7 +233,7 @@
             <div class="footer-columns">
                 <div>
                     <h4>EcoBrand</h4>
-                    <p>Natural soaps handmade in Lyon with coffee grounds from local cafés.<br>
+                    <p>Natural soaps from small French makers, and a second life for Lyon's coffee grounds.<br>
                         <strong>EcoBrand for the Planet!</strong> #EcoB</p>
                 </div>
                 <div>

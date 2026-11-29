@@ -14,7 +14,7 @@
 
    Things that go beyond the JS Guide are explained in a comment where they
    are used: localStorage, functions with parameters (the values in brackets),
-   .checked, .includes(), .toLowerCase() and .toUpperCase().
+   .checked, .includes(), .toLowerCase(), .toUpperCase(), oninput and style.order.
    ===================================================================== */
 
 
@@ -186,27 +186,27 @@ function saveQuantity(product) {
     return true;
 }
 
-// "Update cart" button
-function updateCart() {
-    // 1. Save the six quantity boxes
-    const coffeeOk = saveQuantity("coffee");
-    const aloeOk = saveQuantity("aloe");
-    const roseOk = saveQuantity("rose");
-    const lavenderOk = saveQuantity("lavender");
-    const oliveOk = saveQuantity("olive");
-    const matchaOk = saveQuantity("matcha");
+// Called each time the customer changes a quantity box, for example
+// oninput="changeQuantity('coffee')": the cart updates straight away, without any button.
+// "oninput" runs the function at every change in the box (typing or the small arrows).
+// Source: https://www.w3schools.com/jsref/event_oninput.asp
+function changeQuantity(product) {
+    // 1. While the customer is still typing, the box can be empty: wait for a number
+    if (document.getElementById(product + "Input").value === "") {
+        return;
+    }
 
-    // 2. Redraw the table and the counter with the saved values
-    showCart();
-    updateCartCount();
-
-    // 3. Tell the customer what happened
-    if (coffeeOk && aloeOk && roseOk && lavenderOk && oliveOk && matchaOk) {
+    // 2. Save the new quantity, or explain why it was refused
+    if (saveQuantity(product)) {
         showSuccess("cartStatus", "Your cart has been updated.");
     } else {
-        showError("cartStatus", "Please use whole numbers of 0 or more. Incorrect values were not saved.");
+        showError("cartStatus", "Please use a whole number of 0 or more. This value was not saved.");
+        return;
     }
-    return false;
+
+    // 3. Redraw the table and the counter in the navigation bar
+    showCart();
+    updateCartCount();
 }
 
 // Puts every quantity back to 0 (used by "Empty my cart" and after a payment)
@@ -239,7 +239,7 @@ function clearCart() {
 function fillJourney() {
     const journey = document.getElementById("journey").value;
 
-    // Approximate distances from our workshop in Lyon
+    // Approximate distances from our hub in Lyon
     if (journey === "paris") {
         document.getElementById("distance").value = 465;
         document.getElementById("transport").value = "road";
@@ -341,6 +341,13 @@ function resetCarbon() {
    if / else if / else. It does not learn: it is not machine learning.
    ===================================================================== */
 
+// Puts one product sheet back in its normal place, without the green frame
+function resetSheet(product) {
+    const sheet = document.getElementById(product);
+    sheet.style.order = "0";
+    sheet.classList.remove("recommended");
+}
+
 function findMySoap() {
     // 1. Read the three answers
     const skin = document.getElementById("skinType").value;
@@ -372,15 +379,15 @@ function findMySoap() {
     } else if (scent === "floral") {
         soap = "Rose Soap";
         anchor = "rose";
-        reason = "you like floral scents, and our rose water comes from Grasse, in France.";
+        reason = "you like floral scents, and it is made in Grasse, the French capital of perfume.";
     } else if (scent === "herbal") {
         soap = "Lavender Soap";
         anchor = "lavender";
-        reason = "you like herbal scents, and our lavender grows in Provence.";
+        reason = "you like herbal scents, and it is made by a lavender farm in Provence.";
     } else if (priority === "local") {
         soap = "Coffee Soap";
         anchor = "coffee";
-        reason = "it has the shortest supply chain: its coffee grounds come from cafés in Lyon.";
+        reason = "it is made in Lyon with coffee grounds from Lyon's cafés: our shortest supply chain.";
     } else if (skin === "oily") {
         soap = "Matcha Soap";
         anchor = "matcha";
@@ -395,9 +402,23 @@ function findMySoap() {
         reason = "it is our signature soap and suits every skin type.";
     }
 
-    // 4. Show the recommendation with a link to the product sheet
+    // 4. Move the recommended soap to the top of the product sheets.
+    //    The sheets are in a flex container (style.css, section 6): the sheet with
+    //    the smallest "order" is shown first. Source: https://www.w3schools.com/cssref/css3_pr_order.asp
+    //    First, every sheet goes back to its normal place (useful if the quiz is answered twice).
+    resetSheet("coffee");
+    resetSheet("aloe");
+    resetSheet("rose");
+    resetSheet("lavender");
+    resetSheet("olive");
+    resetSheet("matcha");
+    const sheet = document.getElementById(anchor);
+    sheet.style.order = "-1";
+    sheet.classList.add("recommended");
+
+    // 5. Show the recommendation with a link to the product sheet
     showSuccess("quizResult", "We recommend the <strong>" + soap + "</strong>: " + reason +
-        " <a href=\"#" + anchor + "\">See its product sheet</a>");
+        " It is now the first sheet below. <a href=\"#" + anchor + "\">See its product sheet</a>");
     return false;
 }
 
@@ -568,8 +589,10 @@ function askEcoBot() {
         answer = "There is no plastic in our packaging: each soap is wrapped in recycled paper and sent in a reused or recycled cardboard box. <a href=\"#q-packaging\">Read the full answer</a>";
     } else if (question.includes("return") || question.includes("refund") || question.includes("broken") || question.includes("damaged")) {
         answer = "If a soap arrives damaged or you change your mind, you have 14 days to tell us and we refund you. <a href=\"#q-return\">Read the full answer</a>";
+    } else if (question.includes("maker") || question.includes("makes") || question.includes("made") || question.includes("produc") || question.includes("artisan") || question.includes("workshop")) {
+        answer = "Six small, independent soap makers make our soaps, in Lyon, the Drôme, Provence and Marseille. EcoBrand does not make soap: we check their data, sell their soaps and deliver them to you. <a href=\"#q-makers\">Read the full answer</a>";
     } else if (question.includes("partner") || question.includes("café") || question.includes("cafe") || question.includes("supplier") || question.includes("farm")) {
-        answer = "Cafés, farms, shops and couriers can join our platform. <a href=\"partners.html\">See how to become a partner</a>";
+        answer = "Soap makers, cafés, farms, shops and couriers can join our platform. <a href=\"partners.html\">See how to become a partner</a>";
     } else if (question.includes("skin") || question.includes("allerg") || question.includes("sensitive")) {
         answer = "Every product sheet lists all the ingredients (INCI list). For sensitive skin, we suggest the Aloe Vera Soap. <a href=\"product.html\">Take our 3-question quiz</a>";
     } else if (question.includes("data") || question.includes("privacy") || question.includes("password") || question.includes("cookie")) {
@@ -666,6 +689,8 @@ function joinPartner() {
                 " Coffee Soaps a month, and keep " + kgPerYear.toFixed(0) +
                 " kg of grounds out of the bin every year. Ibrahim will contact you within 3 working days to organise the first collection.");
         }
+    } else if (partnerType === "maker") {
+        showSuccess("partnerResult", "Thank you, " + businessName + "! Macéo will contact you to visit your workshop and check your recipes and certifications. If your soaps join the platform, you will keep 75% of the price of each soap sold.");
     } else if (partnerType === "farm") {
         showSuccess("partnerResult", "Thank you, " + businessName + "! Leo will contact you to collect the data we publish about every supplier: origin, distance to Lyon, transport mode and certifications.");
     } else if (partnerType === "shop") {
@@ -754,17 +779,18 @@ function calculateStock() {
 function checkRestock() {
     const product = document.getElementById("restockProduct").value;
     const stock = Number(document.getElementById("restockStock").value);
-    const minimumStock = 40;          // below this number of soaps we must produce more
-    const targetStock = 150;          // number of soaps we want after a new production
+    const minimumStock = 40;          // below this number of soaps we must order more from the maker
+    const targetStock = 150;          // number of soaps we want after a delivery from the maker
 
     if (product === "" || isNaN(stock) || stock < 0) {
         showError("restockResult", "Please choose a soap and enter the current stock.");
     } else if (stock < minimumStock) {
-        const toProduce = targetStock - stock;
-        showError("restockResult", "Restock needed: only " + stock + " " + product + " left. Plan a production of " +
-            toProduce + " soaps (about " + (toProduce * 10 / 1000).toFixed(1) + " kg of coffee grounds if it is the Coffee Soap).");
+        const toOrder = targetStock - stock;
+        showError("restockResult", "Restock needed: only " + stock + " " + product + " left. Order " +
+            toOrder + " soaps from the maker (if it is the Coffee Soap, bring about " + (toOrder * 10 / 1000).toFixed(1) +
+            " kg of coffee grounds to our Lyon maker).");
     } else if (stock < minimumStock * 2) {
-        showSuccess("restockResult", "Stock is fine for now (" + stock + " soaps), but plan the next production soon.");
+        showSuccess("restockResult", "Stock is fine for now (" + stock + " soaps), but plan the next order to the maker soon.");
     } else {
         showSuccess("restockResult", "Stock is healthy: " + stock + " soaps. No action needed.");
     }

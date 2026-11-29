@@ -67,32 +67,42 @@
                     <input type="text" id="botQuestion" placeholder="For example: Are your soaps vegan?">
                     <input type="submit" value="Ask">
                 </form>
-                <p class="bot-reply" id="botReply" aria-live="polite"><strong>EcoBot:</strong> Hello! Ask me about delivery,
+                <p class="bot-reply" id="botReply" aria-live="polite"><strong>EcoBot:</strong> Hello! Ask me about our makers, delivery,
                     ingredients, packaging, returns, the carbon calculator, partnerships or your data.</p>
             </section>
 
             <!-- QUESTIONS AND ANSWERS: click a question to show or hide its answer (myscripts.js: toggleAnswer) -->
             <section>
                 <h2>Products and ingredients</h2>
+                <div class="faq-item" id="q-makers">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer13')">Who makes your soaps?</button>
+                    <div class="faq-answer hidden" id="answer13">
+                        <p>Six small, independent soap makers in France: in Lyon (Coffee Soap), in Die in the Drôme (Aloe Vera Soap),
+                            in Grasse (Rose Soap), on the Valensole plateau in Provence (Lavender Soap), in Nyons (Olive Oil Soap)
+                            and in Marseille (Matcha Soap). EcoBrand does not make soap: we check and publish each maker's data,
+                            gather their soaps in our hub in Gerland and deliver them to you. Each maker keeps 75% of the price of every soap.
+                            You make soap too? <a href="partners.html#join">Become a partner</a>.</p>
+                    </div>
+                </div>
                 <div class="faq-item" id="q-vegan">
                     <button type="button" class="faq-question" onclick="toggleAnswer('answer1')">Are your soaps vegan and cruelty-free?</button>
                     <div class="faq-answer hidden" id="answer1">
                         <p>Yes. All six soaps are made with plant oils only: no animal fat, no milk and no beeswax.
-                            We never test our products on animals, and we only work with suppliers who do not either.</p>
+                            Our makers never test their soaps on animals, and we only work with makers and suppliers who do not either.</p>
                     </div>
                 </div>
                 <div class="faq-item" id="q-grounds">
                     <button type="button" class="faq-question" onclick="toggleAnswer('answer2')">Why do you put used coffee grounds in soap? Is it hygienic?</button>
                     <div class="faq-answer hidden" id="answer2">
                         <p>Coffee grounds gently remove dead skin and absorb odours, for example on the hands after cooking.
-                            We collect them every week, dry them in our oven at low temperature and use them within one month.
+                            We collect them every week by cargo bike and bring them to our maker in Lyon, who dries them at low temperature and uses them within one month.
                             Only the Coffee Soap contains grounds; the other soaps do not smell of coffee.</p>
                     </div>
                 </div>
                 <div class="faq-item" id="q-organic">
                     <button type="button" class="faq-question" onclick="toggleAnswer('answer3')">Are all your ingredients organic?</button>
                     <div class="faq-answer hidden" id="answer3">
-                        <p>Not all of them, and we prefer to be honest about it. Our sunflower oil, lavender and matcha are certified organic.
+                        <p>Not all of them, and we prefer to be honest about it. The sunflower oil, the lavender and the matcha used by our makers are certified organic.
                             Our aloe vera juice is not certified yet, and coffee grounds cannot be certified because they are a waste.
                             Each product sheet tells you exactly what is certified.</p>
                     </div>
@@ -136,7 +146,7 @@
                     <button type="button" class="faq-question" onclick="toggleAnswer('answer8')">Is your packaging really plastic-free?</button>
                     <div class="faq-answer hidden" id="answer8">
                         <p>Yes. Each soap is wrapped in recycled paper and closed with a paper sticker. Orders travel in reused or
-                            recycled cardboard boxes, padded with shredded paper. You can bring the box back to our shop in Gerland.</p>
+                            recycled cardboard boxes, padded with shredded paper. You can bring the box back to our showroom in Gerland.</p>
                     </div>
                 </div>
                 <div class="faq-item" id="q-return">
@@ -230,7 +240,7 @@
             <div class="footer-columns">
                 <div>
                     <h4>EcoBrand</h4>
-                    <p>Natural soaps handmade in Lyon with coffee grounds from local cafés.<br>
+                    <p>Natural soaps from small French makers, and a second life for Lyon's coffee grounds.<br>
                         <strong>EcoBrand for the Planet!</strong> #EcoB</p>
                 </div>
                 <div>

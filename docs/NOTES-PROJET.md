@@ -43,6 +43,23 @@ Barème :
   - **règlement européen ESPR** : pas d'allégations trompeuses ;
   - en plus pour le savon : **règlement cosmétique 1223/2009** (liste INCI).
 
+## 2 bis. Notre modèle : une plateforme de petits fabricants (à connaître par cœur)
+
+EcoBrand **ne fabrique pas de savon**. C'est une plateforme installée à Gerland (bureau, hub de stockage et showroom) qui vend les savons de **6 petits fabricants indépendants** en France. Elle vérifie et publie leurs données, encaisse les paiements, regroupe les savons dans le hub et livre (vélo cargo à Lyon, relais ou domicile ailleurs). Elle garde **25 %** du prix, le fabricant garde **75 %**. Elle collecte aussi le marc des cafés lyonnais pour le fabricant du Coffee Soap.
+
+Histoire : en 2025, on fabriquait nous-mêmes (modèle **pipeline**) ; en mars 2026, on arrête de fabriquer et 6 fabricants rejoignent la plateforme.
+
+| Savon | Fabricant (fictif) | Lieu | CO₂ transport / savon | Plus gros poste |
+|---|---|---|---|---|
+| Coffee | Atelier Marc & Mousse | Lyon (Croix-Rousse) | 0.9 g | huile de tournesol, Drôme → Lyon, 110 km |
+| Olive Oil | Le Moulin Savonnier | Nyons (Drôme) | 2.7 g | savon fini, Nyons → Lyon, 190 km |
+| Aloe Vera | Atelier du Diois | Die (Drôme) | 4.6 g | savon fini, Die → Lyon, 160 km (aloe d'Espagne : 1.98 g) |
+| Lavender | Ferme Lavande Bleue | Valensole (Provence) | 4.8 g | savon fini, Valensole → Lyon, 330 km |
+| Matcha | Savonnerie Calanque | Marseille (comme sur la photo) | 5.2 g | savon fini, Marseille → Lyon, 315 km (matcha par bateau : 0.26 g) |
+| Rose | Savonnerie Pétale | Grasse | 6.9 g | savon fini, Grasse → Lyon, 470 km |
+
+Le CO₂ compte : ingrédients → fabricant, puis savon fini (120 g avec l'emballage) → hub de Lyon. Calcul : g de CO₂ = grammes × km × facteur / 1000. Exemple : 120 × 470 × 0.12 / 1000 = 6.77 g.
+
 ## 3. Les concepts du cours et où ils sont dans le site
 
 | Cours | Concept | Où |

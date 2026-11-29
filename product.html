@@ -53,7 +53,7 @@
 
         <div class="page-banner">
             <h1>Product sheets</h1>
-            <p>Everything about each soap: full ingredient list, origin, weight and how to use it.
+            <p>Everything about each soap: who made it, full ingredient list, origin, weight and how to use it.
                 Not sure which one to choose? Answer three questions.</p>
         </div>
 
@@ -104,228 +104,262 @@
             <p class="cart-message" id="cartMessage" aria-live="polite"></p>
 
             <!-- ONE SHEET PER SOAP. Each sheet has an id, so a link such as product.html#coffee opens it directly. -->
-            <article class="panel" id="coffee">
-                <div class="two-columns">
-                    <div>
-                        <img class="photo rounded-photo" src="images/soap-coffee.jpg" alt="Brown handmade soap bars next to a bowl of coffee grounds">
+            <!-- The sheets are in a flex container: the quiz can move the recommended soap to the top
+                 with the CSS property "order" (myscripts.js, section 5, and style.css, section 6). -->
+            <div id="sheets">
+                <article class="panel" id="coffee">
+                    <div class="two-columns">
+                        <div>
+                            <img class="photo rounded-photo" src="images/soap-coffee.jpg" alt="Brown handmade soap bars next to a bowl of coffee grounds">
+                        </div>
+                        <div>
+                            <p class="recommended-tag">Recommended for you by the quiz</p>
+                            <p class="eyebrow">Our signature soap</p>
+                            <h2>Coffee Soap</h2>
+                            <p class="price">€7.90</p>
+                            <p>A gently exfoliating soap made in Lyon by Atelier Marc &amp; Mousse, with used coffee grounds that we collect by cargo bike from our partner cafés.
+                                The grounds are dried, then mixed into the soap: they remove dead skin and leave a light coffee scent.</p>
+                            <table>
+                                <tr>
+                                    <th>Weight</th>
+                                    <td>100 g of soap (120 g with packaging)</td>
+                                </tr>
+                                <tr>
+                                    <th>Ingredients (INCI)</th>
+                                    <td>Sodium Sunflowerate, Aqua, Glycerin, Coffea Arabica Seed Powder, Helianthus Annuus Seed Oil</td>
+                                </tr>
+                                <tr>
+                                    <th>Made by</th>
+                                    <td>Atelier Marc &amp; Mousse, a two-person soap workshop in the Croix-Rousse, Lyon</td>
+                                </tr>
+                                <tr>
+                                    <th>Origin of the ingredients</th>
+                                    <td>Coffee grounds from Lyon's cafés; sunflower oil from a cooperative in the Drôme (France)</td>
+                                </tr>
+                                <tr>
+                                    <th>Transport CO<sub>2</sub></th>
+                                    <td>0.9 g per soap (<a href="products.html#supply-chain">see the supply chain</a>)</td>
+                                </tr>
+                                <tr>
+                                    <th>How to use</th>
+                                    <td>Wet the soap, make a lather in your hands and rinse. Keep it dry on a draining soap dish between uses.</td>
+                                </tr>
+                            </table>
+                            <button type="button" onclick="addToCart('coffee', 'Coffee Soap')">Add to cart</button>
+                        </div>
                     </div>
-                    <div>
-                        <p class="eyebrow">Our signature soap</p>
-                        <h2>Coffee Soap</h2>
-                        <p class="price">€7.90</p>
-                        <p>A gently exfoliating soap made with used coffee grounds collected by cargo bike from our partner cafés in Lyon.
-                            The grounds are dried, then mixed into the soap: they remove dead skin and leave a light coffee scent.</p>
-                        <table>
-                            <tr>
-                                <th>Weight</th>
-                                <td>100 g of soap (120 g with packaging)</td>
-                            </tr>
-                            <tr>
-                                <th>Ingredients (INCI)</th>
-                                <td>Sodium Sunflowerate, Aqua, Glycerin, Coffea Arabica Seed Powder, Helianthus Annuus Seed Oil</td>
-                            </tr>
-                            <tr>
-                                <th>Origin</th>
-                                <td>Coffee grounds from Lyon; sunflower oil from the Drôme (France)</td>
-                            </tr>
-                            <tr>
-                                <th>Transport CO<sub>2</sub></th>
-                                <td>0.8 g per soap (<a href="products.html#supply-chain">see the supply chain</a>)</td>
-                            </tr>
-                            <tr>
-                                <th>How to use</th>
-                                <td>Wet the soap, make a lather in your hands and rinse. Keep it dry on a draining soap dish between uses.</td>
-                            </tr>
-                        </table>
-                        <button type="button" onclick="addToCart('coffee', 'Coffee Soap')">Add to cart</button>
-                    </div>
-                </div>
-            </article>
+                </article>
 
-            <article class="panel" id="aloe">
-                <div class="two-columns">
-                    <div>
-                        <img class="photo rounded-photo" src="images/soap-aloe.jpg" alt="Pale green handmade soap bar tied with twine">
+                <article class="panel" id="aloe">
+                    <div class="two-columns">
+                        <div>
+                            <img class="photo rounded-photo" src="images/soap-aloe.jpg" alt="Pale green handmade soap bar tied with twine">
+                        </div>
+                        <div>
+                            <p class="recommended-tag">Recommended for you by the quiz</p>
+                            <p class="eyebrow">For sensitive skin</p>
+                            <h2>Aloe Vera Soap</h2>
+                            <p class="price">€8.50</p>
+                            <p>A soothing, fragrance-free soap with aloe vera juice, made by a small workshop in Die, in the Drôme. It contains no essential oil, so it is our best choice for sensitive skin.</p>
+                            <table>
+                                <tr>
+                                    <th>Weight</th>
+                                    <td>100 g of soap (120 g with packaging)</td>
+                                </tr>
+                                <tr>
+                                    <th>Ingredients (INCI)</th>
+                                    <td>Sodium Sunflowerate, Aloe Barbadensis Leaf Juice, Aqua, Glycerin, Helianthus Annuus Seed Oil</td>
+                                </tr>
+                                <tr>
+                                    <th>Made by</th>
+                                    <td>Atelier du Diois, a small soap workshop in Die (Drôme)</td>
+                                </tr>
+                                <tr>
+                                    <th>Origin of the ingredients</th>
+                                    <td>Aloe vera juice from Almería (Spain); sunflower oil from a cooperative in the Drôme (France)</td>
+                                </tr>
+                                <tr>
+                                    <th>Transport CO<sub>2</sub></th>
+                                    <td>4.6 g per soap</td>
+                                </tr>
+                                <tr>
+                                    <th>How to use</th>
+                                    <td>Use on the face and body. Rinse well with warm water.</td>
+                                </tr>
+                            </table>
+                            <button type="button" onclick="addToCart('aloe', 'Aloe Vera Soap')">Add to cart</button>
+                        </div>
                     </div>
-                    <div>
-                        <p class="eyebrow">For sensitive skin</p>
-                        <h2>Aloe Vera Soap</h2>
-                        <p class="price">€8.50</p>
-                        <p>A soothing, fragrance-free soap with aloe vera juice. We add no essential oil, so it is our best choice for sensitive skin.</p>
-                        <table>
-                            <tr>
-                                <th>Weight</th>
-                                <td>100 g of soap (120 g with packaging)</td>
-                            </tr>
-                            <tr>
-                                <th>Ingredients (INCI)</th>
-                                <td>Sodium Sunflowerate, Aloe Barbadensis Leaf Juice, Aqua, Glycerin, Helianthus Annuus Seed Oil</td>
-                            </tr>
-                            <tr>
-                                <th>Origin</th>
-                                <td>Aloe vera juice from Almería (Spain); sunflower oil from the Drôme (France)</td>
-                            </tr>
-                            <tr>
-                                <th>Transport CO<sub>2</sub></th>
-                                <td>3.0 g per soap</td>
-                            </tr>
-                            <tr>
-                                <th>How to use</th>
-                                <td>Use on the face and body. Rinse well with warm water.</td>
-                            </tr>
-                        </table>
-                        <button type="button" onclick="addToCart('aloe', 'Aloe Vera Soap')">Add to cart</button>
-                    </div>
-                </div>
-            </article>
+                </article>
 
-            <article class="panel" id="rose">
-                <div class="two-columns">
-                    <div>
-                        <img class="photo rounded-photo" src="images/soap-rose.jpg" alt="Pink soap bar topped with dried rosebuds">
+                <article class="panel" id="rose">
+                    <div class="two-columns">
+                        <div>
+                            <img class="photo rounded-photo" src="images/soap-rose.jpg" alt="Pink soap bar topped with dried rosebuds">
+                        </div>
+                        <div>
+                            <p class="recommended-tag">Recommended for you by the quiz</p>
+                            <p class="eyebrow">New</p>
+                            <h2>Rose Soap</h2>
+                            <p class="price">€9.90</p>
+                            <p>A delicate floral soap made in Grasse, the French capital of perfume, with local rose water and natural pink clay.</p>
+                            <table>
+                                <tr>
+                                    <th>Weight</th>
+                                    <td>100 g of soap (120 g with packaging)</td>
+                                </tr>
+                                <tr>
+                                    <th>Ingredients (INCI)</th>
+                                    <td>Sodium Olivate, Aqua, Rosa Damascena Flower Water, Glycerin, Kaolin, Olea Europaea Fruit Oil</td>
+                                </tr>
+                                <tr>
+                                    <th>Made by</th>
+                                    <td>Savonnerie Pétale, a small soap maker in Grasse (Alpes-Maritimes)</td>
+                                </tr>
+                                <tr>
+                                    <th>Origin of the ingredients</th>
+                                    <td>Rose water from the fields around Grasse; olive oil from a mill near Grasse (France)</td>
+                                </tr>
+                                <tr>
+                                    <th>Transport CO<sub>2</sub></th>
+                                    <td>6.9 g per soap: our highest, because Grasse is 470 km from our hub in Lyon</td>
+                                </tr>
+                                <tr>
+                                    <th>How to use</th>
+                                    <td>Perfect for the hands and the body. Keep it away from water between uses so that it lasts longer.</td>
+                                </tr>
+                            </table>
+                            <button type="button" onclick="addToCart('rose', 'Rose Soap')">Add to cart</button>
+                        </div>
                     </div>
-                    <div>
-                        <p class="eyebrow">New</p>
-                        <h2>Rose Soap</h2>
-                        <p class="price">€9.90</p>
-                        <p>A delicate floral soap made with rose water from Grasse, the French capital of perfume, and coloured with natural pink clay.</p>
-                        <table>
-                            <tr>
-                                <th>Weight</th>
-                                <td>100 g of soap (120 g with packaging)</td>
-                            </tr>
-                            <tr>
-                                <th>Ingredients (INCI)</th>
-                                <td>Sodium Sunflowerate, Aqua, Rosa Damascena Flower Water, Glycerin, Kaolin, Helianthus Annuus Seed Oil</td>
-                            </tr>
-                            <tr>
-                                <th>Origin</th>
-                                <td>Rose water from Grasse; sunflower oil from the Drôme (France)</td>
-                            </tr>
-                            <tr>
-                                <th>Transport CO<sub>2</sub></th>
-                                <td>1.4 g per soap</td>
-                            </tr>
-                            <tr>
-                                <th>How to use</th>
-                                <td>Perfect for the hands and the body. Keep it away from water between uses so that it lasts longer.</td>
-                            </tr>
-                        </table>
-                        <button type="button" onclick="addToCart('rose', 'Rose Soap')">Add to cart</button>
-                    </div>
-                </div>
-            </article>
+                </article>
 
-            <article class="panel" id="lavender">
-                <div class="two-columns">
-                    <div>
-                        <img class="photo rounded-photo" src="images/soap-lavender.jpg" alt="Handmade soap bars surrounded by dried lavender">
+                <article class="panel" id="lavender">
+                    <div class="two-columns">
+                        <div>
+                            <img class="photo rounded-photo" src="images/soap-lavender.jpg" alt="Handmade soap bars surrounded by dried lavender">
+                        </div>
+                        <div>
+                            <p class="recommended-tag">Recommended for you by the quiz</p>
+                            <p class="eyebrow">Made in Provence</p>
+                            <h2>Lavender Soap</h2>
+                            <p class="price">€8.90</p>
+                            <p>A relaxing soap made by a family farm on the Valensole plateau, with the organic lavender oil and dried flowers of its own fields.</p>
+                            <table>
+                                <tr>
+                                    <th>Weight</th>
+                                    <td>100 g of soap (120 g with packaging)</td>
+                                </tr>
+                                <tr>
+                                    <th>Ingredients (INCI)</th>
+                                    <td>Sodium Sunflowerate, Aqua, Glycerin, Lavandula Angustifolia Oil, Lavandula Angustifolia Flower, Helianthus Annuus Seed Oil, Linalool*</td>
+                                </tr>
+                                <tr>
+                                    <th>Made by</th>
+                                    <td>Ferme Lavande Bleue, a family lavender farm in Valensole (Provence)</td>
+                                </tr>
+                                <tr>
+                                    <th>Origin of the ingredients</th>
+                                    <td>Lavender from the farm's own fields; sunflower oil from a neighbouring farm (France)</td>
+                                </tr>
+                                <tr>
+                                    <th>Transport CO<sub>2</sub></th>
+                                    <td>4.8 g per soap (<a href="products.html#supply-chain">see the supply chain</a>)</td>
+                                </tr>
+                                <tr>
+                                    <th>How to use</th>
+                                    <td>Ideal in the evening. *Linalool is naturally present in lavender oil; we list it because it can cause allergies.</td>
+                                </tr>
+                            </table>
+                            <button type="button" onclick="addToCart('lavender', 'Lavender Soap')">Add to cart</button>
+                        </div>
                     </div>
-                    <div>
-                        <p class="eyebrow">Made in Provence</p>
-                        <h2>Lavender Soap</h2>
-                        <p class="price">€8.90</p>
-                        <p>A relaxing soap with organic lavender oil and dried flowers from a family farm on the Valensole plateau.</p>
-                        <table>
-                            <tr>
-                                <th>Weight</th>
-                                <td>100 g of soap (120 g with packaging)</td>
-                            </tr>
-                            <tr>
-                                <th>Ingredients (INCI)</th>
-                                <td>Sodium Sunflowerate, Aqua, Glycerin, Lavandula Angustifolia Oil, Lavandula Angustifolia Flower, Helianthus Annuus Seed Oil, Linalool*</td>
-                            </tr>
-                            <tr>
-                                <th>Origin</th>
-                                <td>Lavender from Valensole (Provence); sunflower oil from the Drôme (France)</td>
-                            </tr>
-                            <tr>
-                                <th>Transport CO<sub>2</sub></th>
-                                <td>1.0 g per soap (<a href="products.html#supply-chain">see the supply chain</a>)</td>
-                            </tr>
-                            <tr>
-                                <th>How to use</th>
-                                <td>Ideal in the evening. *Linalool is naturally present in lavender oil; we list it because it can cause allergies.</td>
-                            </tr>
-                        </table>
-                        <button type="button" onclick="addToCart('lavender', 'Lavender Soap')">Add to cart</button>
-                    </div>
-                </div>
-            </article>
+                </article>
 
-            <article class="panel" id="olive">
-                <div class="two-columns">
-                    <div>
-                        <img class="photo rounded-photo" src="images/soap-olive.jpg" alt="Two green olive oil soap bars">
+                <article class="panel" id="olive">
+                    <div class="two-columns">
+                        <div>
+                            <img class="photo rounded-photo" src="images/soap-olive.jpg" alt="Two green olive oil soap bars">
+                        </div>
+                        <div>
+                            <p class="recommended-tag">Recommended for you by the quiz</p>
+                            <p class="eyebrow">For dry skin</p>
+                            <h2>Olive Oil Soap</h2>
+                            <p class="price">€7.50</p>
+                            <p>A rich and nourishing soap made only with olive oil, in the Mediterranean tradition, by a family that presses its own olives in Nyons.</p>
+                            <table>
+                                <tr>
+                                    <th>Weight</th>
+                                    <td>100 g of soap (120 g with packaging)</td>
+                                </tr>
+                                <tr>
+                                    <th>Ingredients (INCI)</th>
+                                    <td>Sodium Olivate, Aqua, Glycerin, Olea Europaea Fruit Oil</td>
+                                </tr>
+                                <tr>
+                                    <th>Made by</th>
+                                    <td>Le Moulin Savonnier, an olive mill and soap workshop in Nyons (Drôme)</td>
+                                </tr>
+                                <tr>
+                                    <th>Origin of the ingredients</th>
+                                    <td>Olive oil pressed in the maker's own mill in Nyons (France)</td>
+                                </tr>
+                                <tr>
+                                    <th>Transport CO<sub>2</sub></th>
+                                    <td>2.7 g per soap (<a href="products.html#supply-chain">see all our soaps</a>)</td>
+                                </tr>
+                                <tr>
+                                    <th>How to use</th>
+                                    <td>Suitable for the whole family, even for dry or very dry skin.</td>
+                                </tr>
+                            </table>
+                            <button type="button" onclick="addToCart('olive', 'Olive Oil Soap')">Add to cart</button>
+                        </div>
                     </div>
-                    <div>
-                        <p class="eyebrow">For dry skin</p>
-                        <h2>Olive Oil Soap</h2>
-                        <p class="price">€7.50</p>
-                        <p>A rich and nourishing soap made only with olive oil, in the Mediterranean tradition.</p>
-                        <table>
-                            <tr>
-                                <th>Weight</th>
-                                <td>100 g of soap (120 g with packaging)</td>
-                            </tr>
-                            <tr>
-                                <th>Ingredients (INCI)</th>
-                                <td>Sodium Olivate, Aqua, Glycerin, Olea Europaea Fruit Oil</td>
-                            </tr>
-                            <tr>
-                                <th>Origin</th>
-                                <td>Olive oil from a cooperative in Puglia (Italy)</td>
-                            </tr>
-                            <tr>
-                                <th>Transport CO<sub>2</sub></th>
-                                <td>9.6 g per soap: our highest. We are looking for a French olive oil producer.</td>
-                            </tr>
-                            <tr>
-                                <th>How to use</th>
-                                <td>Suitable for the whole family, even for dry or very dry skin.</td>
-                            </tr>
-                        </table>
-                        <button type="button" onclick="addToCart('olive', 'Olive Oil Soap')">Add to cart</button>
-                    </div>
-                </div>
-            </article>
+                </article>
 
-            <article class="panel" id="matcha">
-                <div class="two-columns">
-                    <div>
-                        <img class="photo rounded-photo" src="images/soap-matcha.jpg" alt="Dark green tea soap bar next to a wooden brush">
+                <article class="panel" id="matcha">
+                    <div class="two-columns">
+                        <div>
+                            <img class="photo rounded-photo" src="images/soap-matcha.jpg" alt="Dark green tea soap bar next to a wooden brush">
+                        </div>
+                        <div>
+                            <p class="recommended-tag">Recommended for you by the quiz</p>
+                            <p class="eyebrow">New &middot; Made in Marseille</p>
+                            <h2>Matcha Soap</h2>
+                            <p class="price">€9.50</p>
+                            <p>A fresh soap made in Marseille with organic green tea powder from Uji, in Japan. Only 2 g of matcha per soap, shipped by sea and never by plane.</p>
+                            <table>
+                                <tr>
+                                    <th>Weight</th>
+                                    <td>100 g of soap (120 g with packaging)</td>
+                                </tr>
+                                <tr>
+                                    <th>Ingredients (INCI)</th>
+                                    <td>Sodium Olivate, Aqua, Glycerin, Camellia Sinensis Leaf Powder, Olea Europaea Fruit Oil</td>
+                                </tr>
+                                <tr>
+                                    <th>Made by</th>
+                                    <td>Savonnerie Calanque, a small soap maker in Marseille</td>
+                                </tr>
+                                <tr>
+                                    <th>Origin of the ingredients</th>
+                                    <td>Matcha from Uji (Japan); olive oil from a mill in Provence (France)</td>
+                                </tr>
+                                <tr>
+                                    <th>Transport CO<sub>2</sub></th>
+                                    <td>5.2 g per soap (<a href="products.html#supply-chain">see the supply chain</a>)</td>
+                                </tr>
+                                <tr>
+                                    <th>How to use</th>
+                                    <td>A good morning soap for normal to oily skin.</td>
+                                </tr>
+                            </table>
+                            <button type="button" onclick="addToCart('matcha', 'Matcha Soap')">Add to cart</button>
+                        </div>
                     </div>
-                    <div>
-                        <p class="eyebrow">New</p>
-                        <h2>Matcha Soap</h2>
-                        <p class="price">€9.50</p>
-                        <p>A fresh soap with organic green tea powder from Uji, in Japan. Only 2 g of matcha per soap, shipped by sea and never by plane.</p>
-                        <table>
-                            <tr>
-                                <th>Weight</th>
-                                <td>100 g of soap (120 g with packaging)</td>
-                            </tr>
-                            <tr>
-                                <th>Ingredients (INCI)</th>
-                                <td>Sodium Sunflowerate, Aqua, Glycerin, Camellia Sinensis Leaf Powder, Helianthus Annuus Seed Oil</td>
-                            </tr>
-                            <tr>
-                                <th>Origin</th>
-                                <td>Matcha from Uji (Japan); sunflower oil from the Drôme (France)</td>
-                            </tr>
-                            <tr>
-                                <th>Transport CO<sub>2</sub></th>
-                                <td>1.1 g per soap (<a href="products.html#supply-chain">see the supply chain</a>)</td>
-                            </tr>
-                            <tr>
-                                <th>How to use</th>
-                                <td>A good morning soap for normal to oily skin.</td>
-                            </tr>
-                        </table>
-                        <button type="button" onclick="addToCart('matcha', 'Matcha Soap')">Add to cart</button>
-                    </div>
-                </div>
-            </article>
+                </article>
+            </div>
 
             <p class="centered">
                 <a class="button button-light" href="products.html">Back to the shop</a>
@@ -341,7 +375,7 @@
             <div class="footer-columns">
                 <div>
                     <h4>EcoBrand</h4>
-                    <p>Natural soaps handmade in Lyon with coffee grounds from local cafés.<br>
+                    <p>Natural soaps from small French makers, and a second life for Lyon's coffee grounds.<br>
                         <strong>EcoBrand for the Planet!</strong> #EcoB</p>
                 </div>
                 <div>
