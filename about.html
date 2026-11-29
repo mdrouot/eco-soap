@@ -1,58 +1,247 @@
-
 <!DOCTYPE html>
+<!-- EcoBrand - Our Story. About us: our story, business model, founders, principles and workshop map. -->
 <html lang="en">
+    <head>
+        <!-- meta charset: the text uses UTF-8 (accents, euro sign). meta viewport: the page fits phone screens. -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> EcoBrand - Our Story </title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="myscripts.js" defer></script>
+    </head>
+    <body>
+        <!-- Message shown only when eco mode is on (see style.css, section 17) -->
+        <p class="eco-note">Eco mode is on: decorative photos and animations are hidden to save data and energy.</p>
 
-<head>
-    <meta charset="UTF-8">
-    <title>EcoBrand - About Us</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
+        <!-- Header: logo and navigation bar, the same on every page -->
+        <header id="topbar">
+            <a href="index.html" id="logo"><img src="images/logo.svg" alt="EcoBrand logo: a bar of soap with a coffee bean and a leaf" width="48" height="48"> EcoBrand</a>
+            <nav>
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Shop &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html">Shop &amp; carbon calculator</a></li>
+                            <li><a href="product.html">Product sheets &amp; quiz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="impact.html">Our Impact</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="dropdown">
+                        <a href="about.html" class="current">About &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html" class="current">Our story</a></li>
+                            <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                            <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+                    <li class="dropdown">
+                        <a href="regpay.html">Account &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="regpay.html">Register &amp; pay</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="employee.html">Employee area</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
+        </header>
 
-<body>
-
-    <header>
-        <h1>EcoBrand</h1>
-        <p>Natural Soap. Better Planet.</p>
-    </header>
-
-  <nav id="navigation">
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#products">Shop</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="cart.html">Shopping Cart</a></li>
-            <li><a href="login.html">Login</a></li>
-        </ul>
-    </nav>
-
-    <main>
-
-        <div class="intro">
-            <h2>About EcoBrand</h2>
-
-            <p>
-                At EcoBrand, we believe that small choices
-                can make a big difference.
-                We combine natural plant ingredients with
-                sustainable ideas to create handmade soaps.
-                By giving used coffee grounds a second life
-                and reducing unnecessary waste, we aim to
-                make everyday care more environmentally friendly.
-            </p>
-
-            <p><strong>Small Choices. Big Impact.</strong></p>
-
-            <a href="index.html#products" class="button">
-                Explore Our Soaps
-            </a>
+        <div class="page-banner">
+            <h1>Our story</h1>
+            <p>From a one-page website to a platform: how four students turned café waste into soap,
+                and why we publish the data behind every claim.</p>
         </div>
 
-    </main>
+        <main>
+            <!-- FROM A BROCHURE TO A PLATFORM -->
+            <section class="panel">
+                <div class="two-columns">
+                    <div>
+                        <p class="eyebrow">How it started</p>
+                        <h2>"This is not a platform, it is a brochure"</h2>
+                        <p>Our first website, in 2025, was a single page: a logo, a few nice photos and an email address.
+                            It said that we were sustainable, but it gave our visitors nothing to check.
+                            A café owner who wanted to give us coffee grounds had no way to contact the right person,
+                            and a customer who wanted to know where our oils came from had to trust us.</p>
+                        <p>So we rebuilt everything. In the old model, a <strong>pipeline</strong>, we made soap and sold it.
+                            In our new model, a <strong>platform</strong>, EcoBrand connects independent actors
+                            (cafés, farmers, shops, couriers and customers) who all gain something from each other.
+                            This website is the heart of that platform.</p>
+                    </div>
+                    <div>
+                        <img class="photo rounded-photo" src="images/cafe-partner.jpg" alt="A barista's hands preparing an espresso at a café counter">
+                    </div>
+                </div>
+            </section>
 
-    <footer>
-        <p>EcoBrand - Natural Soap. Better Planet.</p>
-    </footer>
+            <!-- OUR MILESTONES, in a table -->
+            <section class="panel">
+                <h2>Our milestones</h2>
+                <table>
+                    <tr>
+                        <th>Date</th>
+                        <th>What happened</th>
+                    </tr>
+                    <tr>
+                        <td>February 2025</td>
+                        <td>The idea, at a café table in Gerland, during our Information Systems and Web course.</td>
+                    </tr>
+                    <tr>
+                        <td>June 2025</td>
+                        <td>First test batch of Coffee Soap, with grounds from one café.</td>
+                    </tr>
+                    <tr>
+                        <td>October 2025</td>
+                        <td>Launch of our one-page website and of the hashtag #EcoB.</td>
+                    </tr>
+                    <tr>
+                        <td>March 2026</td>
+                        <td>Opening of our workshop and shop in Gerland. Six soaps in the collection.</td>
+                    </tr>
+                    <tr>
+                        <td>November 2026</td>
+                        <td>Launch of this platform: 14 partner cafés, a carbon calculator and published supply chain data.</td>
+                    </tr>
+                </table>
+            </section>
 
-</body>
+            <!-- OUR BUSINESS MODEL: create, capture and deliver value -->
+            <section class="band">
+                <h2 class="centered">Our business model</h2>
+                <div class="card-row">
+                    <div class="card">
+                        <h3>We create value</h3>
+                        <p>We turn a waste into a natural product, give cafés a free collection service
+                            and give farmers fair, long-term contracts.</p>
+                    </div>
+                    <div class="card">
+                        <h3>We capture value</h3>
+                        <p>We earn money from soap sales online and in shops, wholesale orders from zero-waste shops,
+                            and soap-making workshops.</p>
+                    </div>
+                    <div class="card">
+                        <h3>We deliver value</h3>
+                        <p>Through this website, our shop in Gerland, six partner shops in Lyon, and cargo-bike deliveries.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- THE FOUNDERS: floated profiles (CSS Guide 4.11, EcoBrand case 6.2) -->
+            <section id="founders">
+                <h2>The founders</h2>
+                <div class="founder">
+                    <img src="images/avatar-maceo.svg" alt="Initials of Macéo Drouot" width="110" height="110">
+                    <h3>Macéo Drouot</h3>
+                    <p class="role">Brand identity and ethical sourcing</p>
+                    <p>Macéo chooses every supplier and checks that what EcoBrand says matches what its supply chain really does.
+                        Before a new ingredient joins a recipe, Macéo visits the producer or asks for proof of its certifications.</p>
+                    <p><em>"If we cannot prove it, we do not say it."</em></p>
+                </div>
+                <div class="founder">
+                    <img src="images/avatar-leo.svg" alt="Initials of Leo Bancroft" width="110" height="110">
+                    <h3>Leo Bancroft</h3>
+                    <p class="role">Data integrity and supply chain</p>
+                    <p>Leo collects the data behind every claim: distances, emission factors, quantities and certifications.
+                        Leo also designed the method of our carbon calculator and wrote its disclaimer.</p>
+                    <p><em>"A number without its source is only an opinion."</em></p>
+                </div>
+                <div class="founder">
+                    <img src="images/avatar-li.svg" alt="Initials of Li Chenchang" width="110" height="110">
+                    <h3>Li Chenchang</h3>
+                    <p class="role">UX design and platform credibility</p>
+                    <p>Li designs the website and makes sure that every visitor, on a phone or a computer, can find
+                        and understand our data. Li also checks colours, contrasts and labels so that the site is accessible to everyone.</p>
+                    <p><em>"Trust should come from evidence, not from a green colour."</em></p>
+                </div>
+                <div class="founder">
+                    <img src="images/avatar-ibrahim.svg" alt="Initials of Ibrahim Baayer" width="110" height="110">
+                    <h3>Ibrahim Baayer</h3>
+                    <p class="role">Partnerships and ecosystem</p>
+                    <p>Ibrahim builds our network of partner cafés, farms, shops and couriers, and organises the cargo-bike
+                        collections of coffee grounds every week.</p>
+                    <p><em>"Every new café makes the platform more useful for everyone."</em></p>
+                </div>
+                <p class="after-founders table-note">We show our initials instead of photos: no stock photos and no AI-generated faces.</p>
+            </section>
+
+            <!-- OUR FIVE PRINCIPLES -->
+            <section class="panel">
+                <h2>Our five principles</h2>
+                <ol>
+                    <li><strong>Minimise toxic waste.</strong> Biodegradable recipes, no microplastics, and only suppliers
+                        that respect the EU REACH rules on chemical substances.</li>
+                    <li><strong>Responsible sourcing.</strong> Plant-based, vegan ingredients, certified organic whenever possible,
+                        and a full ingredient list (INCI) on every product sheet, as the EU cosmetics regulation requires.</li>
+                    <li><strong>Fair work.</strong> Fair prices agreed in advance with our farmers, and payment for every kilo of grounds our cafés give us.</li>
+                    <li><strong>Circularity.</strong> Upcycled coffee grounds, reused boxes, and no destruction of unsold products,
+                        as the French anti-waste law (AGEC law, 2020) requires: we give them to local charities.</li>
+                    <li><strong>Full transparency.</strong> Our data, our methods and our limits are published on this website.
+                        <a href="impact.html">See our impact page</a>.</li>
+                </ol>
+            </section>
+
+            <!-- VISIT US: embedded Google Map (HTML Guide 5.12) -->
+            <section class="panel" id="visit">
+                <h2>Visit our workshop in Gerland</h2>
+                <div class="two-columns">
+                    <div>
+                        <address>
+                            <strong>EcoBrand workshop and shop</strong><br>
+                            12 Rue de Gerland, 69007 Lyon, France<br>
+                            Wednesday to Saturday, 10:00 to 18:00<br>
+                            Metro line B, stop "Stade de Gerland"
+                        </address>
+                        <p>Come and watch us cut the soaps, bring back your cardboard box, or join one of our
+                            soap-making workshops (first Saturday of every month).</p>
+                    </div>
+                    <div class="media-frame">
+                        <!-- loading="lazy": the map only loads when it becomes visible on the screen -->
+                        <iframe src="https://maps.google.com/maps?q=Gerland%2C%20Lyon&amp;z=14&amp;output=embed" title="Map of the Gerland district in Lyon" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Button fixed to the bottom-right corner of the screen (position: fixed) -->
+        <a href="faq.html#ecobot" id="botButton">Ask EcoBot</a>
+
+        <!-- Footer: the same on every page -->
+        <footer>
+            <div class="footer-columns">
+                <div>
+                    <h4>EcoBrand</h4>
+                    <p>Natural soaps handmade in Lyon with coffee grounds from local cafés.<br>
+                        <strong>EcoBrand for the Planet!</strong> #EcoB</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <address>
+                        12 Rue de Gerland, 69007 Lyon, France<br>
+                        <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a><br>
+                        +33 4 65 71 23 45
+                    </address>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="products.html#calculator">Carbon calculator</a></li>
+                        <li><a href="partners.html">Become a partner</a></li>
+                        <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                        <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        <li><a href="faq.html#feedback">Contact form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">
+                &copy; <span id="year"></span> EcoBrand. Fictional company created for a student project
+                (4S1ISW, emlyon business school). Website designed and coded by
+                Macéo Drouot, Leo Bancroft, Li Chenchang &amp; Ibrahim Baayer.
+            </p>
+        </footer>
+    </body>
 </html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+    <!-- EcoBrand logo, drawn by hand with simple shapes (no template). -->
+    <!-- 1. Green circle = the planet ("EcoBrand for the Planet!") -->
+    <circle cx="50" cy="50" r="47" fill="#244d35"/>
+    <!-- 2. Cream rounded rectangle = a bar of soap -->
+    <rect x="22" y="40" width="56" height="34" rx="12" fill="#f8f7f2"/>
+    <!-- 3. Brown oval with a line = a coffee bean (our upcycled coffee grounds) -->
+    <ellipse cx="50" cy="57" rx="11" ry="8" fill="#6b4423"/>
+    <path d="M40 57 Q50 52 60 57" stroke="#f8f7f2" stroke-width="2" fill="none"/>
+    <!-- 4. Bright green leaf growing from the soap = natural ingredients -->
+    <path d="M50 40 C50 26 60 18 74 18 C74 32 64 40 50 40 Z" fill="#5fbf7f"/>
+    <path d="M50 40 C56 32 62 27 70 22" stroke="#244d35" stroke-width="2" fill="none"/>
+</svg>

@@ -1,280 +1,1081 @@
+/* =====================================================================
+   EcoBrand - style.css
+   ONE stylesheet shared by every page of the website (CSS Guide, section 1).
+
+   Colour palette (chosen to follow the EcoBrand case, section 6.2):
+   - #244d35  deep forest green   -> main elements (header, titles, footer)
+   - #f8f7f2  pale organic white  -> page background
+   - #23824a  bright green        -> call-to-action buttons
+                                     (darker than a "neon" green so that white text
+                                     keeps a contrast ratio above 4.5:1)
+   - #e4eee1  sage green          -> soft background bands
+   - #6b4423  coffee brown        -> accents linked to our coffee grounds
+   - #2b2b2b  almost black        -> body text (CSS Guide 4.4)
+
+   Fonts: only "web safe" fonts, so the site looks the same on every computer
+   (CSS Guide 4.6.4) and no font file has to be downloaded (lighter website).
+
+   Notes on code that goes beyond the course guides:
+   every rule of that kind has a comment explaining it and, when useful,
+   a source (w3schools.com).
+   ===================================================================== */
+
+
+/* ---------- 1. Base elements ---------- */
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f5f7f2;
-    color: #304638;
+    background-color: #f8f7f2;
+    color: #2b2b2b;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;          /* space between lines: easier to read */
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
     color: #244d35;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.25;
 }
 
 h2 {
-    text-align: center;
+    font-size: 30px;
+    margin-top: 0;
 }
 
-header {
+h3 {
+    font-size: 22px;
+}
+
+img {
+    max-width: 100%;           /* an image is never wider than its box (mobile friendly) */
+    height: auto;              /* keeps the right proportions when the width changes */
+}
+
+a:link,
+a:visited {
+    color: #23824a;
+}
+
+a:hover {
+    color: #244d35;
+}
+
+a:active {
+    color: #6b4423;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;            /* "auto" margins centre the page (Positioning & Tables guide) */
+    padding: 30px 20px 60px;
+}
+
+/* A small highlighted word inside a sentence (Positioning & Tables guide, lesson 01) */
+.highlight {
+    color: #23824a;
+    font-weight: bold;
+}
+
+/* Hidden element: JavaScript adds or removes this class (JS Guide 1.6) */
+.hidden {
+    display: none;
+}
+
+
+/* ---------- 2. Header and navigation bar ---------- */
+/* Flexbox navigation bar with a real image logo (EcoBrand case, section 6.2
+   and Positioning & Tables guide, lesson 04). */
+
+#topbar {
+    display: flex;
+    align-items: center;           /* beyond the guide: centres the items vertically */
+    flex-wrap: wrap;               /* beyond the guide: items go to a new line on small screens */
+    gap: 16px;
+    background-color: #244d35;
+    padding: 10px 24px;
+}
+
+#logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    text-decoration: none;
+}
+
+#topbar nav {
+    flex: 1;                       /* the navigation takes the space that is left */
+}
+
+/* The navigation bar is written as a list (CSS Guide 4.8) */
+#navigation {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;     /* beyond the guide: pushes the links to the right */
+    gap: 4px;
+}
+
+#navigation a:link,
+#navigation a:visited {
+    display: block;
+    padding: 10px 14px;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition-duration: 0.3s;     /* smooth colour change (Positioning & Tables guide, lesson 10) */
+}
+
+#navigation a:hover {
+    background-color: #3c7050;
+    color: white;
+}
+
+#navigation a:active {
+    background-color: #23824a;
+}
+
+/* The link of the page we are on (class added in the HTML of each page) */
+#navigation a.current {
+    background-color: #f8f7f2;
+    color: #244d35;
+}
+
+/* Drop-down menus: a relative parent with an absolute child
+   (same pattern as the "Certified" badge, Positioning & Tables guide, lesson 09). */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;                     /* just under the parent link */
+    left: 0;
+    z-index: 10;                   /* beyond the guide: keeps the menu above the page content */
+    min-width: 230px;
+    list-style-type: none;
+    margin: 0;
+    padding: 6px;
+    background-color: #244d35;
+    border-radius: 0 0 8px 8px;
+}
+
+/* Show the menu when the mouse is over the parent, or when a keyboard user
+   tabs into it (:focus-within is beyond the guide - source:
+   https://www.w3schools.com/cssref/sel_focus-within.php) */
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+/* Eco mode button in the header */
+#ecoButton {
+    background-color: transparent;
+    color: white;
+    border: 2px solid #5fbf7f;
+    padding: 8px 14px;
+    font-size: 15px;
+}
+
+#ecoButton:hover {
+    background-color: #5fbf7f;
+    color: #244d35;
+}
+
+
+/* ---------- 3. Page banners and home hero ---------- */
+
+.page-banner {
     background-color: #e4eee1;
     text-align: center;
     padding: 40px 20px;
 }
 
-header h1 {
+.page-banner h1 {
     font-size: 40px;
+    margin: 0 0 10px;
 }
 
-header p {
-    font-size: 18px;
+.page-banner p {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 19px;
 }
 
-#navigation {
-    background-color: #244d35;
+/* Home page hero with a background photo (CSS Guide 4.5).
+   A dark green layer (linear-gradient) is placed on top of the photo
+   so the white text stays readable. */
+.hero {
+    background-color: #244d35;     /* always keep a colour under an image (CSS Guide 4.5) */
+    background-image: linear-gradient(rgba(36, 77, 53, 0.78), rgba(36, 77, 53, 0.78)), url("images/hero.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
     text-align: center;
-    padding: 15px;
+    padding: 90px 20px;
 }
 
-#navigation ul {
+.hero h1 {
+    color: white;
+    font-size: 50px;
+    margin: 0 0 12px;
+    animation-name: fadeUp;        /* see section 15 (animations) */
+    animation-duration: 1s;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: 0 auto 26px;
+    font-size: 21px;
+}
+
+.eyebrow {
+    color: #23824a;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;           /* beyond the guide: space between letters */
+    text-transform: uppercase;     /* beyond the guide: writes the text in capitals */
+    margin-bottom: 6px;
+}
+
+.hero .eyebrow {
+    color: #bfe3c9;
+}
+
+
+/* ---------- 4. Buttons ---------- */
+
+a.button:link,
+a.button:visited,
+button,
+input[type=submit] {
+    display: inline-block;
+    background-color: #23824a;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;               /* beyond the guide: shows a hand when the mouse is over it */
+    transition-duration: 0.3s;
+}
+
+a.button:hover,
+button:hover,
+input[type=submit]:hover {
+    background-color: #1c6b3c;
+    color: white;
+    transform: scale(1.04);        /* "grow slightly" effect (Positioning & Tables guide, lesson 10) */
+}
+
+/* A second, quieter style of button */
+a.button-light:link,
+a.button-light:visited,
+button.button-light {
+    background-color: white;
+    color: #244d35;
+    border: 2px solid #244d35;
+}
+
+a.button-light:hover,
+button.button-light:hover {
+    background-color: #e4eee1;
+    color: #244d35;
+}
+
+
+/* ---------- 5. Sections, cards and columns ---------- */
+
+/* A white box used for most sections */
+.panel {
+    background-color: white;
+    border: 1px solid #d3dfd1;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+/* A sage green box for highlighted sections */
+.band {
+    background-color: #e4eee1;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.centered {
+    text-align: center;
+}
+
+/* A row of cards that wraps onto several lines on small screens */
+.card-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.card {
+    flex: 1 1 170px;               /* beyond the guide: grow, shrink, start from 170px wide
+                                      (up to 5 cards fit on one line on a computer) */
+    background-color: white;
+    border: 1px solid #d3dfd1;
+    border-radius: 14px;
+    padding: 24px;
+    transition-duration: 0.3s;
+}
+
+.card:hover {
+    border-color: #23824a;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+/* Two columns side by side (they stack on phones, see section 16) */
+.two-columns {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.two-columns > div {               /* ">" = only the direct children (beyond the guide) */
+    flex: 1;
+}
+
+.rounded-photo {
+    width: 100%;
+    border-radius: 14px;
+}
+
+/* Number in a circle, used for "how it works" steps */
+.step-number {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 50%;            /* a radius of 50% makes a circle */
+    background-color: #244d35;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Information box */
+.notice {
+    background-color: #f3ece1;
+    border-left: 5px solid #6b4423;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+}
+
+/* Important warning box, used for the calculator disclaimer */
+.disclaimer {
+    background-color: #fff7e0;
+    border: 2px solid #c98a00;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+}
+
+.disclaimer h3 {
+    margin-top: 0;
+    color: #7a5200;
+}
+
+/* Contact details on the home page */
+address {
+    font-style: normal;            /* <address> is in italics by default */
+    line-height: 1.9;
+}
+
+
+/* ---------- 6. Product cards and the "Certified" badge ---------- */
+
+.product-card {
+    position: relative;            /* the badge is positioned inside this card */
+    flex: 1 1 300px;
+    background-color: white;
+    border: 1px solid #d3dfd1;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    transition-duration: 0.3s;
+    display: flex;                 /* the content of the card is a flex column... */
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ...so the price can be pushed to the bottom: prices and buttons line up on every card */
+.product-card .price {
+    margin-top: auto;
+}
+
+.product-card .eco-label {
+    align-self: stretch;           /* the label takes the full width of the card */
+}
+
+.product-card:hover {
+    border-color: #23824a;
+    transform: scale(1.02);
+}
+
+.product-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;             /* beyond the guide: crops the photo instead of stretching it */
+    border-radius: 10px;
+}
+
+.product-card h3 {
+    margin: 14px 0 6px;
+}
+
+/* Badge pinned to the top-right corner of a card
+   (Positioning & Tables guide, lesson 09: relative parent + absolute child) */
+.badge {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    background-color: #23824a;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.badge-new {
+    background-color: #6b4423;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: bold;
+    color: #244d35;
+    margin: 6px 0;
+}
+
+/* "Transparency label": the key data of each soap, written like a lab label */
+.eco-label {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 14px;
+    text-align: left;
+    border: 2px dashed #244d35;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 14px 0;
+    background-color: #f8f7f2;
+}
+
+.eco-label p {
+    margin: 2px 0;
+}
+
+/* Short message under the products after "Add to cart" */
+.cart-message {
+    font-weight: bold;
+    text-align: center;
+    min-height: 26px;
+}
+
+
+/* ---------- 7. Supply chain profiles ---------- */
+
+.chain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.chain-step {
+    flex: 1 1 140px;
+    background-color: #e4eee1;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.chain-step strong {
+    display: block;
+    color: #244d35;
+}
+
+.chain-arrow {
+    color: #23824a;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.info-flow {
+    font-size: 15px;
+    color: #555555;
+    text-align: center;
+}
+
+
+/* ---------- 8. Tables (Positioning & Tables guide, lessons 11-13) ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;     /* single lines between the cells */
+    margin: 16px 0 24px;
+    background-color: white;
+}
+
+table, th, td {
+    border: 1px solid #b7c9b5;
+}
+
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #244d35;
+    color: white;
+}
+
+caption {
+    font-weight: bold;
+    color: #244d35;
+    text-align: left;
+    padding-bottom: 8px;
+}
+
+/* Every second row slightly coloured to help the eye follow a line
+   (:nth-child is beyond the guide - https://www.w3schools.com/cssref/sel_nth-child.php) */
+tr:nth-child(even) td {
+    background-color: #f4f8f2;
+}
+
+td.number,
+th.number {
+    text-align: right;
+}
+
+.table-note {
+    font-size: 14px;
+    color: #555555;
+}
+
+/* Quantity boxes inside the cart table */
+#cartTable input {
+    width: 90px;
+}
+
+
+/* ---------- 9. Forms (Advanced HTML & CSS Guide + Forms guide: the box model) ---------- */
+
+.form-card {
+    background-color: white;
+    border: 1px solid #d3dfd1;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 30px;
+}
+
+.form-card h2,
+.form-card h3 {
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 14px 0 6px;
+}
+
+input[type=text],
+input[type=email],
+input[type=password],
+input[type=number],
+select,
+textarea {
+    width: 100%;
+    box-sizing: border-box;        /* beyond the guide: the padding stays inside the 100% width */
+    padding: 10px 12px;
+    border: 1px solid #b7c9b5;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #fdfdfb;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #23824a;
+    outline: 2px solid #bfe3c9;    /* visible focus for keyboard users (accessibility) */
+}
+
+/* Two inputs side by side */
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row > div {
+    flex: 1;
+}
+
+/* Checkbox lines (consent, newsletter) */
+.check-line {
+    font-weight: normal;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.check-line input {
+    margin-top: 6px;
+}
+
+form button,
+form input[type=submit] {
+    margin-top: 20px;
+}
+
+.required {
+    color: #b3261e;
+}
+
+/* Paragraph where JavaScript writes its message (JS Guide, section 3) */
+.result {
+    font-weight: bold;
+    margin-top: 16px;
+    min-height: 24px;
+}
+
+.privacy-note {
+    font-size: 14px;
+    color: #555555;
+    margin-top: 14px;
+}
+
+
+/* ---------- 10. Carbon calculator (JS Guide, section 3) ---------- */
+
+#calculator {
+    background-color: #e6f4ea;
+    border: 2px solid #23824a;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 30px;
+}
+
+#calculator h2 {
+    margin-top: 0;
+}
+
+#result {
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 18px;
+}
+
+/* Class added by JavaScript with classList.add (JS Guide, "Try it" d) */
+.result-box {
+    background-color: white;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+
+/* ---------- 11. Founder profiles (floated layout, EcoBrand case 6.2) ---------- */
+
+.founder {
+    background-color: white;
+    border: 1px solid #d3dfd1;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    overflow: hidden;              /* keeps the floated picture inside the box (CSS Guide 4.10) */
+}
+
+.founder img {
+    float: left;                   /* the text wraps around the picture (CSS Guide 4.11) */
+    width: 110px;
+    height: 110px;
+    margin: 0 20px 10px 0;
+}
+
+.founder h3 {
+    margin: 4px 0;
+}
+
+.founder .role {
+    color: #23824a;
+    font-weight: bold;
+    margin: 0 0 8px;
+}
+
+.after-founders {
+    clear: both;                   /* do not sit next to a floated element (CSS Guide 4.11.1) */
+}
+
+
+/* ---------- 12. Embedded video and map ---------- */
+
+.media-frame {
+    position: relative;            /* so the "tag" below can be positioned on it */
+}
+
+.media-frame iframe {
+    width: 100%;
+    height: 340px;
+    border: none;
+    border-radius: 14px;
+}
+
+/* Small tag pinned on the video (EcoBrand case 6.5: "media section with a positioned tag") */
+.media-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background-color: #6b4423;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* ---------- 13. FAQ and EcoBot ---------- */
+
+.faq-item {
+    background-color: white;
+    border: 1px solid #d3dfd1;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* The question is a button: clicking it shows or hides the answer */
+.faq-question {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background-color: white;
+    color: #244d35;
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 17px;
+}
+
+.faq-question:hover {
+    background-color: #e4eee1;
+    color: #244d35;
+    transform: none;               /* no "grow" effect here, it would move the text */
+}
+
+.faq-answer {
+    padding: 0 20px 16px;
+}
+
+/* Space above a group title that comes right after a question
+   ("+" selects the element placed just after - beyond the guide) */
+.faq-item + h2 {
+    margin-top: 36px;
+}
+
+#ecobot {
+    background-color: #244d35;
+    color: white;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 30px;
+}
+
+#ecobot h2,
+#ecobot label {
+    color: white;
+}
+
+.bot-intro {
+    font-size: 15px;
+    color: #d8eadc;
+}
+
+.bot-reply {
+    background-color: #f8f7f2;
+    color: #2b2b2b;
+    border-radius: 0 14px 14px 14px;
+    padding: 14px 18px;
+    margin-top: 18px;
+}
+
+.bot-reply a:link,
+.bot-reply a:visited {
+    color: #1c6b3c;
+}
+
+/* "Ask EcoBot" button fixed to the bottom-right corner of every page
+   (position: fixed, Positioning & Tables guide, lesson 08) */
+#botButton:link,
+#botButton:visited {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 20;
+    background-color: #6b4423;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    transition-duration: 0.3s;
+}
+
+#botButton:hover {
+    background-color: #244d35;
+    transform: scale(1.06);
+}
+
+
+/* ---------- 14. Impact bars and dashboard figures ---------- */
+
+.bar-label {
+    font-weight: bold;
+    margin: 14px 0 4px;
+}
+
+.bar-track {
+    background-color: #e4eee1;
+    border-radius: 10px;
+    height: 26px;
+}
+
+.bar-fill {
+    background-color: #23824a;
+    border-radius: 10px;
+    height: 26px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: right;
+    padding-right: 10px;
+    box-sizing: border-box;
+    line-height: 26px;
+    animation-name: growBar;       /* see section 15 (animations) */
+    animation-duration: 1.5s;
+}
+
+/* One width per bar (the percentage is the real value of the bar) */
+#barLocal { width: 82%; }
+#barPlastic { width: 100%; }
+#barBike { width: 64%; }
+#barGrounds { width: 45%; }
+
+/* Big figures */
+.figure-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.figure {
+    flex: 1 1 200px;
+    background-color: white;
+    border: 1px solid #d3dfd1;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+}
+
+.figure strong {
+    display: block;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    color: #244d35;
+}
+
+.status-ok {
+    color: #1c6b3c;
+    font-weight: bold;
+}
+
+.status-alert {
+    color: #b3261e;
+    font-weight: bold;
+}
+
+
+/* ---------- 15. Animations (beyond the course guides) ---------- */
+/* @keyframes describes an animation step by step: "from" (start) and "to" (end).
+   Source: https://www.w3schools.com/css/css3_animations.asp */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);  /* starts 20px lower */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes growBar {
+    from {
+        width: 0;                     /* the bar grows from 0 to its real width */
+    }
+}
+
+
+/* ---------- 16. Footer ---------- */
+
+footer {
+    background-color: #244d35;
+    color: #e4eee1;
+    padding: 40px 24px 20px;
+    margin-top: 40px;
+}
+
+footer h4 {
+    color: white;
+    margin: 0 0 10px;
+}
+
+.footer-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.footer-columns > div {
+    flex: 1 1 220px;
+}
+
+footer ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
 }
 
-#navigation li {
-    display: inline-block;
-    margin: 5px;
+footer a:link,
+footer a:visited {
+    color: #e4eee1;
 }
 
-#navigation a:link,
-#navigation a:visited {
-    display: inline-block;
-    background-color: #3c7050;
-    color: white;
-    padding: 10px 15px;
-    text-decoration: none;
-}
-
-#navigation a:hover {
-    background-color: #729b78;
+footer a:hover {
     color: white;
 }
 
-main {
-    padding: 40px;
-}
-
-.intro {
-    background-color: #e4eee1;
-    text-align: center;
-    padding: 40px 20px;
-    margin-bottom: 30px;
-}
-
-.intro p {
-    max-width: 750px;
-    margin: 20px auto;
-    line-height: 1.8;
-}
-
-.product {
-    display: inline-block;
-    width: 270px;
-    padding: 15px;
-    margin: 12px;
-    background-color: white;
-    border: 1px solid #d3dfd1;
-    text-align: center;
-    vertical-align: top;
-}
-
-.product img {
-    width: 250px;
-    height: 250px;
-    object-fit: cover;
-}
-
-.product p {
-    line-height: 1.5;
-}
-
-.price {
-    font-size: 20px;
-    font-weight: bold;
-    color: #244d35;
-}
-
-.placeholder {
-    width: 250px;
-    height: 250px;
-    background-color: #e4eee1;
-    color: #244d35;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: auto;
-}
-
-a.button:link,
-a.button:visited,
-button {
-    display: inline-block;
-    background-color: #244d35;
-    color: white;
-    padding: 12px 24px;
-    border: none;
-    text-decoration: none;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-a.button:hover,
-button:hover {
-    background-color: #3c7050;
-    color: white;
-}
-
-.detail {
-    background-color: white;
-    border: 1px solid #d3dfd1;
-    padding: 25px;
-    margin-bottom: 25px;
-    text-align: center;
-}
-
-.detail img {
-    width: 250px;
-    max-width: 100%;
-}
-
-
-form {
-    background-color: white;
-    border: 1px solid #d3dfd1;
-    padding: 25px;
-    margin: 20px auto;
-}
-
-label {
-    display: block;
-    margin: 15px 0 8px;
-}
-
-input,
-select {
-    padding: 10px;
-    border: 1px solid #b7c9b5;
-    margin-bottom: 10px;
-}
-
-form button {
-    margin-top: 15px;
-}
-
-#calculator {
-    background-color: #e4eee1;
-    padding: 25px;
-    margin-top: 30px;
-    text-align: center;
-}
-
-.result,
-#cartResult,
-#loginResult,
-#stockResult,
-#carbonResult {
-    font-weight: bold;
-    color: #244d35;
-    margin-top: 20px;
-}
-
-footer {
-    background-color: #244d35;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 30px;
-}
-
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 24px;
-    max-width: 1200px;
-    margin: auto;
-}
-
-.product {
-    display: flex;
-    width: auto;
-    margin: 0;
-    flex-direction: column;
-}
-
-.product .button {
-    margin-top: auto;
-}
-
-.product-detail {
-    display: grid;
-    grid-template-columns: minmax(260px, 1fr) minmax(280px, 1fr);
-    gap: 48px;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 36px;
-    background: white;
-    border: 1px solid #d3dfd1;
-}
-
-.product-detail-image img,
-.product-detail-image .placeholder {
-    width: 100%;
-    height: 360px;
-    object-fit: cover;
-}
-
-.product-detail-info h2 {
-    text-align: left;
-}
-
-.eyebrow {
-    color: #3c7050;
+.footer-note {
+    max-width: 1100px;
+    margin: 30px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid #3c7050;
     font-size: 14px;
+    text-align: center;
+}
+
+
+/* ---------- 17. Eco mode (class added on <body> by toggleEcoMode() in myscripts.js) ---------- */
+/* Eco mode hides decorative photos and animations: the page uses less data
+   and less energy. The text and all the sustainability data stay visible. */
+
+.eco-mode .photo {
+    display: none;
+}
+
+.eco-mode .hero {
+    background-image: none;
+}
+
+.eco-mode .hero h1,
+.eco-mode .bar-fill {
+    animation-name: none;
+}
+
+.eco-mode #ecoButton {
+    background-color: #5fbf7f;
+    color: #244d35;
+}
+
+.eco-note {
+    display: none;
+}
+
+.eco-mode .eco-note {
+    display: block;
+    background-color: #5fbf7f;
+    color: #244d35;
+    text-align: center;
     font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    padding: 6px;
+    margin: 0;
 }
 
-.product-meta {
-    border-top: 1px solid #d3dfd1;
-    border-bottom: 1px solid #d3dfd1;
-    padding: 14px 0;
-    margin: 24px 0;
-}
 
-.product-meta dt { font-weight: bold; margin-top: 10px; }
-.product-meta dd { margin: 4px 0 0; }
-.secondary-button { background-color: #3c7050 !important; }
+/* ---------- 18. Small screens (beyond the course guides) ---------- */
+/* A media query applies these rules only when the screen is 760px wide or less
+   (phones). Source: https://www.w3schools.com/css/css_rwd_mediaqueries.asp */
 
-.cart-page { max-width: 900px; margin: auto; }
-.cart-items, .empty-cart, .shipping-section { background: white; border: 1px solid #d3dfd1; padding: 25px; margin: 20px 0; }
-.cart-item { display: flex; justify-content: space-between; gap: 20px; align-items: center; border-top: 1px solid #d3dfd1; padding: 16px 0; }
-.cart-item h4 { margin: 0; }
-.cart-item p { margin: 7px 0 0; }
-.cart-item-actions { display: flex; gap: 18px; align-items: center; }
-.cart-item-actions label { margin: 0; }
-.cart-item-actions input { width: 48px; margin: 0 0 0 5px; }
-.link-button { background: transparent; color: #244d35; padding: 0; text-decoration: underline; }
-.link-button:hover { background: transparent; color: #3c7050; }
-.cart-total { display: flex; justify-content: space-between; padding-top: 18px; font-size: 20px; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
-.form-grid label { margin-top: 12px; }
-.form-grid input, .form-grid select { box-sizing: border-box; width: 100%; }
-.full-width { grid-column: 1 / -1; }
+@media (max-width: 760px) {
+    #topbar {
+        justify-content: space-between;
+        padding: 10px 12px;
+    }
 
-@media (max-width: 650px) {
-    main { padding: 24px 16px; }
-    .product-detail { grid-template-columns: 1fr; padding: 22px; gap: 24px; }
-    .product-detail-image img, .product-detail-image .placeholder { height: 280px; }
-    .cart-item, .cart-item-actions { align-items: flex-start; flex-direction: column; }
-    .cart-item-actions { gap: 10px; }
-    .form-grid { grid-template-columns: 1fr; }
+    #topbar nav {
+        flex-basis: 100%;           /* the menu goes on its own line, under the logo */
+        order: 3;                   /* beyond the guide: shown after the logo and the eco button */
+    }
+
+    #navigation {
+        justify-content: center;
+    }
+
+    #navigation a:link,
+    #navigation a:visited {
+        padding: 8px 10px;
+    }
+
+    .two-columns,
+    .form-row {
+        flex-direction: column;     /* the columns stack on top of each other */
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .page-banner h1 {
+        font-size: 32px;
+    }
+
+    .panel,
+    .band,
+    .form-card,
+    #calculator {
+        padding: 20px;
+    }
+
+    .media-frame iframe {
+        height: 220px;
+    }
+
+    table {
+        font-size: 14px;
+    }
 }

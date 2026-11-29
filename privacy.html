@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<!-- EcoBrand - Privacy & Data. Privacy & data: what we collect, why, for how long, security and credits. -->
+<html lang="en">
+    <head>
+        <!-- meta charset: the text uses UTF-8 (accents, euro sign). meta viewport: the page fits phone screens. -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> EcoBrand - Privacy &amp; Data </title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="myscripts.js" defer></script>
+    </head>
+    <body>
+        <!-- Message shown only when eco mode is on (see style.css, section 17) -->
+        <p class="eco-note">Eco mode is on: decorative photos and animations are hidden to save data and energy.</p>
+
+        <!-- Header: logo and navigation bar, the same on every page -->
+        <header id="topbar">
+            <a href="index.html" id="logo"><img src="images/logo.svg" alt="EcoBrand logo: a bar of soap with a coffee bean and a leaf" width="48" height="48"> EcoBrand</a>
+            <nav>
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Shop &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html">Shop &amp; carbon calculator</a></li>
+                            <li><a href="product.html">Product sheets &amp; quiz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="impact.html">Our Impact</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="dropdown">
+                        <a href="about.html" class="current">About &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">Our story</a></li>
+                            <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                            <li><a href="privacy.html" class="current">Privacy &amp; data</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+                    <li class="dropdown">
+                        <a href="regpay.html">Account &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="regpay.html">Register &amp; pay</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="employee.html">Employee area</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
+        </header>
+
+        <div class="page-banner">
+            <h1>Privacy, data and legal information</h1>
+            <p>What we collect, why, for how long, how we protect it, and who owns the content of this website.
+                This page follows the five ethical dimensions of information systems.</p>
+        </div>
+
+        <main>
+            <!-- 1. INFORMATION RIGHTS: personal data (GDPR) -->
+            <section class="panel" id="data">
+                <p class="eyebrow">1. Information rights</p>
+                <h2>Your personal data</h2>
+                <p>Personal data is any information that can identify you, alone or combined with other information:
+                    your name, your email or your address, for example. The European GDPR requires us to tell you
+                    what we collect and why, and to ask for your consent.</p>
+                <table>
+                    <tr>
+                        <th>Where</th>
+                        <th>Data collected</th>
+                        <th>Why</th>
+                        <th>How long we keep it</th>
+                    </tr>
+                    <tr>
+                        <td><a href="regpay.html#register">Registration</a></td>
+                        <td>First name, last name, email, password</td>
+                        <td>Create and manage your account</td>
+                        <td>Until you delete your account (3 years maximum without activity)</td>
+                    </tr>
+                    <tr>
+                        <td><a href="regpay.html#payment">Payment</a></td>
+                        <td>Delivery address, card details</td>
+                        <td>Deliver your order and take the payment</td>
+                        <td>Address: 3 years. Card details: never stored by EcoBrand</td>
+                    </tr>
+                    <tr>
+                        <td><a href="faq.html#feedback">Feedback form</a></td>
+                        <td>Name, email, topic, rating, message</td>
+                        <td>Answer you and improve our products</td>
+                        <td>1 year</td>
+                    </tr>
+                    <tr>
+                        <td><a href="index.html#newsletter-box">Newsletter</a></td>
+                        <td>Email</td>
+                        <td>Send one email a month</td>
+                        <td>Until you unsubscribe</td>
+                    </tr>
+                    <tr>
+                        <td><a href="partners.html#join">Partner form</a></td>
+                        <td>Business name, professional email, kg of coffee grounds</td>
+                        <td>Organise the partnership and the collections</td>
+                        <td>During the partnership, then 1 year</td>
+                    </tr>
+                    <tr>
+                        <td>Your browser (localStorage)</td>
+                        <td>Quantities in your cart, eco mode on or off</td>
+                        <td>Remember your cart and your choice when you change page</td>
+                        <td>Stays in your browser until you clear it: it is never sent to us</td>
+                    </tr>
+                </table>
+                <div class="card-row">
+                    <div class="card">
+                        <h3>Your rights</h3>
+                        <p>You can ask to see, correct or delete your data, or refuse its use, at any time:
+                            write to privacy@ecobrand.fr. You can also complain to the CNIL, the French data protection authority.</p>
+                    </div>
+                    <div class="card">
+                        <h3>No tracking</h3>
+                        <p>No tracking cookies, no advertising, and no "web bugs" (invisible images that track who opens an email).
+                            That is why this website has no cookie banner: there is nothing to accept.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Minimum data</h3>
+                        <p>We do not ask for your date of birth, your phone number or your gender: we do not need them.
+                            We never sell or share your data.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. INTELLECTUAL PROPERTY RIGHTS: credits -->
+            <section class="panel" id="credits">
+                <p class="eyebrow">2. Intellectual property</p>
+                <h2>Credits</h2>
+                <p>The text, the code (HTML, CSS and JavaScript), the logo and the founder avatars of this website were created by our team.
+                    When we used a technique that was not in our course, we wrote its source in a comment in the code.
+                    The photos come from free image libraries; their authors are listed below.</p>
+                <table>
+                    <tr>
+                        <th>Image</th>
+                        <th>Author</th>
+                        <th>Source</th>
+                        <th>Licence</th>
+                    </tr>
+                    <tr>
+                        <td>Handmade soap bars on marble (home page banner)</td>
+                        <td>Monstera Production</td>
+                        <td><a href="https://www.pexels.com/photo/various-handmade-soap-prepared-for-bathing-6621324/">View the original</a></td>
+                        <td>Pexels License</td>
+                    </tr>
+                    <tr>
+                        <td>Brown soap bars and coffee grounds</td>
+                        <td>Monstera Production</td>
+                        <td><a href="https://www.pexels.com/photo/handmade-soap-and-coffee-scrub-prepared-for-spa-procedures-6621308/">View the original</a></td>
+                        <td>Pexels License</td>
+                    </tr>
+                    <tr>
+                        <td>Pale green soap tied with twine</td>
+                        <td>freestocks</td>
+                        <td><a href="https://unsplash.com/photos/DlZD4V2j9oM">View the original</a></td>
+                        <td>Unsplash License</td>
+                    </tr>
+                    <tr>
+                        <td>Pink soap with dried rosebuds</td>
+                        <td>Valeria Boltneva</td>
+                        <td><a href="https://www.pexels.com/photo/bars-of-soap-and-flowers-10853720/">View the original</a></td>
+                        <td>Pexels License</td>
+                    </tr>
+                    <tr>
+                        <td>Soap bars with dried lavender</td>
+                        <td>Denisse Villar</td>
+                        <td><a href="https://www.pexels.com/photo/handmade-organic-soap-with-lavender-31517860/">View the original</a></td>
+                        <td>Pexels License</td>
+                    </tr>
+                    <tr>
+                        <td>Olive oil soap bars (cropped and resized by us)</td>
+                        <td>Ross Elliott</td>
+                        <td><a href="https://commons.wikimedia.org/wiki/File:Olive_and_cannelle_soap.jpg">View the original</a></td>
+                        <td><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></td>
+                    </tr>
+                    <tr>
+                        <td>Green tea soap with a wooden brush</td>
+                        <td>Karolina Grabowska (Kaboompics)</td>
+                        <td><a href="https://www.pexels.com/photo/green-soap-beside-a-brush-4194979/">View the original</a></td>
+                        <td>Pexels License</td>
+                    </tr>
+                    <tr>
+                        <td>Used coffee grounds in a filter</td>
+                        <td>FOX (Pexels user)</td>
+                        <td><a href="https://www.pexels.com/photo/close-up-of-coffee-grounds-in-filter-37290955/">View the original</a></td>
+                        <td>Pexels License</td>
+                    </tr>
+                    <tr>
+                        <td>Freshly cut soap bars</td>
+                        <td>Tarah Dane</td>
+                        <td><a href="https://unsplash.com/photos/3P7i1LOg254">View the original</a></td>
+                        <td>Unsplash License</td>
+                    </tr>
+                    <tr>
+                        <td>Barista preparing an espresso</td>
+                        <td>Ketut Subiyanto</td>
+                        <td><a href="https://www.pexels.com/photo/crop-barista-making-fresh-delicious-coffee-using-professional-machine-4349793/">View the original</a></td>
+                        <td>Pexels License</td>
+                    </tr>
+                    <tr>
+                        <td>Cargo bike in a French street</td>
+                        <td>Jean Fourche</td>
+                        <td><a href="https://www.pexels.com/photo/green-hybrid-bike-parked-on-french-street-31638915/">View the original</a></td>
+                        <td>Pexels License</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">The product photos are illustrations from free image libraries: they do not show the real products of EcoBrand, which is a fictional company.</td>
+                    </tr>
+                </table>
+                <p class="table-note">The video on the home page belongs to its author and is embedded from YouTube.
+                    The map on the About page is provided by Google Maps. The emission factors of the carbon calculator come from
+                    McKinnon et al. (2015), <em>Green Logistics</em>, Kogan Page.</p>
+            </section>
+
+            <!-- 3. ACCOUNTABILITY: legal notice -->
+            <section class="panel" id="legal">
+                <p class="eyebrow">3. Accountability</p>
+                <h2>Legal notice</h2>
+                <p><strong>EcoBrand is a fictional company</strong> created by Macéo Drouot, Leo Bancroft, Li Chenchang and
+                    Ibrahim Baayer for the course "Introduction to Information Systems and Web" (4S1ISW) at emlyon business school.
+                    No real product is sold, no real order or payment is processed, and the figures on this website are illustrative.</p>
+                <address>
+                    EcoBrand (fictional), 12 Rue de Gerland, 69007 Lyon, France<br>
+                    Contact: hello@ecobrand.fr &middot; Data protection: privacy@ecobrand.fr
+                </address>
+            </section>
+
+            <!-- 4. SECURITY: the CIA triad -->
+            <section class="band" id="security">
+                <p class="eyebrow">4. Security</p>
+                <h2>How we protect information</h2>
+                <p>Information security rests on three goals, known as the CIA triad.</p>
+                <div class="card-row">
+                    <div class="card">
+                        <h3>Confidentiality</h3>
+                        <p>Only authorised people can see the data. Passwords are typed in hidden fields; on a real website,
+                            they would be stored encrypted, pages would use HTTPS, and card payments would go through a certified provider.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Integrity</h3>
+                        <p>Data can be trusted. Every form checks what you type before accepting it, for example an email
+                            without "@" or a card number without 16 digits.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Availability</h3>
+                        <p>Data is there when you need it. This website works with simple files that open even without a connection;
+                            a real version would keep a backup copy in another place.</p>
+                    </div>
+                </div>
+                <p><strong>Phishing:</strong> EcoBrand will never ask for your password by email, SMS or phone.
+                    <a href="login.html">More security advice</a>.</p>
+            </section>
+
+            <!-- 5. SOCIAL CONSEQUENCES AND QUALITY OF LIFE -->
+            <section class="panel" id="quality">
+                <p class="eyebrow">5. Social consequences and quality of life</p>
+                <h2>A website that respects its visitors</h2>
+                <ul>
+                    <li><strong>No manipulative design:</strong> no boxes ticked in advance, no fake countdown, no false "only 2 left!" messages.</li>
+                    <li><strong>Accessible to everyone:</strong> text descriptions on every image, strong colour contrasts, labels on every form field and visible keyboard focus.</li>
+                    <li><strong>Honest automation:</strong> our assistant says that it is a bot. Read our <a href="ethics.html">AI and ethics page</a>.</li>
+                    <li><strong>Light and calm:</strong> no autoplay video, no pop-ups, and an eco mode for an even lighter page.</li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- Button fixed to the bottom-right corner of the screen (position: fixed) -->
+        <a href="faq.html#ecobot" id="botButton">Ask EcoBot</a>
+
+        <!-- Footer: the same on every page -->
+        <footer>
+            <div class="footer-columns">
+                <div>
+                    <h4>EcoBrand</h4>
+                    <p>Natural soaps handmade in Lyon with coffee grounds from local cafés.<br>
+                        <strong>EcoBrand for the Planet!</strong> #EcoB</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <address>
+                        12 Rue de Gerland, 69007 Lyon, France<br>
+                        <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a><br>
+                        +33 4 65 71 23 45
+                    </address>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="products.html#calculator">Carbon calculator</a></li>
+                        <li><a href="partners.html">Become a partner</a></li>
+                        <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                        <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        <li><a href="faq.html#feedback">Contact form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">
+                &copy; <span id="year"></span> EcoBrand. Fictional company created for a student project
+                (4S1ISW, emlyon business school). Website designed and coded by
+                Macéo Drouot, Leo Bancroft, Li Chenchang &amp; Ibrahim Baayer.
+            </p>
+        </footer>
+    </body>
+</html>

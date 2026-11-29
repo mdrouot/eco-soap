@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<!-- EcoBrand - Our Impact. Our impact: year-on-year data, plastic calculator, anti-greenwashing commitments. -->
+<html lang="en">
+    <head>
+        <!-- meta charset: the text uses UTF-8 (accents, euro sign). meta viewport: the page fits phone screens. -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> EcoBrand - Our Impact </title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="myscripts.js" defer></script>
+    </head>
+    <body>
+        <!-- Message shown only when eco mode is on (see style.css, section 17) -->
+        <p class="eco-note">Eco mode is on: decorative photos and animations are hidden to save data and energy.</p>
+
+        <!-- Header: logo and navigation bar, the same on every page -->
+        <header id="topbar">
+            <a href="index.html" id="logo"><img src="images/logo.svg" alt="EcoBrand logo: a bar of soap with a coffee bean and a leaf" width="48" height="48"> EcoBrand</a>
+            <nav>
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Shop &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html">Shop &amp; carbon calculator</a></li>
+                            <li><a href="product.html">Product sheets &amp; quiz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="impact.html" class="current">Our Impact</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="dropdown">
+                        <a href="about.html">About &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">Our story</a></li>
+                            <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                            <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+                    <li class="dropdown">
+                        <a href="regpay.html">Account &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="regpay.html">Register &amp; pay</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="employee.html">Employee area</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
+        </header>
+
+        <div class="page-banner">
+            <h1>Our impact, with the evidence</h1>
+            <p>Numbers, methods and limits: everything we measure, and what we do not measure yet.</p>
+        </div>
+
+        <main>
+            <!-- KEY FIGURES -->
+            <section>
+                <div class="figure-row">
+                    <div class="figure"><strong>1.8 t</strong>of coffee grounds kept out of the bin in 2026</div>
+                    <div class="figure"><strong>14</strong>partner cafés in Lyon</div>
+                    <div class="figure"><strong>18,000</strong>soaps sold in 2026</div>
+                    <div class="figure"><strong>0 g</strong>of plastic in our packaging</div>
+                </div>
+            </section>
+
+            <!-- YEAR-ON-YEAR DATA (Positioning & Tables guide: a table is the right place for this kind of data) -->
+            <section class="panel" id="data">
+                <h2>Year by year</h2>
+                <table>
+                    <caption>EcoBrand impact indicators</caption>
+                    <tr>
+                        <th>Indicator</th>
+                        <th class="number">2025</th>
+                        <th class="number">2026</th>
+                        <th class="number">Goal 2027</th>
+                    </tr>
+                    <tr>
+                        <td>Coffee grounds collected</td>
+                        <td class="number">0.4 t</td>
+                        <td class="number">1.8 t</td>
+                        <td class="number">4 t</td>
+                    </tr>
+                    <tr>
+                        <td>... of which used in our Coffee Soaps (the rest goes to a mushroom farm)</td>
+                        <td class="number">15 kg</td>
+                        <td class="number">60 kg</td>
+                        <td class="number">120 kg</td>
+                    </tr>
+                    <tr>
+                        <td>Soaps sold</td>
+                        <td class="number">3,000</td>
+                        <td class="number">18,000</td>
+                        <td class="number">35,000</td>
+                    </tr>
+                    <tr>
+                        <td>Partner cafés</td>
+                        <td class="number">3</td>
+                        <td class="number">14</td>
+                        <td class="number">30</td>
+                    </tr>
+                    <tr>
+                        <td>Ingredients (by weight) from less than 500 km</td>
+                        <td class="number">74%</td>
+                        <td class="number">82%</td>
+                        <td class="number">90%</td>
+                    </tr>
+                    <tr>
+                        <td>Average transport CO<sub>2</sub> of the ingredients, per soap</td>
+                        <td class="number">3.4 g</td>
+                        <td class="number">2.8 g</td>
+                        <td class="number">2.0 g</td>
+                    </tr>
+                    <tr>
+                        <td>Deliveries in Lyon made by cargo bike</td>
+                        <td class="number">40%</td>
+                        <td class="number">64%</td>
+                        <td class="number">80%</td>
+                    </tr>
+                    <tr>
+                        <td>Plastic in our packaging</td>
+                        <td class="number">0 g</td>
+                        <td class="number">0 g</td>
+                        <td class="number">0 g</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">EcoBrand is a fictional company created for a student project: these figures are illustrative.
+                            The transport CO<sub>2</sub> method is explained on the <a href="products.html#supply-chain">products page</a>.</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- PROGRESS BARS (the bars grow with a CSS animation, see style.css section 15) -->
+            <section class="panel">
+                <h2>Where we are today</h2>
+                <p class="bar-label">Ingredients (by weight) from less than 500 km: 82%</p>
+                <div class="bar-track"><div class="bar-fill" id="barLocal">82%</div></div>
+
+                <p class="bar-label">Plastic-free packaging: 100%</p>
+                <div class="bar-track"><div class="bar-fill" id="barPlastic">100%</div></div>
+
+                <p class="bar-label">Deliveries in Lyon made by cargo bike: 64%</p>
+                <div class="bar-track"><div class="bar-fill" id="barBike">64%</div></div>
+
+                <p class="bar-label">Progress towards our 2027 goal of 4 tonnes of grounds: 45%</p>
+                <div class="bar-track"><div class="bar-fill" id="barGrounds">45%</div></div>
+            </section>
+
+            <!-- PLASTIC PACKAGING CALCULATOR (myscripts.js, section 10: calculatePackaging) -->
+            <section class="form-card" id="packaging">
+                <h2>How much plastic could you avoid?</h2>
+                <p>Liquid soap usually comes in a plastic pump bottle. Our soaps are wrapped in recycled paper.</p>
+                <form id="packagingForm" onsubmit="return calculatePackaging()">
+                    <label for="bottlesPerYear">How many bottles of liquid soap does your home use in a year?</label>
+                    <input type="number" id="bottlesPerYear" min="1" step="1" placeholder="For example: 12">
+                    <input type="submit" value="Calculate">
+                </form>
+                <p class="result" id="packagingResult" aria-live="polite"></p>
+                <p class="privacy-note">Our assumptions (EcoBrand estimates): one 300 ml pump bottle contains about 25 g of plastic;
+                    one of our soaps lasts about as long as one bottle and is wrapped in 6 g of recycled paper.</p>
+            </section>
+
+            <!-- ANTI-GREENWASHING COMMITMENTS -->
+            <section class="band">
+                <h2>Our rules against greenwashing</h2>
+                <p>Greenwashing means using green words or images without real evidence. A website can look sustainable
+                    without being transparent: we want ours to be both.</p>
+                <div class="card-row">
+                    <div class="card">
+                        <h3>No claim without a source</h3>
+                        <p>Every number on this website comes with its method or its source. When a number is an estimate, we say so.</p>
+                    </div>
+                    <div class="card">
+                        <h3>No vague words</h3>
+                        <p>We never write "eco-friendly" or "green" on its own. Since September 2026, EU rules (Directive 2024/825)
+                            ban general environmental claims that a company cannot prove.</p>
+                    </div>
+                    <div class="card">
+                        <h3>We show what we exclude</h3>
+                        <p>Our carbon calculator clearly says that it only counts transport. A limited but honest tool is better than a perfect-looking one.</p>
+                    </div>
+                    <div class="card">
+                        <h3>We follow the law</h3>
+                        <p>The French AGEC law (2020) and the EU Ecodesign for Sustainable Products Regulation (2024/1781)
+                            require clear environmental information and forbid misleading claims.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHAT WE HAVE NOT SOLVED YET -->
+            <section class="panel">
+                <h2>What we have not solved yet</h2>
+                <ul>
+                    <li><strong>Olive oil from Italy.</strong> It travels 1,330 km by truck: 9.6 g of CO<sub>2</sub> per soap,
+                        our highest. We are looking for a French producer in Provence.</li>
+                    <li><strong>Deliveries outside Lyon.</strong> They travel by van or by post, and our calculator does not count this last part of the journey yet.</li>
+                    <li><strong>Our workshop's energy and water.</strong> We do not measure them yet. A smart meter will be installed in 2027.</li>
+                    <li><strong>Aloe vera.</strong> Our aloe vera juice from Spain is not certified organic yet.</li>
+                    <li><strong>No external audit.</strong> Our figures have not been checked by an independent organisation yet.</li>
+                </ul>
+            </section>
+
+            <!-- ECO-DESIGN OF THIS WEBSITE -->
+            <section class="panel">
+                <h2>A website designed to be light</h2>
+                <p>A website also has an environmental cost: every photo, font or script must be sent through the network and stored in data centres.
+                    Here is what we did to keep ours light.</p>
+                <table>
+                    <tr>
+                        <th>Choice</th>
+                        <th>Why it helps</th>
+                    </tr>
+                    <tr>
+                        <td>Web-safe fonts only (Georgia, Arial)</td>
+                        <td>No font file has to be downloaded.</td>
+                    </tr>
+                    <tr>
+                        <td>Compressed photos (less than 200 KB each)</td>
+                        <td>Less data to send and to store.</td>
+                    </tr>
+                    <tr>
+                        <td>Eco mode button (top right of every page)</td>
+                        <td>Hides decorative photos and animations if you want an even lighter page.</td>
+                    </tr>
+                    <tr>
+                        <td>Video and map load only when visible</td>
+                        <td>Visitors who do not scroll down do not download them.</td>
+                    </tr>
+                    <tr>
+                        <td>No tracking scripts, no advertising</td>
+                        <td>Less code to run, and more respect for your privacy.</td>
+                    </tr>
+                    <tr>
+                        <td>One CSS file and one JavaScript file for the whole website</td>
+                        <td>Your browser downloads them once, then reuses them on every page.</td>
+                    </tr>
+                </table>
+            </section>
+        </main>
+
+        <!-- Button fixed to the bottom-right corner of the screen (position: fixed) -->
+        <a href="faq.html#ecobot" id="botButton">Ask EcoBot</a>
+
+        <!-- Footer: the same on every page -->
+        <footer>
+            <div class="footer-columns">
+                <div>
+                    <h4>EcoBrand</h4>
+                    <p>Natural soaps handmade in Lyon with coffee grounds from local cafés.<br>
+                        <strong>EcoBrand for the Planet!</strong> #EcoB</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <address>
+                        12 Rue de Gerland, 69007 Lyon, France<br>
+                        <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a><br>
+                        +33 4 65 71 23 45
+                    </address>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="products.html#calculator">Carbon calculator</a></li>
+                        <li><a href="partners.html">Become a partner</a></li>
+                        <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                        <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        <li><a href="faq.html#feedback">Contact form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">
+                &copy; <span id="year"></span> EcoBrand. Fictional company created for a student project
+                (4S1ISW, emlyon business school). Website designed and coded by
+                Macéo Drouot, Leo Bancroft, Li Chenchang &amp; Ibrahim Baayer.
+            </p>
+        </footer>
+    </body>
+</html>

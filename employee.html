@@ -1,81 +1,287 @@
-
 <!DOCTYPE html>
+<!-- EcoBrand - Employee Area. Employee dashboard (demo): stock, collections and decision tools. -->
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>EcoBrand - Employee Dashboard</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
-<body>
+    <head>
+        <!-- meta charset: the text uses UTF-8 (accents, euro sign). meta viewport: the page fits phone screens. -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> EcoBrand - Employee Area </title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="myscripts.js" defer></script>
+    </head>
+    <body>
+        <!-- Message shown only when eco mode is on (see style.css, section 17) -->
+        <p class="eco-note">Eco mode is on: decorative photos and animations are hidden to save data and energy.</p>
 
-<header>
-    <h1>EcoBrand</h1>
-    <p>Employee Dashboard</p>
-</header>
+        <!-- Header: logo and navigation bar, the same on every page -->
+        <header id="topbar">
+            <a href="index.html" id="logo"><img src="images/logo.svg" alt="EcoBrand logo: a bar of soap with a coffee bean and a leaf" width="48" height="48"> EcoBrand</a>
+            <nav>
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Shop &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html">Shop &amp; carbon calculator</a></li>
+                            <li><a href="product.html">Product sheets &amp; quiz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="impact.html">Our Impact</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="dropdown">
+                        <a href="about.html">About &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">Our story</a></li>
+                            <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                            <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+                    <li class="dropdown">
+                        <a href="regpay.html" class="current">Account &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="regpay.html">Register &amp; pay</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="employee.html" class="current">Employee area</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
+        </header>
 
-<nav id="navigation">
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="products.html">Shop</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="cart.html">Shopping Cart</a></li>
-        <li><a href="login.html">Login</a></li>
-    </ul>
-</nav>
+        <div class="page-banner">
+            <h1>Employee dashboard</h1>
+            <p>Demo of our internal information system: day-to-day data from our operations
+                becomes information that helps the team decide.</p>
+        </div>
 
-<main>
+        <main>
+            <div class="notice">
+                <strong>Demo only.</strong> No real stock or order is stored. In a real company, this page would be protected by a
+                login and its data would come from our database.
+            </div>
 
-    <div class="intro">
-        <h2>Employee Dashboard</h2>
-        <p>Product and stock calculator demonstration.</p>
-    </div>
-    
-    <h2>Product Price List</h2>
+            <!-- KEY FIGURES OF THE WEEK -->
+            <section>
+                <div class="figure-row">
+                    <div class="figure"><strong>607</strong>soaps in stock</div>
+                    <div class="figure"><strong>35 kg</strong>of coffee grounds collected this week</div>
+                    <div class="figure"><strong>48</strong>orders this week</div>
+                    <div class="figure"><strong>2</strong>soaps to restock</div>
+                </div>
+            </section>
 
-    <ul>
-        <li>Coffee Soap - €7.90</li>
-        <li>Aloe Vera Soap - €8.50</li>
-        <li>Rose Soap - €9.90</li>
-        <li>Lavender Soap - €8.90</li>
-        <li>Olive Oil Soap - €7.50</li>
-        <li>Matcha Soap - €9.50</li>
-    </ul>
+            <!-- STOCK TABLE (operational data) -->
+            <section class="panel">
+                <h2>Stock and prices</h2>
+                <table>
+                    <tr>
+                        <th>Soap</th>
+                        <th class="number">Price</th>
+                        <th class="number">In stock</th>
+                        <th>Status (restock below 40)</th>
+                    </tr>
+                    <tr>
+                        <td>Coffee Soap</td>
+                        <td class="number">€7.90</td>
+                        <td class="number">210</td>
+                        <td class="status-ok">OK</td>
+                    </tr>
+                    <tr>
+                        <td>Aloe Vera Soap</td>
+                        <td class="number">€8.50</td>
+                        <td class="number">35</td>
+                        <td class="status-alert">Restock needed</td>
+                    </tr>
+                    <tr>
+                        <td>Rose Soap</td>
+                        <td class="number">€9.90</td>
+                        <td class="number">120</td>
+                        <td class="status-ok">OK</td>
+                    </tr>
+                    <tr>
+                        <td>Lavender Soap</td>
+                        <td class="number">€8.90</td>
+                        <td class="number">64</td>
+                        <td class="status-ok">OK, plan soon</td>
+                    </tr>
+                    <tr>
+                        <td>Olive Oil Soap</td>
+                        <td class="number">€7.50</td>
+                        <td class="number">150</td>
+                        <td class="status-ok">OK</td>
+                    </tr>
+                    <tr>
+                        <td>Matcha Soap</td>
+                        <td class="number">€9.50</td>
+                        <td class="number">28</td>
+                        <td class="status-alert">Restock needed</td>
+                    </tr>
+                </table>
+            </section>
 
-    <h2>Stock Value Calculator</h2>
+            <!-- COLLECTION RECORDS: transaction data of the week -->
+            <section class="panel">
+                <h2>Coffee grounds collected this week</h2>
+                <table>
+                    <tr>
+                        <th>Day</th>
+                        <th>District</th>
+                        <th class="number">Cafés visited</th>
+                        <th class="number">Grounds collected</th>
+                        <th>Used for</th>
+                    </tr>
+                    <tr>
+                        <td>Monday</td>
+                        <td>7th district (Gerland)</td>
+                        <td class="number">6</td>
+                        <td class="number">8 kg</td>
+                        <td rowspan="4">About 1 kg for our Coffee Soaps, the rest for the mushroom farm</td>
+                    </tr>
+                    <tr>
+                        <td>Tuesday</td>
+                        <td>1st district (Pentes)</td>
+                        <td class="number">4</td>
+                        <td class="number">10 kg</td>
+                    </tr>
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>3rd district (Part-Dieu)</td>
+                        <td class="number">4</td>
+                        <td class="number">9 kg</td>
+                    </tr>
+                    <tr>
+                        <td>Thursday</td>
+                        <td>7th district (Gerland)</td>
+                        <td class="number">6</td>
+                        <td class="number">8 kg</td>
+                    </tr>
+                    <tr>
+                        <th colspan="3">Total of the week</th>
+                        <td class="number"><strong>35 kg</strong></td>
+                        <td>Goal: 40 kg</td>
+                    </tr>
+                </table>
+            </section>
 
-    <form onsubmit="return calculateStock()">
+            <!-- DECISION TOOLS -->
+            <div class="two-columns">
+                <section class="form-card">
+                    <h2>Stock value calculator</h2>
+                    <form id="stockForm" onsubmit="return calculateStock()">
+                        <label for="stockPrice">Price of one soap (€)</label>
+                        <input type="number" id="stockPrice" min="0.01" step="0.01">
+                        <label for="stockQuantity">Number of soaps in stock</label>
+                        <input type="number" id="stockQuantity" min="0" step="1">
+                        <input type="submit" value="Calculate stock value">
+                    </form>
+                    <p class="result" id="stockResult" aria-live="polite"></p>
+                </section>
 
-        <label for="stockPrice">
-            Product Price (€)
-        </label>
-        <input type="number" id="stockPrice"
-               min="0.01" step="0.01" required>
+                <section class="form-card">
+                    <h2>Restock check</h2>
+                    <form id="restockForm" onsubmit="return checkRestock()">
+                        <label for="restockProduct">Soap</label>
+                        <select id="restockProduct">
+                            <option value="">Choose...</option>
+                            <option value="Coffee Soaps">Coffee Soap</option>
+                            <option value="Aloe Vera Soaps">Aloe Vera Soap</option>
+                            <option value="Rose Soaps">Rose Soap</option>
+                            <option value="Lavender Soaps">Lavender Soap</option>
+                            <option value="Olive Oil Soaps">Olive Oil Soap</option>
+                            <option value="Matcha Soaps">Matcha Soap</option>
+                        </select>
+                        <label for="restockStock">Soaps in stock today</label>
+                        <input type="number" id="restockStock" min="0" step="1">
+                        <input type="submit" value="Check">
+                    </form>
+                    <p class="result" id="restockResult" aria-live="polite"></p>
+                </section>
+            </div>
 
-        <label for="stockQuantity">
-            Stock Quantity
-        </label>
-        <input type="number" id="stockQuantity"
-               min="0" step="1" required>
+            <!-- HOW THE DATA IS ORGANISED (relational database, Data course) -->
+            <section class="panel">
+                <h2>Behind the dashboard: our data model</h2>
+                <p>In a real version of EcoBrand, this data would be stored in a relational database: several tables linked by keys.
+                    The day-to-day records (orders, collections) are used to produce the reports above, which help us take decisions such as "restock now".</p>
+                <table>
+                    <tr>
+                        <th>Table</th>
+                        <th>Primary key</th>
+                        <th>Example fields</th>
+                        <th>Linked to (foreign key)</th>
+                    </tr>
+                    <tr>
+                        <td>Customers</td>
+                        <td>Customer_ID</td>
+                        <td>First name, last name, email, newsletter (yes/no)</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Products</td>
+                        <td>Product_ID</td>
+                        <td>Name, price, stock, weight, transport CO<sub>2</sub></td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Orders</td>
+                        <td>Order_ID</td>
+                        <td>Date, quantity, delivery mode, total</td>
+                        <td>Customer_ID, Product_ID</td>
+                    </tr>
+                    <tr>
+                        <td>Partners</td>
+                        <td>Partner_ID</td>
+                        <td>Type (café, farm, shop, courier), name, district</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Collections</td>
+                        <td>Collection_ID</td>
+                        <td>Date, kg of coffee grounds</td>
+                        <td>Partner_ID</td>
+                    </tr>
+                </table>
+            </section>
+        </main>
 
-        <button type="submit">
-            Calculate Stock Value
-        </button>
+        <!-- Button fixed to the bottom-right corner of the screen (position: fixed) -->
+        <a href="faq.html#ecobot" id="botButton">Ask EcoBot</a>
 
-    </form>
-
-    <p class="result" id="stockResult"></p>
-
-    <p>
-        This dashboard is for demonstration only.
-        No real inventory is stored.
-    </p>
-
-</main>
-
-<footer>
-    <p>EcoBrand - Student Website Project</p>
-</footer>
-
-</body>
+        <!-- Footer: the same on every page -->
+        <footer>
+            <div class="footer-columns">
+                <div>
+                    <h4>EcoBrand</h4>
+                    <p>Natural soaps handmade in Lyon with coffee grounds from local cafés.<br>
+                        <strong>EcoBrand for the Planet!</strong> #EcoB</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <address>
+                        12 Rue de Gerland, 69007 Lyon, France<br>
+                        <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a><br>
+                        +33 4 65 71 23 45
+                    </address>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="products.html#calculator">Carbon calculator</a></li>
+                        <li><a href="partners.html">Become a partner</a></li>
+                        <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                        <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        <li><a href="faq.html#feedback">Contact form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">
+                &copy; <span id="year"></span> EcoBrand. Fictional company created for a student project
+                (4S1ISW, emlyon business school). Website designed and coded by
+                Macéo Drouot, Leo Bancroft, Li Chenchang &amp; Ibrahim Baayer.
+            </p>
+        </footer>
+    </body>
 </html>

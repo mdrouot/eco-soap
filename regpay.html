@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<!-- EcoBrand - Register & Pay. Registration and payment: two forms, each checked by a JavaScript function. -->
+<html lang="en">
+    <head>
+        <!-- meta charset: the text uses UTF-8 (accents, euro sign). meta viewport: the page fits phone screens. -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> EcoBrand - Register &amp; Pay </title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="myscripts.js" defer></script>
+    </head>
+    <body>
+        <!-- Message shown only when eco mode is on (see style.css, section 17) -->
+        <p class="eco-note">Eco mode is on: decorative photos and animations are hidden to save data and energy.</p>
+
+        <!-- Header: logo and navigation bar, the same on every page -->
+        <header id="topbar">
+            <a href="index.html" id="logo"><img src="images/logo.svg" alt="EcoBrand logo: a bar of soap with a coffee bean and a leaf" width="48" height="48"> EcoBrand</a>
+            <nav>
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Shop &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html">Shop &amp; carbon calculator</a></li>
+                            <li><a href="product.html">Product sheets &amp; quiz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="impact.html">Our Impact</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="dropdown">
+                        <a href="about.html">About &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">Our story</a></li>
+                            <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                            <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+                    <li class="dropdown">
+                        <a href="regpay.html" class="current">Account &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="regpay.html" class="current">Register &amp; pay</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="employee.html">Employee area</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
+        </header>
+
+        <div class="page-banner">
+            <h1>Create your account and pay</h1>
+            <p>Register once to save your details, then pay for the soaps in your cart.
+                This is a demonstration: nothing is sent and no money is taken.</p>
+        </div>
+
+        <main>
+            <div class="notice">
+                <strong>Demo website.</strong> EcoBrand is a fictional company. Please do not type a real password or real card details.
+            </div>
+
+            <!-- 1. REGISTRATION FORM: the button calls registerCustomer() (myscripts.js, section 6) -->
+            <section class="form-card" id="register">
+                <h2>1. Create your EcoBrand account</h2>
+                <form id="registerForm" onsubmit="return registerCustomer()">
+                    <div class="form-row">
+                        <div>
+                            <label for="firstName">First name <span class="required">*</span></label>
+                            <input type="text" id="firstName" autocomplete="given-name">
+                        </div>
+                        <div>
+                            <label for="lastName">Last name <span class="required">*</span></label>
+                            <input type="text" id="lastName" autocomplete="family-name">
+                        </div>
+                    </div>
+
+                    <label for="regEmail">Email address <span class="required">*</span></label>
+                    <input type="email" id="regEmail" autocomplete="email" placeholder="name@example.com">
+
+                    <div class="form-row">
+                        <div>
+                            <label for="regPassword">Password (at least 8 characters) <span class="required">*</span></label>
+                            <input type="password" id="regPassword" autocomplete="new-password">
+                        </div>
+                        <div>
+                            <label for="confirmPassword">Confirm your password <span class="required">*</span></label>
+                            <input type="password" id="confirmPassword" autocomplete="new-password">
+                        </div>
+                    </div>
+
+                    <!-- Consent: the box is NOT ticked by default (informed consent, GDPR) -->
+                    <label class="check-line" for="consent">
+                        <input type="checkbox" id="consent">
+                        <span>I have read the privacy notice below and I agree that EcoBrand keeps my name and email to manage my account. <span class="required">*</span></span>
+                    </label>
+                    <label class="check-line" for="newsletter">
+                        <input type="checkbox" id="newsletter">
+                        <span>I would like to receive the monthly #EcoB newsletter (optional).</span>
+                    </label>
+
+                    <input type="submit" value="Create my account">
+                </form>
+                <p class="result" id="registerResult" aria-live="polite"></p>
+
+                <!-- Privacy notice: we tell people what we collect, why and for how long (GDPR) -->
+                <div class="notice">
+                    <strong>Privacy notice.</strong> We collect your first name, last name, email and password only to create
+                    and manage your account. We keep them until you delete your account, or for 3 years if you do not use it.
+                    On a real website, your password would be stored in an encrypted (hashed) form that even our team cannot read.
+                    We never sell your data. You can ask us to see, correct or delete it at any time: privacy@ecobrand.fr.
+                    <a href="privacy.html">Full privacy page</a>.
+                </div>
+            </section>
+
+            <!-- 2. ORDER SUMMARY AND PAYMENT FORM: the buttons call showOrderSummary() and payNow() -->
+            <section class="form-card" id="payment">
+                <h2>2. Pay for your order</h2>
+
+                <form id="paymentForm" onsubmit="return payNow()">
+                    <h3>Your order</h3>
+                    <!-- JavaScript fills in the amounts when the page opens (showOrderSummary) -->
+                    <table>
+                        <tr>
+                            <th>Number of soaps</th>
+                            <td class="number" id="orderItems">0</td>
+                        </tr>
+                        <tr>
+                            <th>Soaps</th>
+                            <td class="number" id="orderSubtotal">€0.00</td>
+                        </tr>
+                        <tr>
+                            <th>Delivery</th>
+                            <td class="number" id="orderDelivery">€0.00</td>
+                        </tr>
+                        <tr>
+                            <th>Discount</th>
+                            <td class="number" id="orderDiscount">- €0.00</td>
+                        </tr>
+                        <tr>
+                            <th>Total to pay</th>
+                            <td class="number"><strong id="orderTotal">€0.00</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Including French VAT (20%)</th>
+                            <td class="number" id="orderVat">€0.00</td>
+                        </tr>
+                    </table>
+                    <p class="table-note">Want to change your soaps? <a href="cart.html">Go back to your cart</a>.</p>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="delivery">Delivery</label>
+                            <select id="delivery">
+                                <option value="bike">Cargo bike, Lyon only (€2.90)</option>
+                                <option value="relay">Relay point (€3.90)</option>
+                                <option value="home">Home delivery by post (€5.90)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="promoCode">Discount code</label>
+                            <input type="text" id="promoCode" placeholder="Try ECOB10">
+                        </div>
+                    </div>
+                    <p class="table-note" id="promoNote"></p>
+                    <button type="button" class="button-light" onclick="showOrderSummary()">Update the total</button>
+
+                    <h3>Delivery address</h3>
+                    <label for="address">Street and number <span class="required">*</span></label>
+                    <input type="text" id="address" autocomplete="street-address">
+                    <div class="form-row">
+                        <div>
+                            <label for="postcode">Postcode <span class="required">*</span></label>
+                            <input type="text" id="postcode" autocomplete="postal-code">
+                        </div>
+                        <div>
+                            <label for="city">City <span class="required">*</span></label>
+                            <input type="text" id="city" autocomplete="address-level2">
+                        </div>
+                    </div>
+
+                    <h3>Card details (demo)</h3>
+                    <label for="cardName">Name on the card <span class="required">*</span></label>
+                    <input type="text" id="cardName">
+
+                    <label for="cardNumber">Card number: 16 digits, no spaces <span class="required">*</span></label>
+                    <input type="text" id="cardNumber" maxlength="16" inputmode="numeric" placeholder="0000000000000000">
+
+                    <div class="form-row">
+                        <div>
+                            <label for="expiryMonth">Expiry month <span class="required">*</span></label>
+                            <select id="expiryMonth">
+                                <option value="">Month</option>
+                                <option value="01">01</option>
+                                <option value="02">02</option>
+                                <option value="03">03</option>
+                                <option value="04">04</option>
+                                <option value="05">05</option>
+                                <option value="06">06</option>
+                                <option value="07">07</option>
+                                <option value="08">08</option>
+                                <option value="09">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="expiryYear">Expiry year <span class="required">*</span></label>
+                            <select id="expiryYear">
+                                <option value="">Year</option>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                                <option value="2031">2031</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="cvc">Security code (CVC) <span class="required">*</span></label>
+                            <input type="text" id="cvc" maxlength="3" inputmode="numeric" placeholder="123">
+                        </div>
+                    </div>
+
+                    <input type="submit" value="Pay now">
+                </form>
+                <p class="result" id="payResult" aria-live="polite"></p>
+                <p class="privacy-note">Security: on a real website, payment would go through a certified payment provider over a secure
+                    HTTPS connection, and EcoBrand would never see or store your card number.</p>
+            </section>
+
+            <p class="centered">Already have an account? <a href="login.html">Log in</a></p>
+        </main>
+
+        <!-- Button fixed to the bottom-right corner of the screen (position: fixed) -->
+        <a href="faq.html#ecobot" id="botButton">Ask EcoBot</a>
+
+        <!-- Footer: the same on every page -->
+        <footer>
+            <div class="footer-columns">
+                <div>
+                    <h4>EcoBrand</h4>
+                    <p>Natural soaps handmade in Lyon with coffee grounds from local cafés.<br>
+                        <strong>EcoBrand for the Planet!</strong> #EcoB</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <address>
+                        12 Rue de Gerland, 69007 Lyon, France<br>
+                        <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a><br>
+                        +33 4 65 71 23 45
+                    </address>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="products.html#calculator">Carbon calculator</a></li>
+                        <li><a href="partners.html">Become a partner</a></li>
+                        <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                        <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        <li><a href="faq.html#feedback">Contact form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">
+                &copy; <span id="year"></span> EcoBrand. Fictional company created for a student project
+                (4S1ISW, emlyon business school). Website designed and coded by
+                Macéo Drouot, Leo Bancroft, Li Chenchang &amp; Ibrahim Baayer.
+            </p>
+        </footer>
+    </body>
+</html>

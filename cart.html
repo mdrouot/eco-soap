@@ -1,40 +1,177 @@
 <!DOCTYPE html>
+<!-- EcoBrand - Shopping Cart. Shopping cart: quantities saved in the browser (localStorage). -->
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoBrand - Shopping Cart</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
-<body>
-<header><h1>EcoBrand</h1><p>Natural Soap. Better Planet.</p></header>
-<nav id="navigation"><ul>
-    <li><a href="index.html">Home</a></li><li><a href="products.html">Shop</a></li>
-    <li><a href="about.html">About Us</a></li><li><a href="cart.html">Shopping Cart</a></li><li><a href="login.html">Login</a></li>
-</ul></nav>
-<main class="cart-page">
-    <h2>Your Shopping Cart</h2>
-    <div id="cartItems" aria-live="polite"></div>
-    <section id="shippingSection" class="shipping-section">
-        <h3>Delivery address</h3>
-        <p>We use this address to determine delivery availability and future stock planning.</p>
-        <form id="shippingForm">
-            <div class="form-grid">
-                <label>First name<input name="firstName" autocomplete="given-name" required></label>
-                <label>Last name<input name="lastName" autocomplete="family-name" required></label>
-                <label class="full-width">Address line 1<input name="line1" autocomplete="address-line1" required></label>
-                <label class="full-width">Address line 2 (optional)<input name="line2" autocomplete="address-line2"></label>
-                <label>City<input name="city" autocomplete="address-level2" required></label>
-                <label>Postcode<input name="postalCode" autocomplete="postal-code" required></label>
-                <label class="full-width">Country<select name="country" autocomplete="country-name" required><option value="">Choose a country</option><option>France</option><option>Germany</option><option>Italy</option><option>Spain</option><option>United Kingdom</option><option>United States</option><option>Other</option></select></label>
+    <head>
+        <!-- meta charset: the text uses UTF-8 (accents, euro sign). meta viewport: the page fits phone screens. -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> EcoBrand - Shopping Cart </title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="myscripts.js" defer></script>
+    </head>
+    <body>
+        <!-- Message shown only when eco mode is on (see style.css, section 17) -->
+        <p class="eco-note">Eco mode is on: decorative photos and animations are hidden to save data and energy.</p>
+
+        <!-- Header: logo and navigation bar, the same on every page -->
+        <header id="topbar">
+            <a href="index.html" id="logo"><img src="images/logo.svg" alt="EcoBrand logo: a bar of soap with a coffee bean and a leaf" width="48" height="48"> EcoBrand</a>
+            <nav>
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Shop &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html">Shop &amp; carbon calculator</a></li>
+                            <li><a href="product.html">Product sheets &amp; quiz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="impact.html">Our Impact</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="dropdown">
+                        <a href="about.html">About &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">Our story</a></li>
+                            <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                            <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="cart.html" class="current">Cart (<span id="cartCount">0</span>)</a></li>
+                    <li class="dropdown">
+                        <a href="regpay.html">Account &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="regpay.html">Register &amp; pay</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="employee.html">Employee area</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
+        </header>
+
+        <div class="page-banner">
+            <h1>Your shopping cart</h1>
+            <p>Your cart is saved in your browser, so it is still here when you change page.</p>
+        </div>
+
+        <main>
+            <!-- CART TABLE: JavaScript fills in the quantities and the totals (myscripts.js, section 3: showCart) -->
+            <section class="panel">
+                <table id="cartTable">
+                    <tr>
+                        <th>Soap</th>
+                        <th class="number">Price</th>
+                        <th>Quantity</th>
+                        <th class="number">Total</th>
+                    </tr>
+                    <tr>
+                        <td><a href="product.html#coffee">Coffee Soap</a></td>
+                        <td class="number">€7.90</td>
+                        <td><input type="number" id="coffeeInput" min="0" step="1" aria-label="Quantity of Coffee Soap"></td>
+                        <td class="number" id="coffeeLine">€0.00</td>
+                    </tr>
+                    <tr>
+                        <td><a href="product.html#aloe">Aloe Vera Soap</a></td>
+                        <td class="number">€8.50</td>
+                        <td><input type="number" id="aloeInput" min="0" step="1" aria-label="Quantity of Aloe Vera Soap"></td>
+                        <td class="number" id="aloeLine">€0.00</td>
+                    </tr>
+                    <tr>
+                        <td><a href="product.html#rose">Rose Soap</a></td>
+                        <td class="number">€9.90</td>
+                        <td><input type="number" id="roseInput" min="0" step="1" aria-label="Quantity of Rose Soap"></td>
+                        <td class="number" id="roseLine">€0.00</td>
+                    </tr>
+                    <tr>
+                        <td><a href="product.html#lavender">Lavender Soap</a></td>
+                        <td class="number">€8.90</td>
+                        <td><input type="number" id="lavenderInput" min="0" step="1" aria-label="Quantity of Lavender Soap"></td>
+                        <td class="number" id="lavenderLine">€0.00</td>
+                    </tr>
+                    <tr>
+                        <td><a href="product.html#olive">Olive Oil Soap</a></td>
+                        <td class="number">€7.50</td>
+                        <td><input type="number" id="oliveInput" min="0" step="1" aria-label="Quantity of Olive Oil Soap"></td>
+                        <td class="number" id="oliveLine">€0.00</td>
+                    </tr>
+                    <tr>
+                        <td><a href="product.html#matcha">Matcha Soap</a></td>
+                        <td class="number">€9.50</td>
+                        <td><input type="number" id="matchaInput" min="0" step="1" aria-label="Quantity of Matcha Soap"></td>
+                        <td class="number" id="matchaLine">€0.00</td>
+                    </tr>
+                    <tr>
+                        <th colspan="2">Number of soaps</th>
+                        <td colspan="2" class="number" id="cartItems">0</td>
+                    </tr>
+                    <tr>
+                        <th colspan="2">Subtotal (French VAT included)</th>
+                        <td colspan="2" class="number"><strong id="cartSubtotal">€0.00</strong></td>
+                    </tr>
+                </table>
+
+                <p class="result" id="cartStatus" aria-live="polite"></p>
+
+                <button type="button" onclick="updateCart()">Update my cart</button>
+                <button type="button" class="button-light" onclick="clearCart()">Empty my cart</button>
+                <a class="button" href="regpay.html#payment">Proceed to payment</a>
+            </section>
+
+            <div class="card-row">
+                <div class="card">
+                    <h3>Free delivery from €40</h3>
+                    <p>In Lyon, your soaps are delivered by cargo bike. Elsewhere, choose a relay point or home delivery.</p>
+                </div>
+                <div class="card">
+                    <h3>Curious about your order's CO<sub>2</sub>?</h3>
+                    <p>Use our <a href="products.html#calculator">carbon calculator</a> to estimate the transport emissions of your soaps.</p>
+                </div>
+                <div class="card">
+                    <h3>No plastic</h3>
+                    <p>Every soap is wrapped in recycled paper and sent in a reused cardboard box.</p>
+                </div>
             </div>
-            <button type="submit">Save delivery address</button>
-            <p id="shippingResult" class="result" aria-live="polite"></p>
-        </form>
-    </section>
-    <p><a href="products.html">Continue shopping</a></p>
-</main>
-<footer><p>© 2026 EcoBrand</p></footer>
-</body>
+
+            <p class="centered"><a href="products.html">Continue shopping</a></p>
+        </main>
+
+        <!-- Button fixed to the bottom-right corner of the screen (position: fixed) -->
+        <a href="faq.html#ecobot" id="botButton">Ask EcoBot</a>
+
+        <!-- Footer: the same on every page -->
+        <footer>
+            <div class="footer-columns">
+                <div>
+                    <h4>EcoBrand</h4>
+                    <p>Natural soaps handmade in Lyon with coffee grounds from local cafés.<br>
+                        <strong>EcoBrand for the Planet!</strong> #EcoB</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <address>
+                        12 Rue de Gerland, 69007 Lyon, France<br>
+                        <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a><br>
+                        +33 4 65 71 23 45
+                    </address>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="products.html#calculator">Carbon calculator</a></li>
+                        <li><a href="partners.html">Become a partner</a></li>
+                        <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                        <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        <li><a href="faq.html#feedback">Contact form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">
+                &copy; <span id="year"></span> EcoBrand. Fictional company created for a student project
+                (4S1ISW, emlyon business school). Website designed and coded by
+                Macéo Drouot, Leo Bancroft, Li Chenchang &amp; Ibrahim Baayer.
+            </p>
+        </footer>
+    </body>
 </html>
