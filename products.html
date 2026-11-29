@@ -1,22 +1,554 @@
 <!DOCTYPE html>
+<!-- EcoBrand - Shop. Shop: our soaps, sustainability facts, supply chain profiles and the carbon footprint calculator. -->
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoBrand - Shop</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
-<body>
-<header><h1>EcoBrand</h1><p>Natural Soap. Better Planet.</p></header>
-<nav id="navigation"><ul>
-    <li><a href="index.html">Home</a></li><li><a href="products.html">Shop</a></li>
-    <li><a href="about.html">About Us</a></li><li><a href="cart.html">Shopping Cart</a></li><li><a href="login.html">Login</a></li>
-</ul></nav>
-<main>
-    <div class="intro"><h2>Our Natural Soap Collection</h2><p>Explore our handmade soap concepts.</p></div>
-    <div id="productGrid" class="product-grid"></div>
-</main>
-<footer><p>© 2026 EcoBrand</p></footer>
-</body>
+    <head>
+        <!-- meta charset: the text uses UTF-8 (accents, euro sign). meta viewport: the page fits phone screens. -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> EcoBrand - Shop </title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="myscripts.js" defer></script>
+    </head>
+    <body>
+        <!-- Message shown only when eco mode is on (see style.css, section 17) -->
+        <p class="eco-note">Eco mode is on: decorative photos and animations are hidden to save data and energy.</p>
+
+        <!-- Header: logo and navigation bar, the same on every page -->
+        <header id="topbar">
+            <a href="index.html" id="logo"><img src="images/logo.svg" alt="EcoBrand logo: a bar of soap with a coffee bean and a leaf" width="48" height="48"> EcoBrand</a>
+            <nav>
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="products.html" class="current">Shop &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html" class="current">Shop &amp; carbon calculator</a></li>
+                            <li><a href="product.html">Product sheets &amp; quiz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="impact.html">Our impact</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="dropdown">
+                        <a href="about.html">About &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">Our story</a></li>
+                            <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                            <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+                    <li class="dropdown">
+                        <a href="regpay.html">Account &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="regpay.html">Register &amp; pay</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="employee.html">Employee area</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
+        </header>
+
+        <div class="page-banner">
+            <h1>Our soaps, and the data behind them</h1>
+            <p>Six natural, vegan soaps from six small makers in France. For each one, we show who made it,
+                where its main ingredients come from and how much CO<sub>2</sub> their transport emits.</p>
+        </div>
+
+        <main>
+            <!-- 1. THE RANGE: six product cards written in HTML (no JavaScript needed to see them) -->
+            <section id="range">
+                <h2 class="centered">The EcoBrand collection</h2>
+                <p class="cart-message" id="cartMessage" aria-live="polite"></p>
+                <div class="card-row">
+                    <div class="product-card" id="card-coffee">
+                        <span class="badge">Upcycled</span>
+                        <img class="photo" src="images/soap-coffee.jpg" alt="Brown handmade soap bars next to a bowl of coffee grounds">
+                        <h3>Coffee Soap</h3>
+                        <p>Gently exfoliating, made in Lyon with coffee grounds collected from partner cafés.</p>
+                        <div class="eco-label">
+                            <p>Made in: Lyon (Croix-Rousse)</p>
+                            <p>Transport CO2: 0.9 g per soap</p>
+                            <p>Packaging: recycled paper, 0 g plastic</p>
+                        </div>
+                        <p class="price">€7.90</p>
+                        <button type="button" onclick="addToCart('coffee', 'Coffee Soap')">Add to cart</button>
+                        <a class="button button-light" href="product.html#coffee">Product sheet</a>
+                    </div>
+                    <div class="product-card" id="card-aloe">
+                        <span class="badge">Gentle</span>
+                        <img class="photo" src="images/soap-aloe.jpg" alt="Pale green handmade soap bar tied with twine">
+                        <h3>Aloe Vera Soap</h3>
+                        <p>Soothing and fragrance-free, made for sensitive skin by a small workshop in the Drôme.</p>
+                        <div class="eco-label">
+                            <p>Made in: Die (Drôme)</p>
+                            <p>Transport CO2: 4.6 g per soap</p>
+                            <p>Packaging: recycled paper, 0 g plastic</p>
+                        </div>
+                        <p class="price">€8.50</p>
+                        <button type="button" onclick="addToCart('aloe', 'Aloe Vera Soap')">Add to cart</button>
+                        <a class="button button-light" href="product.html#aloe">Product sheet</a>
+                    </div>
+                    <div class="product-card" id="card-rose">
+                        <span class="badge badge-new">New</span>
+                        <img class="photo" src="images/soap-rose.jpg" alt="Pink soap bar topped with dried rosebuds">
+                        <h3>Rose Soap</h3>
+                        <p>A delicate floral soap made in Grasse, with local rose water.</p>
+                        <div class="eco-label">
+                            <p>Made in: Grasse (Alpes-Maritimes)</p>
+                            <p>Transport CO2: 6.9 g per soap</p>
+                            <p>Packaging: recycled paper, 0 g plastic</p>
+                        </div>
+                        <p class="price">€9.90</p>
+                        <button type="button" onclick="addToCart('rose', 'Rose Soap')">Add to cart</button>
+                        <a class="button button-light" href="product.html#rose">Product sheet</a>
+                    </div>
+                    <div class="product-card" id="card-lavender">
+                        <span class="badge">Local</span>
+                        <img class="photo" src="images/soap-lavender.jpg" alt="Handmade soap bars surrounded by dried lavender">
+                        <h3>Lavender Soap</h3>
+                        <p>A relaxing soap made by a lavender farm in Provence.</p>
+                        <div class="eco-label">
+                            <p>Made in: Valensole (Provence)</p>
+                            <p>Transport CO2: 4.8 g per soap</p>
+                            <p>Packaging: recycled paper, 0 g plastic</p>
+                        </div>
+                        <p class="price">€8.90</p>
+                        <button type="button" onclick="addToCart('lavender', 'Lavender Soap')">Add to cart</button>
+                        <a class="button button-light" href="product.html#lavender">Product sheet</a>
+                    </div>
+                    <div class="product-card" id="card-olive">
+                        <span class="badge">Rich</span>
+                        <img class="photo" src="images/soap-olive.jpg" alt="Two green olive oil soap bars">
+                        <h3>Olive Oil Soap</h3>
+                        <p>A rich and nourishing soap made in Nyons, with olive oil from the maker's own mill.</p>
+                        <div class="eco-label">
+                            <p>Made in: Nyons (Drôme)</p>
+                            <p>Transport CO2: 2.7 g per soap</p>
+                            <p>Packaging: recycled paper, 0 g plastic</p>
+                        </div>
+                        <p class="price">€7.50</p>
+                        <button type="button" onclick="addToCart('olive', 'Olive Oil Soap')">Add to cart</button>
+                        <a class="button button-light" href="product.html#olive">Product sheet</a>
+                    </div>
+                    <div class="product-card" id="card-matcha">
+                        <span class="badge badge-new">New</span>
+                        <img class="photo" src="images/soap-matcha.jpg" alt="Dark green tea soap bar next to a wooden brush">
+                        <h3>Matcha Soap</h3>
+                        <p>A fresh green tea soap made in Marseille. The matcha travels by ship, never by plane.</p>
+                        <div class="eco-label">
+                            <p>Made in: Marseille</p>
+                            <p>Transport CO2: 5.2 g per soap</p>
+                            <p>Packaging: recycled paper, 0 g plastic</p>
+                        </div>
+                        <p class="price">€9.50</p>
+                        <button type="button" onclick="addToCart('matcha', 'Matcha Soap')">Add to cart</button>
+                        <a class="button button-light" href="product.html#matcha">Product sheet</a>
+                    </div>
+                </div>
+                <p class="table-note centered">"Transport CO2" counts the transport of the main ingredients to the maker,
+                    then of the soap from the maker to our hub in Lyon (see the tables below). Prices include French VAT (20%).</p>
+            </section>
+
+            <!-- 2. WHAT MAKES OUR SOAPS SUSTAINABLE -->
+            <section class="band">
+                <h2 class="centered">What makes our soaps sustainable</h2>
+                <div class="card-row">
+                    <div class="card">
+                        <h3>Upcycled coffee grounds</h3>
+                        <p>Each Coffee Soap uses 10 g of grounds that cafés would otherwise throw away.
+                            We collected 1.8 tonnes of grounds in 2026.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Plant-based and vegan</h3>
+                        <p>Only plant oils, no animal fat, no palm oil and no microplastics.
+                            Every ingredient is listed on the <a href="product.html">product sheets</a>.</p>
+                    </div>
+                    <div class="card">
+                        <h3>No plastic packaging</h3>
+                        <p>Our soaps are wrapped in recycled paper and sent in reused or recycled cardboard boxes.
+                            <a href="impact.html#packaging">Calculate the plastic you could avoid</a>.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Small makers, short supply chains</h3>
+                        <p>Our six makers all work in France, and 96% of their ingredients (by weight) come from less than 500 km away.
+                            The remaining 4% travel by road or by sea, never by plane.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. SUPPLY CHAIN PROFILES
+                 Each profile follows the supply chain model of our course (Session 5):
+                 Supplier -> Manufacturer -> Distributor -> Retailer -> Customer.
+                 EcoBrand does not make soap: the manufacturers are our six partner makers. -->
+            <section class="panel" id="supply-chain">
+                <p class="eyebrow">Supply chain profiles</p>
+                <h2>Where our soaps really come from</h2>
+                <p>A supply chain links the <strong>suppliers</strong> of raw materials to the <strong>customer</strong>.
+                    Materials move from left to right; information (orders, collection records, feedback) moves in both directions.
+                    On our platform, the <strong>manufacturers</strong> are six small, independent soap makers, and EcoBrand is the
+                    <strong>distributor</strong>: we gather their soaps in our hub in Gerland and deliver them to you.
+                    Here are three of our soaps, from the shortest supply chain to the one whose ingredients travel furthest.</p>
+
+                <!-- Profile 1: Coffee Soap -->
+                <h3>Coffee Soap: a circular supply chain in Lyon</h3>
+                <div class="chain">
+                    <div class="chain-step"><strong>Suppliers</strong>14 partner cafés in Lyon (grounds collected by EcoBrand) and a farm cooperative in the Drôme (sunflower oil)</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Manufacturer</strong>Atelier Marc &amp; Mousse, Croix-Rousse (Lyon): grounds dried, soap made by hand and cured for 4 weeks</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Distributor</strong>EcoBrand hub in Gerland, then cargo bike in Lyon, post or relay point elsewhere</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Retailers</strong>This website and 6 zero-waste shops in Lyon</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Customer</strong>You, and your feedback</div>
+                </div>
+                <p class="info-flow">Information flow: café collection records &rarr; the maker's production plan &rarr; our stock dashboard &rarr; orders &rarr; your feedback</p>
+                <table>
+                    <caption>Coffee Soap: from the cafés to our hub in Lyon</caption>
+                    <tr>
+                        <th>What travels</th>
+                        <th class="number">Per soap</th>
+                        <th>From where to where</th>
+                        <th class="number">Distance</th>
+                        <th>Transport</th>
+                        <th class="number">Transport CO<sub>2</sub></th>
+                    </tr>
+                    <tr>
+                        <td>Used coffee grounds</td>
+                        <td class="number">10 g</td>
+                        <td>14 partner cafés in Lyon to the maker</td>
+                        <td class="number">5 km</td>
+                        <td>Cargo bike</td>
+                        <td class="number">0.01 g*</td>
+                    </tr>
+                    <tr>
+                        <td>Organic sunflower oil</td>
+                        <td class="number">60 g</td>
+                        <td>Farm cooperative in the Drôme (EU organic) to the maker</td>
+                        <td class="number">110 km</td>
+                        <td>Road</td>
+                        <td class="number">0.79 g</td>
+                    </tr>
+                    <tr>
+                        <td>The finished soap, with its packaging</td>
+                        <td class="number">120 g</td>
+                        <td>The maker to our hub in Gerland</td>
+                        <td class="number">6 km</td>
+                        <td>Cargo bike</td>
+                        <td class="number">0.09 g*</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5"><strong>Total for one Coffee Soap</strong></td>
+                        <td class="number"><strong>0.9 g</strong></td>
+                    </tr>
+                </table>
+                <p class="table-note">* A cargo bike emits almost nothing when it moves. To stay cautious, we still use the road factor for it.</p>
+
+                <!-- Profile 2: Lavender Soap -->
+                <h3>Lavender Soap: from a family farm in Provence</h3>
+                <div class="chain">
+                    <div class="chain-step"><strong>Suppliers</strong>The farm's own lavender fields (EU organic) and a sunflower grower on the same plateau</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Manufacturer</strong>Ferme Lavande Bleue, Valensole: the family that grows the lavender also makes the soap</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Distributor</strong>Truck to our hub in Lyon, then cargo bike, post or relay point</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Retailers</strong>This website and zero-waste shops</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Customer</strong>You</div>
+                </div>
+                <table>
+                    <caption>Lavender Soap: from the farm to our hub in Lyon</caption>
+                    <tr>
+                        <th>What travels</th>
+                        <th class="number">Per soap</th>
+                        <th>From where to where</th>
+                        <th class="number">Distance</th>
+                        <th>Transport</th>
+                        <th class="number">Transport CO<sub>2</sub></th>
+                    </tr>
+                    <tr>
+                        <td>Lavender oil and dried flowers</td>
+                        <td class="number">5 g</td>
+                        <td>Grown on the farm itself (EU organic)</td>
+                        <td class="number">0 km</td>
+                        <td>None</td>
+                        <td class="number">0.00 g</td>
+                    </tr>
+                    <tr>
+                        <td>Organic sunflower oil</td>
+                        <td class="number">60 g</td>
+                        <td>A neighbouring farm on the Valensole plateau (EU organic) to the maker</td>
+                        <td class="number">10 km</td>
+                        <td>Road</td>
+                        <td class="number">0.07 g</td>
+                    </tr>
+                    <tr>
+                        <td>The finished soap, with its packaging</td>
+                        <td class="number">120 g</td>
+                        <td>Valensole to our hub in Gerland</td>
+                        <td class="number">330 km</td>
+                        <td>Road</td>
+                        <td class="number">4.75 g</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5"><strong>Total for one Lavender Soap</strong></td>
+                        <td class="number"><strong>4.8 g</strong></td>
+                    </tr>
+                </table>
+                <p class="table-note">The farm sets its price with us one year in advance and keeps 75% of the price (before VAT) of every soap sold,
+                    so the family can plan its harvest.</p>
+
+                <!-- Profile 3: Matcha Soap (rowspan: the matcha travels in two steps) -->
+                <h3>Matcha Soap: made in Marseille, with tea that travels by sea</h3>
+                <div class="chain">
+                    <div class="chain-step"><strong>Suppliers</strong>Tea producer in Uji (Kyoto, Japan), JAS organic, shipped by sea to Marseille; an olive mill in Provence</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Manufacturer</strong>Savonnerie Calanque, a small soap maker in Marseille</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Distributor</strong>Truck to our hub in Lyon, then cargo bike, post or relay point</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Retailers</strong>This website and zero-waste shops</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>Customer</strong>You</div>
+                </div>
+                <table>
+                    <caption>Matcha Soap: from Japan and Provence to our hub in Lyon</caption>
+                    <tr>
+                        <th>What travels</th>
+                        <th class="number">Per soap</th>
+                        <th>From where to where</th>
+                        <th class="number">Distance</th>
+                        <th>Transport</th>
+                        <th class="number">Transport CO<sub>2</sub></th>
+                    </tr>
+                    <tr>
+                        <td rowspan="2">Organic matcha powder</td>
+                        <td class="number" rowspan="2">2 g</td>
+                        <td>Uji (Japan) to the port of Marseille</td>
+                        <td class="number">16,000 km</td>
+                        <td>Sea</td>
+                        <td class="number">0.26 g</td>
+                    </tr>
+                    <tr>
+                        <td>The port to the maker, in Marseille</td>
+                        <td class="number">10 km</td>
+                        <td>Road</td>
+                        <td class="number">&lt; 0.01 g</td>
+                    </tr>
+                    <tr>
+                        <td>Olive oil</td>
+                        <td class="number">60 g</td>
+                        <td>Olive mill near Salon-de-Provence to the maker</td>
+                        <td class="number">55 km</td>
+                        <td>Road</td>
+                        <td class="number">0.40 g</td>
+                    </tr>
+                    <tr>
+                        <td>The finished soap, with its packaging</td>
+                        <td class="number">120 g</td>
+                        <td>Marseille to our hub in Gerland</td>
+                        <td class="number">315 km</td>
+                        <td>Road</td>
+                        <td class="number">4.54 g</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5"><strong>Total for one Matcha Soap</strong></td>
+                        <td class="number"><strong>5.2 g</strong></td>
+                    </tr>
+                </table>
+                <p class="table-note">By plane (9,800 km), the same 2 g of matcha would emit 4.1 g of CO<sub>2</sub> instead of 0.26 g:
+                    16 times more. This is why our maker never uses air freight.</p>
+
+                <!-- Summary of all six soaps, from the lowest to the highest transport CO2 -->
+                <h3>All our soaps at a glance</h3>
+                <table>
+                    <caption>Transport CO<sub>2</sub> per soap, from the fields to our hub in Lyon</caption>
+                    <tr>
+                        <th>Soap</th>
+                        <th>Maker</th>
+                        <th>Biggest source of transport CO<sub>2</sub></th>
+                        <th class="number">Transport CO<sub>2</sub> per soap</th>
+                    </tr>
+                    <tr>
+                        <td>Coffee Soap</td>
+                        <td>Atelier Marc &amp; Mousse, Lyon</td>
+                        <td>Sunflower oil, Drôme to Lyon, 110 km by road</td>
+                        <td class="number">0.9 g</td>
+                    </tr>
+                    <tr>
+                        <td>Olive Oil Soap</td>
+                        <td>Le Moulin Savonnier, Nyons (Drôme)</td>
+                        <td>The finished soap, Nyons to Lyon, 190 km by road (the olive oil is pressed on site: 0 km)</td>
+                        <td class="number">2.7 g</td>
+                    </tr>
+                    <tr>
+                        <td>Aloe Vera Soap</td>
+                        <td>Atelier du Diois, Die (Drôme)</td>
+                        <td>The finished soap, Die to Lyon, 160 km by road (aloe vera juice from Almería, Spain: 1.98 g)</td>
+                        <td class="number">4.6 g</td>
+                    </tr>
+                    <tr>
+                        <td>Lavender Soap</td>
+                        <td>Ferme Lavande Bleue, Valensole (Provence)</td>
+                        <td>The finished soap, Valensole to Lyon, 330 km by road</td>
+                        <td class="number">4.8 g</td>
+                    </tr>
+                    <tr>
+                        <td>Matcha Soap</td>
+                        <td>Savonnerie Calanque, Marseille</td>
+                        <td>The finished soap, Marseille to Lyon, 315 km by road (matcha from Japan by sea: 0.26 g)</td>
+                        <td class="number">5.2 g</td>
+                    </tr>
+                    <tr>
+                        <td>Rose Soap</td>
+                        <td>Savonnerie Pétale, Grasse (Alpes-Maritimes)</td>
+                        <td>The finished soap, Grasse to Lyon, 470 km by road</td>
+                        <td class="number">6.9 g</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">What we learnt: the weight of what travels and the transport mode matter more than the distance.
+                            The finished soap (120 g) is the heaviest thing that travels, so the trip from each maker to Lyon counts most.
+                            The matcha crosses 16,000 km but emits only 0.26 g, because there are only 2 g of it and it travels by sea.
+                            This is why we are looking for more makers close to Lyon.</td>
+                    </tr>
+                </table>
+                <p class="table-note">Method: weight (tonnes) &times; distance (km) &times; emission factor (see the calculator below).
+                    Distances are estimates from a route planner. Water and the minor ingredients are not counted.</p>
+            </section>
+
+            <!-- 4. CARBON FOOTPRINT CALCULATOR (JS Guide, section 3, and EcoBrand case, section 6.3).
+                 The JavaScript is in myscripts.js, section 4: fillJourney(), calculateCarbon() and resetCarbon(). -->
+            <section id="calculator">
+                <h2>Carbon footprint calculator</h2>
+                <p>How much CO<sub>2</sub> does the transport of your soaps emit? Choose an example journey or type your own values,
+                    then compare the three transport modes.</p>
+
+                <form id="carbonForm" onsubmit="return calculateCarbon()">
+                    <label for="journey">Example journey (optional)</label>
+                    <select id="journey" onchange="fillJourney()">
+                        <option value="">Choose an example...</option>
+                        <option value="paris">A delivery from our hub: Lyon to Paris (465 km, road)</option>
+                        <option value="lille">A delivery from our hub: Lyon to Lille (690 km, road)</option>
+                        <option value="matchaSea">Our matcha: Japan to Marseille (16,000 km, sea)</option>
+                        <option value="matchaAir">For comparison only: Japan to France by plane (9,800 km, air)</option>
+                    </select>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="soaps">Number of soaps</label>
+                            <input type="number" id="soaps" min="1" step="1" value="1">
+                        </div>
+                        <div>
+                            <label for="weight">Weight of one soap with its packaging (kg)</label>
+                            <input type="number" id="weight" min="0.01" step="0.01" value="0.12">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="distance">Distance travelled (km)</label>
+                            <input type="number" id="distance" min="1" step="1">
+                        </div>
+                        <div>
+                            <label for="transport">Transport mode</label>
+                            <select id="transport">
+                                <option value="road">Road (truck or van)</option>
+                                <option value="sea">Sea (container ship)</option>
+                                <option value="air">Air (plane)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <input type="submit" value="Calculate">
+                    <button type="button" class="button-light" onclick="resetCarbon()">Reset</button>
+                </form>
+
+                <!-- JavaScript writes the answer in this empty paragraph -->
+                <p id="result" aria-live="polite"></p>
+
+                <!-- The metrics used by the calculator -->
+                <table>
+                    <caption>Our metrics: emission factors by transport mode</caption>
+                    <tr>
+                        <th>Transport mode</th>
+                        <th class="number">kg of CO<sub>2</sub> per tonne-km</th>
+                        <th>Example: 1 soap (0.12 kg) over 1,000 km</th>
+                    </tr>
+                    <tr>
+                        <td>Sea (container ship)</td>
+                        <td class="number">0.008</td>
+                        <td>0.001 kg (1 g)</td>
+                    </tr>
+                    <tr>
+                        <td>Road (truck or van)</td>
+                        <td class="number">0.12</td>
+                        <td>0.014 kg (14 g)</td>
+                    </tr>
+                    <tr>
+                        <td>Air (plane)</td>
+                        <td class="number">0.21</td>
+                        <td>0.025 kg (25 g)</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">Formula: CO<sub>2</sub> (kg) = number of soaps &times; weight (kg) &divide; 1,000 &times; distance (km) &times; factor.
+                            Rating: low up to 0.05 kg, medium up to 0.5 kg, high above 0.5 kg.</td>
+                    </tr>
+                </table>
+                <p class="table-note">Source of the factors: McKinnon, A., Browne, M., Whiteing, A. and Piecyk, M. (2015),
+                    <em>Green Logistics: Improving the Environmental Sustainability of Logistics</em>, 3rd edition, Kogan Page.</p>
+
+                <!-- The disclaimer: what the calculator does NOT include -->
+                <div class="disclaimer">
+                    <h3>Please read: what this calculator does not include</h3>
+                    <p>This calculator only estimates the CO<sub>2</sub> of <strong>transport</strong>. It does not include
+                        the production of the ingredients, the energy used to make the soap, the packaging, the last kilometres
+                        to your door or the end of life of the product. It also uses the same distance for every transport mode,
+                        although real sea routes are often longer.</p>
+                    <p>We prefer a tool that is limited but honest to a tool that claims to measure everything.
+                        Leo, who built the method, checks every factor and every distance.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Button fixed to the bottom-right corner of the screen (position: fixed) -->
+        <a href="faq.html#ecobot" id="botButton">Ask EcoBot</a>
+
+        <!-- Footer: the same on every page -->
+        <footer>
+            <div class="footer-columns">
+                <div>
+                    <h4>EcoBrand</h4>
+                    <p>Natural soaps from small French makers, and a second life for Lyon's coffee grounds.<br>
+                        <strong>EcoBrand for the Planet!</strong> #EcoB</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <address>
+                        12 Rue de Gerland, 69007 Lyon, France<br>
+                        <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a><br>
+                        +33 4 65 71 23 45
+                    </address>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="products.html#calculator">Carbon calculator</a></li>
+                        <li><a href="partners.html#join">Become a partner</a></li>
+                        <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                        <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        <li><a href="faq.html#feedback">Contact form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">
+                &copy; <span id="year"></span> EcoBrand. Fictional company created for a student project
+                (4S1ISW, emlyon business school). Website designed and coded by
+                Macéo Drouot, Leo Bancroft, Li Chenchang &amp; Ibrahim Baayer.
+            </p>
+        </footer>
+    </body>
 </html>

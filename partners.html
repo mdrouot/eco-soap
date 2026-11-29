@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!-- EcoBrand - Partners. Partners: the actors of the EcoBrand ecosystem and the 'Become a partner' form. -->
+<html lang="en">
+    <head>
+        <!-- meta charset: the text uses UTF-8 (accents, euro sign). meta viewport: the page fits phone screens. -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> EcoBrand - Partners </title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="myscripts.js" defer></script>
+    </head>
+    <body>
+        <!-- Message shown only when eco mode is on (see style.css, section 17) -->
+        <p class="eco-note">Eco mode is on: decorative photos and animations are hidden to save data and energy.</p>
+
+        <!-- Header: logo and navigation bar, the same on every page -->
+        <header id="topbar">
+            <a href="index.html" id="logo"><img src="images/logo.svg" alt="EcoBrand logo: a bar of soap with a coffee bean and a leaf" width="48" height="48"> EcoBrand</a>
+            <nav>
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Shop &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html">Shop &amp; carbon calculator</a></li>
+                            <li><a href="product.html">Product sheets &amp; quiz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="impact.html">Our impact</a></li>
+                    <li><a href="partners.html" class="current">Partners</a></li>
+                    <li class="dropdown">
+                        <a href="about.html">About &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">Our story</a></li>
+                            <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                            <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+                    <li class="dropdown">
+                        <a href="regpay.html">Account &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="regpay.html">Register &amp; pay</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="employee.html">Employee area</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
+        </header>
+
+        <div class="page-banner">
+            <h1>One platform, many partners</h1>
+            <p>EcoBrand is a meeting point between people who would never work together on their own:
+                small soap makers, cafés, farmers, shops, couriers and customers.</p>
+        </div>
+
+        <main>
+            <!-- WHAT IS OUR ECOSYSTEM? -->
+            <section class="panel">
+                <div class="two-columns">
+                    <div>
+                        <p class="eyebrow">Our ecosystem</p>
+                        <h2>EcoBrand is a technology intermediary</h2>
+                        <p>A digital ecosystem uses a technology platform to connect independent actors so that they can
+                            exchange things of value: products, services, data or money. EcoBrand is that platform for natural soap, from Lyon.</p>
+                        <p>On one side (the <strong>supply side</strong>), six small soap makers sell their soaps, cafés give their coffee grounds
+                            and farmers grow the ingredients. On the other side (the <strong>demand side</strong>), customers and shops buy the soaps.
+                            In the middle, this website matches supply and demand, organises collections and deliveries,
+                            and publishes the data that everyone can check.</p>
+                    </div>
+                    <div>
+                        <img class="photo rounded-photo" src="images/cargo-bike.jpg" alt="A green cargo bike parked in a French street">
+                    </div>
+                </div>
+            </section>
+
+            <!-- SUPPLY SIDE / PLATFORM / DEMAND SIDE (rowspan merges the platform cell over 5 rows) -->
+            <section class="panel">
+                <h2>Who exchanges what on our platform</h2>
+                <table>
+                    <tr>
+                        <th>Supply side</th>
+                        <th>Platform</th>
+                        <th>Demand side</th>
+                    </tr>
+                    <tr>
+                        <td>Six small soap makers in France<br>make the soaps and sell them here</td>
+                        <td rowspan="5"><strong>EcoBrand</strong><br>checks the makers' data, collects and tracks the grounds,
+                            matches supply and demand, takes payments, publishes the data, and learns from feedback</td>
+                        <td>Customers in France<br>buy soaps and give feedback</td>
+                    </tr>
+                    <tr>
+                        <td>Cafés and coffee roasters in Lyon<br>give their used coffee grounds</td>
+                        <td>Zero-waste shops<br>sell the soaps in Lyon</td>
+                    </tr>
+                    <tr>
+                        <td>Farms<br>supply oils, plants and their data to our makers</td>
+                        <td>Hotels and companies<br>order soaps for guests and gifts</td>
+                    </tr>
+                    <tr>
+                        <td>Cargo-bike couriers<br>collect the grounds and deliver orders</td>
+                        <td>Class participants<br>learn to make soap with our makers</td>
+                    </tr>
+                    <tr>
+                        <td>A recycled-paper maker in France<br>supplies our soap wrappers</td>
+                        <td>A mushroom farm and charities in Lyon<br>receive our extra grounds and our unsold soaps</td>
+                    </tr>
+                </table>
+                <p class="table-note">A café produces far more grounds than our Lyon maker's Coffee Soaps need: in 2026, about 60 kg of the 1.8 tonnes
+                    we collected went into the Coffee Soaps of our Lyon maker, and the rest went to the mushroom farm. Nothing goes to the bin.</p>
+            </section>
+
+            <!-- WHAT EACH PARTNER GIVES AND GETS -->
+            <section>
+                <h2 class="centered">What each partner gives and gets</h2>
+                <!-- "three-per-row": six cards shown as two lines of three (style.css, section 5) -->
+                <div class="card-row three-per-row">
+                    <div class="card">
+                        <h3>Soap makers</h3>
+                        <p><strong>Give:</strong> their soaps and honest data about their ingredients and their transport.</p>
+                        <p><strong>Get:</strong> customers all over France, 75% of the price of each soap (before VAT), and a platform
+                            that handles the website, the payments and the deliveries.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Cafés</h3>
+                        <p><strong>Give:</strong> their used coffee grounds, kept dry in a bucket we provide.</p>
+                        <p><strong>Get:</strong> a free weekly collection, €0.20 per kilo or the same value in soaps,
+                            less waste in their bins and a place on our partner list.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Farmers</h3>
+                        <p><strong>Give:</strong> natural ingredients for our makers, and honest data about them.</p>
+                        <p><strong>Get:</strong> prices agreed one year in advance and their story and data published in our supply chain profiles.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Zero-waste shops</h3>
+                        <p><strong>Give:</strong> shelf space and advice to their customers.</p>
+                        <p><strong>Get:</strong> wholesale prices, plastic-free stock and returnable boxes.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Couriers</h3>
+                        <p><strong>Give:</strong> low-carbon collections and deliveries in Lyon.</p>
+                        <p><strong>Get:</strong> regular, fairly paid rounds planned in advance.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Customers</h3>
+                        <p><strong>Give:</strong> their orders and their feedback.</p>
+                        <p><strong>Get:</strong> natural soaps, verified data and tools such as our carbon calculator.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NETWORK EFFECTS -->
+            <section class="band">
+                <h2>Why every new partner helps all the others</h2>
+                <p>Our platform becomes more useful each time a new partner joins. This is called a
+                    <strong>network effect</strong>. When the two sides help each other, it is a <em>cross-side</em> network effect:</p>
+                <div class="chain">
+                    <div class="chain-step"><strong>More makers</strong>join the platform</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>More choice</strong>of natural soaps</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>More customers</strong>and shops</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>More sales</strong>for every maker</div>
+                    <span class="chain-arrow">&rarr;</span>
+                    <div class="chain-step"><strong>More visibility</strong>attracts new makers</div>
+                </div>
+                <p>The same loop works with cafés: the more cafés join, the more grounds our Lyon maker can turn into soap.
+                    There is also a <em>same-side</em> effect: the more customers send us feedback, the better our makers' soaps become for every customer.</p>
+            </section>
+
+            <!-- OUR PARTNER CAFÉS IN NUMBERS -->
+            <section class="panel">
+                <h2>Our partner cafés today</h2>
+                <table>
+                    <tr>
+                        <th>District of Lyon</th>
+                        <th class="number">Partner cafés</th>
+                        <th class="number">Grounds collected per week</th>
+                        <th>Collection day</th>
+                    </tr>
+                    <tr>
+                        <td>7th district (Gerland, Jean Macé)</td>
+                        <td class="number">6</td>
+                        <td class="number">16 kg</td>
+                        <td>Monday and Thursday</td>
+                    </tr>
+                    <tr>
+                        <td>1st district (Pentes de la Croix-Rousse)</td>
+                        <td class="number">4</td>
+                        <td class="number">10 kg</td>
+                        <td>Tuesday</td>
+                    </tr>
+                    <tr>
+                        <td>3rd district (Part-Dieu)</td>
+                        <td class="number">4</td>
+                        <td class="number">9 kg</td>
+                        <td>Wednesday</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total</strong></td>
+                        <td class="number"><strong>14</strong></td>
+                        <td class="number"><strong>35 kg</strong></td>
+                        <td>Goal 2027: 30 cafés</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- BECOME A PARTNER FORM (myscripts.js, section 9: joinPartner) -->
+            <section class="form-card" id="join">
+                <h2>Become a partner</h2>
+                <p>Tell us who you are. If you run a café, we will also estimate what your coffee grounds could become.</p>
+                <form id="partnerForm" onsubmit="return joinPartner()">
+                    <label for="partnerType">I am... <span class="required">*</span></label>
+                    <select id="partnerType">
+                        <option value="">Choose...</option>
+                        <option value="maker">A soap maker</option>
+                        <option value="cafe">A café or a coffee roaster</option>
+                        <option value="farm">A farmer or an ingredient producer</option>
+                        <option value="shop">A shop</option>
+                        <option value="courier">A cargo-bike courier</option>
+                    </select>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="businessName">Name of your business <span class="required">*</span></label>
+                            <input type="text" id="businessName">
+                        </div>
+                        <div>
+                            <label for="partnerEmail">Professional email <span class="required">*</span></label>
+                            <input type="email" id="partnerEmail" placeholder="name@business.com">
+                        </div>
+                    </div>
+
+                    <label for="groundsKg">Cafés only: used coffee grounds per week (kg)</label>
+                    <input type="number" id="groundsKg" min="0" step="0.5">
+
+                    <input type="submit" value="Send my request">
+                </form>
+                <p class="result" id="partnerResult" aria-live="polite"></p>
+                <p class="privacy-note">We only use these details to contact you about the partnership.
+                    <a href="privacy.html">Read our privacy page</a>.</p>
+            </section>
+        </main>
+
+        <!-- Button fixed to the bottom-right corner of the screen (position: fixed) -->
+        <a href="faq.html#ecobot" id="botButton">Ask EcoBot</a>
+
+        <!-- Footer: the same on every page -->
+        <footer>
+            <div class="footer-columns">
+                <div>
+                    <h4>EcoBrand</h4>
+                    <p>Natural soaps from small French makers, and a second life for Lyon's coffee grounds.<br>
+                        <strong>EcoBrand for the Planet!</strong> #EcoB</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <address>
+                        12 Rue de Gerland, 69007 Lyon, France<br>
+                        <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a><br>
+                        +33 4 65 71 23 45
+                    </address>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="products.html#calculator">Carbon calculator</a></li>
+                        <li><a href="partners.html#join">Become a partner</a></li>
+                        <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                        <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        <li><a href="faq.html#feedback">Contact form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">
+                &copy; <span id="year"></span> EcoBrand. Fictional company created for a student project
+                (4S1ISW, emlyon business school). Website designed and coded by
+                Macéo Drouot, Leo Bancroft, Li Chenchang &amp; Ibrahim Baayer.
+            </p>
+        </footer>
+    </body>
+</html>

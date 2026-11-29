@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<!-- EcoBrand - AI & Ethics. AI & Ethics: our ethical review and our responsible AI charter. -->
+<html lang="en">
+    <head>
+        <!-- meta charset: the text uses UTF-8 (accents, euro sign). meta viewport: the page fits phone screens. -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> EcoBrand - AI &amp; Ethics </title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="myscripts.js" defer></script>
+    </head>
+    <body>
+        <!-- Message shown only when eco mode is on (see style.css, section 17) -->
+        <p class="eco-note">Eco mode is on: decorative photos and animations are hidden to save data and energy.</p>
+
+        <!-- Header: logo and navigation bar, the same on every page -->
+        <header id="topbar">
+            <a href="index.html" id="logo"><img src="images/logo.svg" alt="EcoBrand logo: a bar of soap with a coffee bean and a leaf" width="48" height="48"> EcoBrand</a>
+            <nav>
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Shop &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html">Shop &amp; carbon calculator</a></li>
+                            <li><a href="product.html">Product sheets &amp; quiz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="impact.html">Our impact</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="dropdown">
+                        <a href="about.html" class="current">About &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">Our story</a></li>
+                            <li><a href="ethics.html" class="current">AI &amp; Ethics</a></li>
+                            <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+                    <li class="dropdown">
+                        <a href="regpay.html">Account &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="regpay.html">Register &amp; pay</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="employee.html">Employee area</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
+        </header>
+
+        <div class="page-banner">
+            <h1>AI and ethics: our ethical review</h1>
+            <p>Every technical choice on this website has an ethical side.
+                Here is how we checked ours, and how we use artificial intelligence responsibly.</p>
+        </div>
+
+        <main>
+            <!-- 1. ETHICAL REVIEW with the five ethical approaches (IS Ethics and Security course) -->
+            <section class="panel">
+                <p class="eyebrow">Part 1</p>
+                <h2>Five questions we ask before every decision</h2>
+                <p>Ethics means the principles that help us decide what is right and wrong. We use five classic approaches
+                    to test our decisions. For each one, here is what it means for EcoBrand and where you can see it on this website.</p>
+                <table>
+                    <tr>
+                        <th>Approach</th>
+                        <th>The question it asks</th>
+                        <th>What it means for EcoBrand</th>
+                        <th>Where to see it</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Utilitarian</strong></td>
+                        <td>Which choice does the most good and the least harm for everyone involved?</td>
+                        <td>Upcycling coffee grounds helps cafés, customers and the planet at the same time.
+                            Our Marseille maker has its matcha shipped by sea, even though it is slower, because this emits 16 times less CO<sub>2</sub> than by plane.</td>
+                        <td><a href="products.html#supply-chain">Supply chain profiles</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rights</strong></td>
+                        <td>Do we respect people's dignity and their freedom to choose?</td>
+                        <td>Consent boxes are never ticked in advance, we use no tracking cookies,
+                            and you can ask us to delete your data at any time.</td>
+                        <td><a href="regpay.html#register">Registration form</a>, <a href="privacy.html">privacy page</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fairness</strong></td>
+                        <td>Do we treat people equally, or fairly according to a clear rule?</td>
+                        <td>Every maker keeps the same share of the price of its soaps (75% before VAT), every café is paid the same price per kilo,
+                            and farmers get prices agreed one year in advance.
+                            The website is designed so that everyone can use it: clear contrasts, text descriptions of images, keyboard navigation.</td>
+                        <td><a href="partners.html">Partners page</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Common good</strong></td>
+                        <td>Does our choice serve the whole community?</td>
+                        <td>As our course puts it: "for society to thrive, we need to safeguard the earth's sustainability for the good of all."
+                            Our circular model, our charity donations and this light website follow this idea.</td>
+                        <td><a href="impact.html">Impact page</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Virtue</strong></td>
+                        <td>What would an honest and responsible company do?</td>
+                        <td>We only publish claims we can support, we say when a number is an estimate,
+                            and we list the problems we have not solved yet.</td>
+                        <td><a href="impact.html#not-solved">"What we have not solved yet"</a></td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- 2. RESPONSIBLE AI CHARTER (Introduction to AI course) -->
+            <section class="band">
+                <p class="eyebrow">Part 2</p>
+                <h2>Our responsible AI charter</h2>
+                <div class="card-row">
+                    <div class="card">
+                        <h3>What we use</h3>
+                        <p><a href="faq.html#ecobot">EcoBot</a> and the <a href="product.html#quiz">"Which soap?" quiz</a>
+                            are <strong>expert systems</strong>: programs that follow rules written by people
+                            ("if the question contains <em>delivery</em>, then show the delivery answer").
+                            They do not learn from your data, and the same question always gets the same answer,
+                            so we can explain every result. Our carbon calculator is even simpler: one published formula.</p>
+                    </div>
+                    <div class="card">
+                        <h3>What we refuse</h3>
+                        <ul>
+                            <li>No AI-written text published without a human check: we wrote this website with the help of an AI assistant,
+                                and we checked every figure and every environmental claim ourselves (see our <a href="privacy.html#credits">credits</a>).</li>
+                            <li>No fake reviews and no bots posting comments.</li>
+                            <li>No AI-generated photos presented as real ones.</li>
+                            <li>No AI model trained on your data without your clear consent.</li>
+                            <li>No secret key hidden in our website code: anyone can read the JavaScript of a website.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHY THESE CHOICES -->
+            <section class="panel">
+                <p class="eyebrow">Part 3</p>
+                <h2>Why we made these choices</h2>
+                <div class="card-row">
+                    <div class="card">
+                        <h3>Energy</h3>
+                        <p>Large generative AI models run in data centres that use a lot of electricity and water.
+                            EcoBot runs inside your own browser and needs almost no energy.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Honest numbers</h3>
+                        <p>A generative AI can invent a number that looks true. On a website about sustainability,
+                            an invented number is greenwashing, and it can be illegal.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Bias</h3>
+                        <p>AI learns from human data, and human data contains biases. Simple rules are easier to check for
+                            unfair treatment.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Humans in the loop</h3>
+                        <p>When EcoBot cannot answer, it sends you to a human, and a member of our team reads every complaint.</p>
+                    </div>
+                    <div class="card">
+                        <h3>People's jobs</h3>
+                        <p>Some companies have replaced hundreds of customer service agents with AI.
+                            We want technology to help our small team, not to replace human contact.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HOW ECOBOT WORKS: full transparency on its rules -->
+            <section class="panel">
+                <h2>How EcoBot works, step by step</h2>
+                <ol>
+                    <li>It reads your question and writes it in lower case, so that "Vegan" and "vegan" are treated the same way.</li>
+                    <li>It looks for key words, one rule after the other.</li>
+                    <li>When it finds a key word, it shows the answer our team prepared, with a link to more details.</li>
+                    <li>When it finds nothing, it says so honestly and sends you to a human.</li>
+                </ol>
+                <table>
+                    <tr>
+                        <th>If your question contains...</th>
+                        <th>EcoBot talks about...</th>
+                    </tr>
+                    <tr>
+                        <td>deliver, ship, parcel, receive</td>
+                        <td>Delivery times and prices</td>
+                    </tr>
+                    <tr>
+                        <td>vegan, animal</td>
+                        <td>Our plant-based ingredients</td>
+                    </tr>
+                    <tr>
+                        <td>coffee, grounds, smell</td>
+                        <td>How we use coffee grounds</td>
+                    </tr>
+                    <tr>
+                        <td>carbon, co2, footprint</td>
+                        <td>The carbon calculator</td>
+                    </tr>
+                    <tr>
+                        <td>plastic, packaging, wrap</td>
+                        <td>Our plastic-free packaging</td>
+                    </tr>
+                    <tr>
+                        <td>maker, made, producer, workshop</td>
+                        <td>Who makes our soaps</td>
+                    </tr>
+                    <tr>
+                        <td>ingredient, organic, certified</td>
+                        <td>Our ingredients and their certifications</td>
+                    </tr>
+                    <tr>
+                        <td>data, privacy, password, cookie</td>
+                        <td>Your personal data</td>
+                    </tr>
+                    <tr>
+                        <td>anything else</td>
+                        <td>"Sorry, I do not know. A human will help you."</td>
+                    </tr>
+                </table>
+                <p class="table-note">The complete list of rules is in the function askEcoBot() of our JavaScript file.</p>
+            </section>
+
+            <!-- FUTURE IDEAS, WITH CONDITIONS -->
+            <section class="panel">
+                <h2>Ideas for the future, and our conditions</h2>
+                <ul>
+                    <li><strong>Grouping customers by habits</strong> (machine learning without labels, for example the k-means method)
+                        to suggest better soaps: only with anonymous data and the clear consent of each customer.</li>
+                    <li><strong>Recognising returned packaging from a photo</strong> (machine learning with labelled examples)
+                        to sort it faster in our hub: only if it helps our team instead of replacing a person.</li>
+                </ul>
+                <p>Before any of these ideas goes live, it will go through the same ethical review as above, and we will explain it on this page.</p>
+            </section>
+        </main>
+
+        <!-- Button fixed to the bottom-right corner of the screen (position: fixed) -->
+        <a href="faq.html#ecobot" id="botButton">Ask EcoBot</a>
+
+        <!-- Footer: the same on every page -->
+        <footer>
+            <div class="footer-columns">
+                <div>
+                    <h4>EcoBrand</h4>
+                    <p>Natural soaps from small French makers, and a second life for Lyon's coffee grounds.<br>
+                        <strong>EcoBrand for the Planet!</strong> #EcoB</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <address>
+                        12 Rue de Gerland, 69007 Lyon, France<br>
+                        <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a><br>
+                        +33 4 65 71 23 45
+                    </address>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="products.html#calculator">Carbon calculator</a></li>
+                        <li><a href="partners.html#join">Become a partner</a></li>
+                        <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                        <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        <li><a href="faq.html#feedback">Contact form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">
+                &copy; <span id="year"></span> EcoBrand. Fictional company created for a student project
+                (4S1ISW, emlyon business school). Website designed and coded by
+                Macéo Drouot, Leo Bancroft, Li Chenchang &amp; Ibrahim Baayer.
+            </p>
+        </footer>
+    </body>
+</html>

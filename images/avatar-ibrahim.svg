@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+    <!-- Founder avatar: initials instead of a photo (we do not use fake or AI-generated faces). -->
+    <circle cx="60" cy="60" r="58" fill="#3c7050"/>
+    <circle cx="60" cy="60" r="50" fill="none" stroke="#f8f7f2" stroke-width="2" stroke-dasharray="4 6"/>
+    <text x="60" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#f8f7f2">IB</text>
+</svg>

@@ -1,67 +1,137 @@
-
 <!DOCTYPE html>
+<!-- EcoBrand - Login. Login page (demo): customer or employee. -->
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>EcoBrand - Login</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
-<body>
+    <head>
+        <!-- meta charset: the text uses UTF-8 (accents, euro sign). meta viewport: the page fits phone screens. -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> EcoBrand - Login </title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="myscripts.js" defer></script>
+    </head>
+    <body>
+        <!-- Message shown only when eco mode is on (see style.css, section 17) -->
+        <p class="eco-note">Eco mode is on: decorative photos and animations are hidden to save data and energy.</p>
 
-<header>
-    <h1>EcoBrand</h1>
-    <p>Natural Soap. Better Planet.</p>
-</header>
+        <!-- Header: logo and navigation bar, the same on every page -->
+        <header id="topbar">
+            <a href="index.html" id="logo"><img src="images/logo.svg" alt="EcoBrand logo: a bar of soap with a coffee bean and a leaf" width="48" height="48"> EcoBrand</a>
+            <nav>
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Shop &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html">Shop &amp; carbon calculator</a></li>
+                            <li><a href="product.html">Product sheets &amp; quiz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="impact.html">Our impact</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="dropdown">
+                        <a href="about.html">About &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">Our story</a></li>
+                            <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                            <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+                    <li class="dropdown">
+                        <a href="regpay.html" class="current">Account &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="regpay.html">Register &amp; pay</a></li>
+                            <li><a href="login.html" class="current">Login</a></li>
+                            <li><a href="employee.html">Employee area</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
+        </header>
 
-<nav id="navigation">
-    <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="products.html">Shop</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="cart.html">Shopping Cart</a></li>
-        <li><a href="login.html">Login</a></li>
-    </ul>
-</nav>
+        <div class="page-banner">
+            <h1>Log in</h1>
+            <p>Customers can log in to their account; members of our team can open the employee dashboard.</p>
+        </div>
 
-<main>
+        <main>
+            <div class="two-columns">
+                <!-- LOGIN FORM (myscripts.js, section 11: loginUser) -->
+                <section class="form-card">
+                    <h2>Account login (demo)</h2>
+                    <form id="loginForm" onsubmit="return loginUser()">
+                        <label for="role">Account type</label>
+                        <select id="role">
+                            <option value="customer">Customer</option>
+                            <option value="employee">Employee</option>
+                        </select>
 
-    <div class="intro">
-        <h2>Account Login</h2>
-        <p>Customer and Employee Demonstration</p>
-    </div>
+                        <label for="username">Username or email</label>
+                        <input type="text" id="username" autocomplete="username">
 
-    <form onsubmit="return loginUser()">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" autocomplete="current-password">
 
-        <label for="role">Account Type</label>
+                        <input type="submit" value="Log in">
+                    </form>
+                    <p class="result" id="loginResult" aria-live="polite"></p>
+                    <p class="privacy-note">Demo only: this page does not check any real account. Do not use a real password.</p>
+                    <p>No account yet? <a href="regpay.html#register">Create one in one minute</a>.</p>
+                </section>
 
-        <select id="role">
-            <option value="customer">Customer</option>
-            <option value="employee">Employee</option>
-        </select>
+                <!-- SECURITY ADVICE (IS Ethics and Security course) -->
+                <section class="band">
+                    <h2>Stay safe online</h2>
+                    <ul>
+                        <li><strong>We will never ask for your password</strong> by email, SMS or phone. A message that does is a phishing attempt.</li>
+                        <li><strong>Check the address of the website</strong> before you log in. Fake websites use look-alike names,
+                            such as "ec0brand.fr" with a zero instead of the letter o.</li>
+                        <li><strong>Choose a long password</strong> (12 characters or more, for example three random words),
+                            and use a different one for every website.</li>
+                        <li><strong>Log out</strong> when you use a shared computer.</li>
+                    </ul>
+                    <p>Something looks suspicious? Tell us with the <a href="faq.html#feedback">contact form</a>.</p>
+                </section>
+            </div>
+        </main>
 
-        <label for="username">Username</label>
-        <input type="text" id="username" required>
+        <!-- Button fixed to the bottom-right corner of the screen (position: fixed) -->
+        <a href="faq.html#ecobot" id="botButton">Ask EcoBot</a>
 
-        <label for="password">Password</label>
-        <input type="password" id="password" required>
-
-        <button type="submit">Login</button>
-
-    </form>
-
-    <p class="result" id="loginResult"></p>
-
-    <p>
-        Demo only. Do not use a real password.
-        This page does not authenticate accounts.
-    </p>
-
-</main>
-
-<footer>
-    <p>EcoBrand - Student Website Project</p>
-</footer>
-
-</body>
+        <!-- Footer: the same on every page -->
+        <footer>
+            <div class="footer-columns">
+                <div>
+                    <h4>EcoBrand</h4>
+                    <p>Natural soaps from small French makers, and a second life for Lyon's coffee grounds.<br>
+                        <strong>EcoBrand for the Planet!</strong> #EcoB</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <address>
+                        12 Rue de Gerland, 69007 Lyon, France<br>
+                        <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a><br>
+                        +33 4 65 71 23 45
+                    </address>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="products.html#calculator">Carbon calculator</a></li>
+                        <li><a href="partners.html#join">Become a partner</a></li>
+                        <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                        <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        <li><a href="faq.html#feedback">Contact form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">
+                &copy; <span id="year"></span> EcoBrand. Fictional company created for a student project
+                (4S1ISW, emlyon business school). Website designed and coded by
+                Macéo Drouot, Leo Bancroft, Li Chenchang &amp; Ibrahim Baayer.
+            </p>
+        </footer>
+    </body>
 </html>

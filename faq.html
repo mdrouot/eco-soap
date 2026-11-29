@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!-- EcoBrand - FAQ. FAQ: EcoBot assistant, frequently asked questions and the feedback form. -->
+<html lang="en">
+    <head>
+        <!-- meta charset: the text uses UTF-8 (accents, euro sign). meta viewport: the page fits phone screens. -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> EcoBrand - FAQ </title>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script src="myscripts.js" defer></script>
+    </head>
+    <body>
+        <!-- Message shown only when eco mode is on (see style.css, section 17) -->
+        <p class="eco-note">Eco mode is on: decorative photos and animations are hidden to save data and energy.</p>
+
+        <!-- Header: logo and navigation bar, the same on every page -->
+        <header id="topbar">
+            <a href="index.html" id="logo"><img src="images/logo.svg" alt="EcoBrand logo: a bar of soap with a coffee bean and a leaf" width="48" height="48"> EcoBrand</a>
+            <nav>
+                <ul id="navigation">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown">
+                        <a href="products.html">Shop &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html">Shop &amp; carbon calculator</a></li>
+                            <li><a href="product.html">Product sheets &amp; quiz</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="impact.html">Our impact</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li class="dropdown">
+                        <a href="about.html">About &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="about.html">Our story</a></li>
+                            <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                            <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="faq.html" class="current">FAQ</a></li>
+                    <li><a href="cart.html">Cart (<span id="cartCount">0</span>)</a></li>
+                    <li class="dropdown">
+                        <a href="regpay.html">Account &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="regpay.html">Register &amp; pay</a></li>
+                            <li><a href="login.html">Login</a></li>
+                            <li><a href="employee.html">Employee area</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
+        </header>
+
+        <div class="page-banner">
+            <h1>Frequently asked questions</h1>
+            <p>Ask EcoBot, browse the questions our customers and partners ask most often, or write to a human.</p>
+        </div>
+
+        <main>
+            <!-- ECOBOT: a rule-based assistant (myscripts.js, section 7: askEcoBot) -->
+            <section id="ecobot">
+                <h2>Ask EcoBot</h2>
+                <p class="bot-intro">Hi, I am EcoBot. I am a simple program with rules written by the EcoBrand team:
+                    I am not a human and not a generative AI. Your question stays in your browser and is not saved.</p>
+                <form id="botForm" onsubmit="return askEcoBot()">
+                    <label for="botQuestion">Your question</label>
+                    <input type="text" id="botQuestion" placeholder="For example: Are your soaps vegan?">
+                    <input type="submit" value="Ask">
+                </form>
+                <p class="bot-reply" id="botReply" aria-live="polite"><strong>EcoBot:</strong> Hello! Ask me about our makers, delivery,
+                    ingredients, packaging, returns, the carbon calculator, partnerships or your data.</p>
+            </section>
+
+            <!-- QUESTIONS AND ANSWERS: click a question to show or hide its answer (myscripts.js: toggleAnswer) -->
+            <section>
+                <h2>Products and ingredients</h2>
+                <div class="faq-item" id="q-makers">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer13')">Who makes your soaps?</button>
+                    <div class="faq-answer hidden" id="answer13">
+                        <p>Six small, independent soap makers in France: in Lyon (Coffee Soap), in Die in the Drôme (Aloe Vera Soap),
+                            in Grasse (Rose Soap), on the Valensole plateau in Provence (Lavender Soap), in Nyons (Olive Oil Soap)
+                            and in Marseille (Matcha Soap). EcoBrand does not make soap: we check and publish each maker's data,
+                            gather their soaps in our hub in Gerland and deliver them to you. Each maker keeps 75% of the price of every soap (before VAT).
+                            You make soap too? <a href="partners.html#join">Become a partner</a>.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="q-vegan">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer1')">Are your soaps vegan and cruelty-free?</button>
+                    <div class="faq-answer hidden" id="answer1">
+                        <p>Yes. All six soaps are made with plant oils only: no animal fat, no milk and no beeswax.
+                            Our makers never test their soaps on animals, and neither do the suppliers we work with.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="q-grounds">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer2')">Why do you put used coffee grounds in soap? Is it hygienic?</button>
+                    <div class="faq-answer hidden" id="answer2">
+                        <p>Coffee grounds gently remove dead skin and absorb odours, for example on the hands after cooking.
+                            We collect them every week by cargo bike and bring them to our maker in Lyon, who dries them at low temperature and uses them within one month.
+                            Only the Coffee Soap contains grounds; the other soaps do not smell of coffee.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="q-organic">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer3')">Are all your ingredients organic?</button>
+                    <div class="faq-answer hidden" id="answer3">
+                        <p>Not all of them, and we prefer to be honest about it. The sunflower oil, the lavender and the matcha used by our makers are certified organic.
+                            The aloe vera juice and the olive oils are not certified yet, and coffee grounds cannot be certified because they are a waste product.
+                            Each product sheet tells you exactly what is certified.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="q-skin">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer4')">Which soap should I choose for sensitive skin?</button>
+                    <div class="faq-answer hidden" id="answer4">
+                        <p>We recommend the Aloe Vera Soap: it has no essential oil and no added fragrance.
+                            You can also take our <a href="product.html#quiz">3-question quiz</a>. If you have an allergy,
+                            check the full ingredient list (INCI) on each product sheet.</p>
+                    </div>
+                </div>
+
+                <h2>Orders and delivery</h2>
+                <div class="faq-item" id="q-delivery">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer5')">How and when will my order be delivered?</button>
+                    <div class="faq-answer hidden" id="answer5">
+                        <p>We send every order within 2 working days. In Lyon, you can choose a cargo bike (€2.90). Anywhere in France,
+                            you can choose a relay point (€3.90) or home delivery by post (€5.90). Delivery is free from €40. We only deliver in France.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="q-missing">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer6')">What should I do if I do not receive my order?</button>
+                    <div class="faq-answer hidden" id="answer6">
+                        <p>If your order has not arrived 7 days after our confirmation email, write to us with the
+                            <a href="#feedback">form below</a> or at hello@ecobrand.fr, with your name and the date of your order.
+                            We will find your parcel or send you a new one free of charge.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="q-pay">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer7')">Is the payment on this website real?</button>
+                    <div class="faq-answer hidden" id="answer7">
+                        <p>No. EcoBrand is a fictional company created for a student project, so the payment form is a demonstration.
+                            Never type your real card details. On a real website, the payment would be handled by a certified payment
+                            provider over a secure (HTTPS) connection, and we would never store your card number.</p>
+                    </div>
+                </div>
+
+                <h2>Packaging and returns</h2>
+                <div class="faq-item" id="q-packaging">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer8')">Is your packaging really plastic-free?</button>
+                    <div class="faq-answer hidden" id="answer8">
+                        <p>Yes. Each soap is wrapped in recycled paper and closed with a paper sticker. Orders travel in reused or
+                            recycled cardboard boxes, padded with shredded paper. You can bring the box back to our showroom in Gerland.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="q-return">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer9')">Can I return a soap?</button>
+                    <div class="faq-answer hidden" id="answer9">
+                        <p>Yes, within 14 days if the soap has not been used. If a soap arrives damaged, send us a photo and we will
+                            refund or replace it. Returned soaps that cannot be sold again are given to a local charity: we never destroy them.</p>
+                    </div>
+                </div>
+
+                <h2>Partners, data and our methods</h2>
+                <div class="faq-item" id="q-partner">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer10')">I run a café. How can I give you my coffee grounds?</button>
+                    <div class="faq-answer hidden" id="answer10">
+                        <p>Fill in the <a href="partners.html#join">"Become a partner" form</a>. Ibrahim will contact you, bring you
+                            a bucket with a lid and add your café to our weekly cargo-bike round. We pay €0.20 per kilo, or the same value in soaps.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="q-calculator">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer11')">How accurate is your carbon calculator?</button>
+                    <div class="faq-answer hidden" id="answer11">
+                        <p>It gives an estimate of transport emissions only, based on published emission factors for road, sea and air freight.
+                            It does not include production, packaging or the end of life of the soap. We explain all of this under the
+                            <a href="products.html#calculator">calculator</a>.</p>
+                    </div>
+                </div>
+                <div class="faq-item" id="q-data">
+                    <button type="button" class="faq-question" onclick="toggleAnswer('answer12')">What do you do with my personal data?</button>
+                    <div class="faq-answer hidden" id="answer12">
+                        <p>We only collect what we need to manage your account, deliver your orders and answer your messages.
+                            We never sell your data and we use no tracking cookies. You can ask us to see, correct or delete your data at any time.
+                            <a href="privacy.html">Read our privacy page</a>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEEDBACK FORM (myscripts.js, section 7: sendFeedback) -->
+            <section class="form-card" id="feedback">
+                <h2>Your question is not here? Talk to a human</h2>
+                <p>Send us your question, a suggestion or a complaint. A member of our team reads every message and answers within 2 working days.</p>
+                <form id="feedbackForm" onsubmit="return sendFeedback()">
+                    <div class="form-row">
+                        <div>
+                            <label for="feedbackName">Your name <span class="required">*</span></label>
+                            <input type="text" id="feedbackName">
+                        </div>
+                        <div>
+                            <label for="feedbackEmail">Your email <span class="required">*</span></label>
+                            <input type="email" id="feedbackEmail" placeholder="name@example.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label for="feedbackTopic">Topic <span class="required">*</span></label>
+                            <select id="feedbackTopic">
+                                <option value="">Choose...</option>
+                                <option value="product">A product</option>
+                                <option value="order">My order or delivery</option>
+                                <option value="website">This website</option>
+                                <option value="partnership">A partnership</option>
+                                <option value="other">Something else</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="feedbackRating">How happy are you with EcoBrand? (optional)</label>
+                            <select id="feedbackRating">
+                                <option value="0">No rating</option>
+                                <option value="5">5 - Very happy</option>
+                                <option value="4">4 - Happy</option>
+                                <option value="3">3 - Neutral</option>
+                                <option value="2">2 - Unhappy</option>
+                                <option value="1">1 - Very unhappy</option>
+                            </select>
+                        </div>
+                    </div>
+                    <label for="feedbackMessage">Your message <span class="required">*</span></label>
+                    <textarea id="feedbackMessage" rows="6" placeholder="Type your question or feedback here..."></textarea>
+                    <input type="submit" value="Send my message">
+                </form>
+                <p class="result" id="feedbackResult" aria-live="polite"></p>
+                <p class="privacy-note">We use your name and email only to answer you, and we delete messages after one year.
+                    <a href="privacy.html">Read our privacy page</a>.</p>
+            </section>
+        </main>
+
+        <!-- Button fixed to the bottom-right corner of the screen (position: fixed) -->
+        <a href="faq.html#ecobot" id="botButton">Ask EcoBot</a>
+
+        <!-- Footer: the same on every page -->
+        <footer>
+            <div class="footer-columns">
+                <div>
+                    <h4>EcoBrand</h4>
+                    <p>Natural soaps from small French makers, and a second life for Lyon's coffee grounds.<br>
+                        <strong>EcoBrand for the Planet!</strong> #EcoB</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <address>
+                        12 Rue de Gerland, 69007 Lyon, France<br>
+                        <a href="mailto:hello@ecobrand.fr">hello@ecobrand.fr</a><br>
+                        +33 4 65 71 23 45
+                    </address>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="products.html#calculator">Carbon calculator</a></li>
+                        <li><a href="partners.html#join">Become a partner</a></li>
+                        <li><a href="ethics.html">AI &amp; Ethics</a></li>
+                        <li><a href="privacy.html">Privacy &amp; data</a></li>
+                        <li><a href="faq.html#feedback">Contact form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-note">
+                &copy; <span id="year"></span> EcoBrand. Fictional company created for a student project
+                (4S1ISW, emlyon business school). Website designed and coded by
+                Macéo Drouot, Leo Bancroft, Li Chenchang &amp; Ibrahim Baayer.
+            </p>
+        </footer>
+    </body>
+</html>
