@@ -51,11 +51,10 @@
             <button type="button" id="ecoButton" onclick="toggleEcoMode()">Eco mode</button>
         </header>
 
-        <!-- Hero: one photo that sums up EcoBrand. Like a market, our platform brings many small makers
-             and their customers together in one place. The motto is placed on top of the photo
-             with position: absolute (style.css, section 3). -->
+        <!-- Hero: one photo of what our makers do: soap made and wrapped in paper by hand, in a small workshop.
+             The motto is placed on top of the photo with position: absolute (style.css, section 3). -->
         <div class="hero">
-            <img class="hero-photo" src="images/hero.jpg" alt="Shoppers walking between the stalls of small producers at a sunny outdoor market in the south of France">
+            <img class="hero-photo" src="images/hero.jpg" alt="Seen from above, an artisan wraps handmade olive oil soap bars in paper, between long rows of bars drying on the workshop floor">
             <h1 class="hero-title">EcoBrand for the Planet!</h1>
         </div>
 
@@ -181,12 +180,22 @@
                     </div>
                     <div class="media-frame">
                         <span class="media-tag">Video</span>
-                        <!-- Embedded YouTube video (HTML Guide 5.11). loading="lazy" means the video
-                             only loads when it becomes visible: less data for visitors who do not watch it. -->
-                        <iframe src="https://www.youtube.com/embed/w3pg-WjfNm8" title="Treasured trash: UK coffee grounds get new lease of life (AFP News Agency)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <!-- Embedded video stored in our own "videos" folder, with the HTML5 <video> tag.
+                             Why not a YouTube <iframe> (HTML Guide 5.11)? Since 2025, YouTube refuses to play
+                             embedded videos in a page opened as a file (index.html on a computer): "Error 153".
+                             Our own small file (0.6 MB) works everywhere, even offline.
+                             controls = play/pause buttons; preload="none" = nothing is downloaded before the
+                             visitor presses play (less data); poster = the picture shown before playing.
+                             Source: https://www.w3schools.com/html/html5_video.asp -->
+                        <video controls preload="none" poster="images/video-poster.jpg">
+                            <source src="videos/soap-video.mp4" type="video/mp4">
+                            Your browser cannot play this video.
+                        </video>
                     </div>
                 </div>
-                <p class="table-note">Video: "Treasured trash: UK coffee grounds get new lease of life", AFP News Agency (2022). In London, another company also turns the coffee grounds of cafés into beauty products: proof that the idea works at scale.</p>
+                <p class="table-note">Video: a handmade organic soap with dried roses, by Pavel Danilyuk (Pexels).
+                    Want to see the coffee grounds idea at a bigger scale? In London, another company also turns the grounds of cafés into beauty products:
+                    <a href="https://www.youtube.com/watch?v=w3pg-WjfNm8" target="_blank">watch the AFP report on YouTube</a> (opens in a new tab).</p>
             </section>
 
             <!-- NEWSLETTER -->

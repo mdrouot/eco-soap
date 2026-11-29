@@ -12,7 +12,8 @@ si c'est hors cours) et quel concept du cours elle illustre.
 index.html ... employee.html   13 pages HTML (toutes au même niveau)
 style.css                      la seule feuille de style (18 sections commentées)
 myscripts.js                   le seul fichier JavaScript (12 sections, une par page)
-images/                        photos (compressées), logo.svg, avatars des fondateurs (SVG)
+images/                        photos (compressées), logo.svg, avatars des fondateurs (SVG), image d'aperçu de la vidéo
+videos/                        la petite vidéo de l'accueil (soap-video.mp4, 0,6 Mo)
 docs/                          ces notes (PAS dans le zip à rendre)
 ```
 
@@ -45,7 +46,14 @@ docs/                          ces notes (PAS dans le zip à rendre)
 | Tableaux : `border-collapse`, `colspan`, `rowspan` | supply chain, métriques, impact, partenaires | Positioning & Tables, leçons 11 à 13 |
 | `rgba(...)` (couleur un peu transparente) | fond vert de la devise sur le hero | CSS Guide 4.5 |
 
-**Le hero de l'accueil** est une seule photo (un marché de petits producteurs : l'image de notre plateforme) dans une balise `<img>`, avec un texte alternatif. La boîte `.hero` est en `position: relative` et la devise `.hero-title` en `position: absolute` (`left` et `bottom`) : elle reste dans le coin bas gauche de la photo.
+**Le hero de l'accueil** est une seule photo (un artisan qui emballe à la main, dans du papier, des savons à l'huile d'olive qui sèchent dans son atelier : ce que font nos fabricants) dans une balise `<img>`, avec un texte alternatif. La boîte `.hero` est en `position: relative` et la devise `.hero-title` en `position: absolute` (`left` et `bottom`) : elle reste dans le coin bas gauche de la photo.
+
+**La vidéo de l'accueil** est un fichier à nous (`videos/soap-video.mp4`), lu avec la balise HTML5 `<video>` (hors guide, source w3schools) :
+- `controls` affiche les boutons lecture / pause ; `poster="images/video-poster.jpg"` est l'image affichée avant la lecture ;
+- `preload="none"` : rien n'est téléchargé tant qu'on n'appuie pas sur lecture (éco-conception) ;
+- pourquoi pas l'`<iframe>` YouTube du guide (HTML Guide 5.11) ? Depuis 2025, YouTube refuse de lire une vidéo intégrée dans une page ouverte comme un fichier (double-clic sur `index.html`) : il affiche « Erreur 153 ». Or c'est exactement comme ça que le prof ouvre le site. Le reportage de l'AFP reste accessible par un simple lien.
+
+**La carte** (`about.html`) reste une `<iframe>` Google Maps (HTML Guide 5.12), centrée sur notre adresse. Elle marche aussi quand la page est ouverte comme un fichier.
 
 **Hors cours, chaque fois commenté dans le CSS :**
 - `flex-wrap: wrap` (les cartes passent à la ligne) ;
@@ -273,6 +281,7 @@ Chaque élément est commenté dans le code, avec une source quand c'est utile.
     - Limite connue : `innerHTML` avec le texte tapé par l'utilisateur ne poserait un risque (XSS) que sur un vrai site avec serveur. Ici, le message ne s'affiche qu'à la personne qui l'a tapé.
 11. **« Pourquoi votre CO₂ de transport moyen augmente entre 2025 et 2026 (3.4 g → 4.2 g) ? »** Parce que la méthode compte maintenant aussi le trajet du savon fini, de chaque fabricant jusqu'à notre hub de Lyon. En 2025, on fabriquait à Lyon, donc ce trajet n'existait pas. On l'écrit sous le tableau d'`impact.html` : une méthode plus complète, pas un moins bon résultat. Cacher ce chiffre serait du greenwashing.
 12. **« Qu'est-ce qui pèse le plus dans le transport ? »** Le savon fini (120 g), pas les ingrédients exotiques : le matcha fait 16 000 km en bateau mais n'émet que 0.26 g, car il n'y en a que 2 g et le bateau est très efficace. Le trajet Grasse → Lyon (470 km en camion) émet 6.77 g. C'est pour ça qu'on cherche des fabricants proches de Lyon.
+13. **« Pourquoi une balise `<video>` et pas une vidéo YouTube comme dans le guide ? »** Parce que YouTube bloque maintenant ses vidéos intégrées quand la page est ouverte comme un fichier (« Erreur 153 »). Notre fichier de 0,6 Mo marche partout, même hors ligne, ne dépose aucun cookie YouTube (privacy) et ne se télécharge que si on appuie sur lecture (`preload="none"`).
 
 ---
 
@@ -281,7 +290,7 @@ Chaque élément est commenté dans le code, avec une source quand c'est utile.
 Le zip ne doit contenir que le site, sans `.git`, `docs/` ni le dossier de cours. Depuis le dossier du projet, dans le terminal :
 
 ```
-zip -r EcoBrand-site.zip index.html products.html product.html about.html partners.html impact.html faq.html regpay.html cart.html login.html employee.html ethics.html privacy.html style.css myscripts.js images
+zip -r EcoBrand-site.zip index.html products.html product.html about.html partners.html impact.html faq.html regpay.html cart.html login.html employee.html ethics.html privacy.html style.css myscripts.js images videos
 ```
 
 Avant de rendre, ouvrir `index.html` (double-clic) et cliquer sur tous les liens de la nav.

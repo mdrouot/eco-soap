@@ -773,6 +773,15 @@ form input[type=submit] {
     border-radius: 14px;
 }
 
+/* The home page video: as wide as its column, height calculated by the browser */
+.media-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    background-color: #244d35;     /* shown around the video if its shape does not fill the box */
+}
+
 /* Small tag pinned on the video (EcoBrand case 6.5: "media section with a positioned tag") */
 .media-tag {
     position: absolute;
